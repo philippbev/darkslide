@@ -413,7 +413,7 @@ struct LibraryView: View {
     /// the library tries again.
     private func numberRecipes() {
         // Cancel deletes the new recipe while its sheet is still closing, and it can't be read then.
-        let newRecipeInEditor = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
+        let newRecipeInEditor: Set<UUID> = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
         do {
             try RecipeArchiveNumbering.assignMissing(in: modelContext,
                                                      excluding: newRecipeInEditor)
