@@ -87,7 +87,7 @@ struct SettingsView: View {
 
     /// `docs/privacy-policy.md` as GitHub renders it. App Store Connect names the same address; if it moves (to bevier.cloud, say), only this
     /// URL changes.
-    static let privacyPolicyURL = URL(string: "https://github.com/philippbev/darkslide/blob/main/docs/privacy-policy.md")!
+    static let privacyPolicyURL = URL(string: "https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md")!
 
     private var privacyPolicyRow: some View {
         Link(destination: Self.privacyPolicyURL) {

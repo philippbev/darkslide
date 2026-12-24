@@ -42,7 +42,7 @@ final class ReportSurfacesTests: XCTestCase {
 
     func testPrivacyPolicyLinkPointsAtThisRepository() {
         XCTAssertEqual(SettingsView.privacyPolicyURL.absoluteString,
-                       "https://github.com/philippbev/darkslide/blob/main/docs/privacy-policy.md")
+                       "https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md")
     }
 
     func testCameraErrorPointsAtTheDiagnosticsTheAppShows() {

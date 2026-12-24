@@ -12,7 +12,7 @@ Stand: 24.12.2026. Einmalig nötig, bevor der Workflow [`testflight.yml`](../../
 5. In App Store Connect ▸ Filmcard ▸ TestFlight eine interne Testgruppe mit dir selbst anlegen.
 
 ## 2. GitHub
-1. Unter [Settings ▸ Environments](https://github.com/philippbev/darkslide/settings/environments) die Umgebung `testflight` anlegen. „Deployment branches“ auf `main` beschränken und dich als „Required reviewer“ eintragen, damit kein Upload ohne deine Freigabe läuft.
+1. Unter [Settings ▸ Environments](https://github.com/philippbev/filmcard/settings/environments) die Umgebung `testflight` anlegen. „Deployment branches“ auf `main` beschränken und dich als „Required reviewer“ eintragen, damit kein Upload ohne deine Freigabe läuft.
 2. In dieser Umgebung drei **Secrets** anlegen:
 
    | Name | Inhalt |
@@ -21,10 +21,10 @@ Stand: 24.12.2026. Einmalig nötig, bevor der Workflow [`testflight.yml`](../../
    | `ASC_ISSUER_ID` | Issuer ID (steht über der Schlüsselliste) |
    | `ASC_PRIVATE_KEY` | gesamter Text der `.p8`-Datei, samt BEGIN- und END-Zeile |
 
-3. Unter [Settings ▸ Actions ▸ Variables](https://github.com/philippbev/darkslide/settings/variables/actions) die **Repository-Variable** `APPLE_TEAM_ID` mit der zehnstelligen Team-ID anlegen (developer.apple.com ▸ Account ▸ Membership). Sie ist nicht geheim.
+3. Unter [Settings ▸ Actions ▸ Variables](https://github.com/philippbev/filmcard/settings/variables/actions) die **Repository-Variable** `APPLE_TEAM_ID` mit der zehnstelligen Team-ID anlegen (developer.apple.com ▸ Account ▸ Membership). Sie ist nicht geheim.
 
 ## 3. Hochladen
-[Actions ▸ TestFlight](https://github.com/philippbev/darkslide/actions/workflows/testflight.yml) ▸ Run workflow auf `main`, dann den Upload freigeben. Danach verarbeitet Apple den Build, und er erscheint in der TestFlight-App.
+[Actions ▸ TestFlight](https://github.com/philippbev/filmcard/actions/workflows/testflight.yml) ▸ Run workflow auf `main`, dann den Upload freigeben. Danach verarbeitet Apple den Build, und er erscheint in der TestFlight-App.
 
 - Die Build-Nummer kommt aus der Laufnummer des Workflows.
 - Die Builds sind nur für interne Tester. Sie lassen sich nicht versehentlich zur Prüfung einreichen.

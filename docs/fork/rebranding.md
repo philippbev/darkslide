@@ -1,6 +1,6 @@
 # Rebranding-Liste
 
-**24.12.2026:** Die App heißt jetzt **Filmcard** (Anzeigename, Berechtigungsdialoge, sichtbare Texte, Dateinamen). Offen bleiben die Asset-Namen `DarkslideLaunch…` (nur intern) und der Repo-Name.
+**24.12.2026:** Die App heißt jetzt **Filmcard** (Anzeigename, Berechtigungsdialoge, sichtbare Texte, Dateinamen). Das Repo heißt `philippbev/filmcard`. Offen bleiben die Asset-Namen `DarkslideLaunch…` (nur intern).
 
 Stand: 15.11.2026 (Abhaken nach PR #10/#11 und Stufe A mit PR #13) · Erstfassung 13.11.2026 · Quelle: [`docs/rebranding-a-fork.md`](../rebranding-a-fork.md) und [`TRADEMARKS.md`](../../TRADEMARKS.md), gegen den Stand `923d86e` geprüft.
 
@@ -58,4 +58,4 @@ Tests, die mitziehen müssen: `StarterLibraryTests` (prüft die drei gebündelte
 
 - ~~**Name des Forks**~~ – entschieden: **Darkslide** (15.11.2026).
 - ~~**Support-Adresse und Datenschutz-URL**~~ – entschieden: `hello@bevier.cloud`, Berichte vorerst ausgeblendet, eigene Datenschutzerklärung (PR #13).
-- **Repo-Doku** (README, CONTRIBUTING, SECURITY, `.github`) aus Stufe C ist mit PR #13 erledigt; Repo heißt `philippbev/darkslide`.
+- **Repo-Doku** (README, CONTRIBUTING, SECURITY, `.github`) aus Stufe C ist mit PR #13 erledigt; Repo heißt seit 24.12.2026 `philippbev/filmcard`.

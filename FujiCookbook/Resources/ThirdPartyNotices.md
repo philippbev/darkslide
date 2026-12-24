@@ -7,7 +7,7 @@ License, Version 2.0, reproduced below with the project's notice. The original s
 Filmcard is a modified version, made and published by Philipp Bevier, who is responsible for its
 privacy policy and support. The authors of Fuji Cookbook and Grove House Studio LLC, which publishes
 the original on the App Store, have no part in it and don't endorse it. The source of Filmcard, with
-the history of every change, is at <https://github.com/philippbev/darkslide>.
+the history of every change, is at <https://github.com/philippbev/filmcard>.
 
 The Fuji Cookbook name, icon, artwork and sample photos belong to Zachary Grimshaw and are not used
 in Filmcard.

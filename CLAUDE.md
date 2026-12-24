@@ -1,6 +1,6 @@
 # Filmcard
 
-Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/darkslide (bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen noch `FujiCookbook` (Umbenennung in Stufe C, eigener Branch). Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
+Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/filmcard (bis 24.12.2026 `philippbev/darkslide`, bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen noch `FujiCookbook` (Umbenennung in Stufe C, eigener Branch). Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
 
 ## Mobile first (verbindlich)
 - iPhone und iPad haben Vorrang. macOS ist on hold.

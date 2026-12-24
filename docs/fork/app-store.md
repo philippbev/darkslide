@@ -55,4 +55,4 @@ Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifil
 
 ## Angaben zum Datenschutz in App Store Connect
 
-„Data Not Collected“, passend zu `PrivacyInfo.xcprivacy`. URL der Erklärung: `https://github.com/philippbev/darkslide/blob/main/docs/privacy-policy.md`. Wird das Repo umbenannt, ändern sich die URL hier, in `SettingsView.privacyPolicyURL` und in App Store Connect.
+„Data Not Collected“, passend zu `PrivacyInfo.xcprivacy`. URL der Erklärung: `https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md`. Wird das Repo umbenannt, ändern sich die URL hier, in `SettingsView.privacyPolicyURL` und in App Store Connect.

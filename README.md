@@ -1,7 +1,7 @@
 # Filmcard
 
-[![CI](https://github.com/philippbev/darkslide/actions/workflows/ci.yml/badge.svg)](https://github.com/philippbev/darkslide/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/philippbev/darkslide)](LICENSE)
+[![CI](https://github.com/philippbev/filmcard/actions/workflows/ci.yml/badge.svg)](https://github.com/philippbev/filmcard/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/philippbev/filmcard)](LICENSE)
 
 A personal app for a Fujifilm workflow built around the X100VI: film-simulation recipes, the
 camera's custom slots, and importing photos from the memory card, on iPhone and iPad. The Mac
@@ -61,8 +61,8 @@ reporting or tracking. The details are in the [privacy policy](docs/privacy-poli
 ### Steps
 
 ```sh
-git clone https://github.com/philippbev/darkslide.git
-cd darkslide
+git clone https://github.com/philippbev/filmcard.git
+cd filmcard
 cp Config/Local.example.xcconfig Config/Local.xcconfig
 open FujiCookbook.xcodeproj
 ```
