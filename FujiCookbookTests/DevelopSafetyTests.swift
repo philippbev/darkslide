@@ -142,7 +142,7 @@ final class DevelopSafetyTests: XCTestCase {
         XCTAssertEqual(result.evidence.outputValidation, "validated")
         XCTAssertEqual(result.evidence.cleanupOutcome, "failed")
         XCTAssertTrue(result.warnings.contains { $0.contains("couldn't be removed") })
-        let url = try XCTUnwrap(result.recoveryFileURL)
+        XCTAssertNotNil(result.recoveryFileURL)
         try assertRecoveryFileHoldsTheDevelop(of: result)
     }
 

@@ -104,6 +104,7 @@ final class CameraSlotSnapshotTests: XCTestCase {
 
 /// A test run inside the app leaves the app's own camera memory alone.
 final class RememberedCameraIsolationTests: XCTestCase {
+    @MainActor
     func testTheTestHostNeverWritesTheAppsCameraMemory() {
         XCTAssertFalse(SlotReader.defaultRememberedCameraDefaults === UserDefaults.standard)
     }

@@ -2,6 +2,17 @@
 
 Stand: 24.12.2026. Einmalig nötig, bevor der Workflow [`testflight.yml`](../../.github/workflows/testflight.yml) hochladen kann. Der Upload selbst ist noch nicht erprobt, weil dafür die Mitgliedschaft fehlt.
 
+## Xcode Cloud (Entscheidung 24.12.2026)
+Tests und TestFlight laufen künftig über Xcode Cloud, GitHub bleibt als Reserve. Der Schlüssel für App Store Connect entfällt damit, denn Xcode Cloud signiert selbst. Eingerichtet ist es noch nicht.
+
+- **Skripte:** `ci_scripts/ci_post_clone.sh` schreibt `Config/Local.xcconfig` mit dem Team und den Entitlements ohne iCloud und bricht ab, wenn das iOS-SDK älter als 27.1 ist. `ci_scripts/ci_post_xcodebuild.sh` prüft nach dem Archivieren, ob die signierte App ihre App Group noch hat.
+- **Einrichten:** einmal in Xcode, Report Navigator ▸ Cloud ▸ Get Started. Dafür ein Projekt öffnen, dessen `Config/Local.xcconfig` keine eigene `APP_IDENTIFIER_BASE` setzt, sonst richtet Xcode die falsche App ein. GitHub nur für dieses Repo freigeben.
+- **Workflow „Tests“:** Änderungen an Pull Requests und an `main`, Aktion Test auf dem iPhone 17 Pro.
+- **Workflow „TestFlight“:** nur von Hand auf `main`, Aktion Archive, nur interne Tester.
+- **Xcode-Version** ausdrücklich auf 27.1 oder neuer stellen, nicht auf „Latest Release“.
+
+Die Abschnitte 1.4, 2 und 3 unten beschreiben den Weg über GitHub, falls Xcode Cloud nicht klappt.
+
 ## 1. Apple
 1. Im [Apple Developer Program](https://developer.apple.com/programs/enroll/) anmelden (99 USD im Jahr). Als Privatperson steht der bürgerliche Name als Anbieter im App Store.
 2. Unter [Certificates, Identifiers & Profiles ▸ Identifiers](https://developer.apple.com/account/resources/identifiers/list) anlegen:

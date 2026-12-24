@@ -215,7 +215,7 @@ final class PhotoImportModel {
         guard canLoadMore, !isLoadingMore, phase == .ready else { return }
         isLoadingMore = true
         listingProblem = nil
-        Task {
+        Task { [self] in
             do {
                 let files = try await source.loadMore { [weak self] progress in self?.listingProgress = progress }
                 if !files.isEmpty { frames = ImportFrame.frames(from: files) }
