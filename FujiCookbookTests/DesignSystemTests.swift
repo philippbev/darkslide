@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import UniformTypeIdentifiers
 @testable import FujiCookbook
 
 /// Guards what the design system promises and no screen can check by eye in both modes at once:
@@ -109,6 +110,14 @@ final class DesignSystemTests: XCTestCase {
             let resolved = accent.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
             XCTAssertEqual(hex(of: resolved), Tokens.signalText.hex(for: scheme), "\(scheme)")
         }
+    }
+
+    @MainActor
+    func testTheFilePickerFillsWithTheSignalBlue() {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json])
+        picker.useSignalFill()
+        let dark = picker.view.tintColor.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        XCTAssertEqual(hex(of: dark), Tokens.signal.hex(for: .dark))
     }
 
     /// `danger` is the system red itself, which iOS may retune between versions, so this reads the
