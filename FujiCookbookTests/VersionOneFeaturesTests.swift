@@ -3,6 +3,13 @@ import XCTest
 
 /// What version 1 leaves out (`FeatureFlags`), and that nothing of it is left half on.
 final class VersionOneFeaturesTests: XCTestCase {
+    /// The target is still called FujiCookbook; the name iOS and Apple's reviewers read isn't.
+    func testTheAppCarriesItsOwnNameEverywhereTheSystemReadsIt() {
+        for key in ["CFBundleName", "CFBundleDisplayName"] {
+            XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: key) as? String, "Filmcard", key)
+        }
+    }
+
     func testVersionOneShipsWithoutSync() {
         XCTAssertFalse(FeatureFlags.iCloudSyncEnabled, """
             iCloud sync is on. docs/privacy-policy.md says this version has none; update it and work \
