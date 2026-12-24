@@ -145,11 +145,15 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertFalse(chapter.isGoneFromStore)
         XCTAssertFalse(recipe.isGoneFromStore)
 
-        context.delete(chapter)
-        context.delete(recipe)
-        try context.save()
+        context.autosaveEnabled = false
+        context.deleteNow([chapter, recipe])
         XCTAssertTrue(chapter.isGoneFromStore)
         XCTAssertTrue(recipe.isGoneFromStore)
+
+        // A second context sees only what was saved, as the next launch does.
+        let nextLaunch = ModelContext(container)
+        XCTAssertEqual(try nextLaunch.fetchCount(FetchDescriptor<Chapter>()), 0)
+        XCTAssertEqual(try nextLaunch.fetchCount(FetchDescriptor<Recipe>()), 0)
     }
 
     // MARK: What the screens say

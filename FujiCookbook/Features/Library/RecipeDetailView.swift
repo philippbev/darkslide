@@ -111,7 +111,7 @@ struct RecipeDetailView: View {
         }
         .confirmationDialog("Delete “\(recipe.name)”?", isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
             Button("Delete Recipe", role: .destructive) {
-                modelContext.delete(recipe)
+                modelContext.deleteNow([recipe])
                 dismiss()
             }
             Button("Cancel", role: .cancel) {}
