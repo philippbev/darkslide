@@ -37,7 +37,7 @@ Regeln: Werte nur durch Abstand trennen, **kein „·“ als Trenner**. Keine Ve
 
 ## Farben (semantische Tokens)
 
-**Palette „Neutral mit Blau“ (Entscheidung 24.12.2026):** Alle Grautöne sind reines Grau (R = G = B), dazu Weiß und Schwarz. Kein Beige und kein Creme, auch keine kühl getönten Grautöne: Die Fläche um Fotos und Filmfarben soll neutral sein. Blau trägt nur, was aktiv oder ausgewählt ist, die Hauptaktion und Text-Buttons. Was nur informiert (Archivnummern, Zähler, Werte, Symbole in Zeilen), ist `textPrimary`. In der Navigationsleiste sind Knöpfe `textPrimary` (`dsBarItem()`); nur ihre eine Hauptaktion bleibt blau. `testGraysAreNeutral` prüft die Grautöne. Nebentext nutzt `textSecondary` statt `.secondary`: Das Systemgrau ist bläulich und auf dem Grund zu schwach. Ausnahme sind Ansichten über Fotos.
+**Palette „Neutral mit Blau“ (Entscheidung 24.12.2026):** Alle Grautöne sind reines Grau (R = G = B), dazu Weiß und Schwarz. Kein Beige und kein Creme, auch keine kühl getönten Grautöne: Die Fläche um Fotos und Filmfarben soll neutral sein. Blau trägt nur, was aktiv oder ausgewählt ist, die Hauptaktion und Text-Buttons. Was nur informiert (Archivnummern, Zähler, Werte, Symbole in Zeilen), ist `textPrimary`. In der Navigationsleiste sind Knöpfe `textPrimary` (`dsBarItem()`); nur ihre eine Hauptaktion („+“, Save, Import …) ist blau gefüllt mit weißer Schrift (`dsProminent()`); ein „Done“, das nur schließt, ist keine Hauptaktion. Der geerbte Tint und `AccentColor` sind `signalText`, weil das System damit Text und Symbole zeichnet; blaue Flächen nennen `signal` ausdrücklich. `testGraysAreNeutral` prüft die Grautöne. Nebentext nutzt `textSecondary` statt `.secondary`: Das Systemgrau ist bläulich und auf dem Grund zu schwach. Ausnahme sind Ansichten über Fotos.
 
 | Token | Hell | Dunkel | Verwendung |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Regeln: Werte nur durch Abstand trennen, **kein „·“ als Trenner**. Keine Ve
 | `danger` | Systemrot | Systemrot | nur zerstörende Aktionen (Löschen), über `role: .destructive`; nie als Deko |
 | `chromeGlass` | `background` @ 88 % + Material | dito | schwebende Leisten < iOS 26 |
 
-`AccentColor` im Asset-Katalog wird **erst in Phase 5** auf `signal` gesetzt (sonst färbt es sofort alle alten Views um). Umsetzung als Color Sets (Any/Dark) oder Helper `Color(light:dark:)` über `UIColor { traits in … }`.
+`AccentColor` im Asset-Katalog steht auf `signalText`. Umsetzung als Color Sets (Any/Dark) oder Helper `Color(light:dark:)` über `UIColor { traits in … }`.
 
 ## Farben der Filmsimulationen
 Jede Simulation hat eine feste Farbe mit Kürzel. Verwendung: Farbfläche/Spalte an Rezepten, Kürzel-Badge im Import. Text darauf in der angegebenen Farbe.
@@ -123,7 +123,7 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 **DataFieldRow** – Reihe gleich breiter Felder mit `fieldLabel` über `valueMono`, getrennt durch 1.5-pt-Linien (z. B. ARCHIV 024 | KAMERA 5/7; QUELLE | MODUS | AUSWAHL).
 **RecipeRow** – Grid: Simulationsspalte 52 pt (Kürzel oben, Nummer unten) | Name (`headline`, 1 Zeile) + `metaMono` | Slot-Badge (kleine HardwareKey-Optik mit LED + „C1“). Zeilen getrennt durch 1.5 pt, gesamte Liste in einem Archivrahmen.
 **Barcode** – rein dekorativ, aus der Rezept-ID deterministisch erzeugte Strichbreiten 1–3 pt, Höhe 24–28, `accessibilityHidden(true)`.
-**ContactSheet** (Import) – 3 Spalten, Abstand 3 auf `textPrimary`-Grund im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
+**ContactSheet** (Import) – 3 Spalten, Abstand 3 auf schwarzem Grund (`filmEdge`, in beiden Modi) im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
 **Tag** – eckig, Rahmen 1.5, `metaMono` 11 Bold (z. B. Roll STREET).
 **FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste. Eine Statuszeile und eine Tastenreihe, mehr nicht: Ohne Kamera wird die Primär-Taste zu „Connect Camera“, statt gesperrt über einem Link zu stehen. So bleibt die Leiste auf den kurzen Displays des iPhone Duo flach.
 

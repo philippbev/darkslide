@@ -58,6 +58,7 @@ struct CameraImportView: View {
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.dsBarItem() }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Import (\(selected.count))") { performImport() }
+                    .dsProminent()
                     .disabled(selected.isEmpty)
             }
         }

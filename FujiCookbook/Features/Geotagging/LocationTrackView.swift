@@ -29,7 +29,7 @@ struct LocationTrackView: View {
             .padding(DSSpacing.screenMargin)
         }
         .background(DSColor.background.ignoresSafeArea())
-        .tint(DSColor.signal)
+        .tint(DSColor.signalText)
         .navigationTitle("Location Track")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -174,7 +174,7 @@ struct CameraClockOffsetView: View {
         }
         .navigationTitle("Camera Clock")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() } }
     }
 }
 

@@ -30,8 +30,12 @@ enum DSAppearance {
 
 extension View {
     /// A navigation bar control in the text color: Close, Edit, the gear, a menu. The signal blue
-    /// stays with the bar's one primary action, which keeps the tint it inherits.
+    /// stays with the bar's one primary action, `dsProminent()`.
     func dsBarItem() -> some View { tint(DSColor.textPrimary) }
+
+    /// The one primary action of a bar or an empty state, such as Save: white on the signal blue. The
+    /// fill is named here because the tint the screens inherit is the lighter blue made for text.
+    func dsProminent() -> some View { buttonStyle(.borderedProminent).tint(DSColor.signal) }
 }
 
 /// A section's mono caption over its content: "WHAT CHANGES".

@@ -201,7 +201,7 @@ struct RecipeDetailView: View {
                         }
                     }
                     .padding(DSSize.contactSheetSpacing)
-                    .background(DSColor.textPrimary)
+                    .background(DSColor.filmEdge)
                 }
                 .overlay(Rectangle().strokeBorder(DSColor.rule, lineWidth: DSLine.rule))
             }

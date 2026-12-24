@@ -73,7 +73,7 @@ struct ConnectionGuideView: View {
             }
             .navigationTitle("Connection Help")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() } }
         }
     }
 

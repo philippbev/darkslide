@@ -81,7 +81,7 @@ struct ChapterDetailView: View {
         }
         .background(DSColor.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) { actionBar }
-        .tint(DSColor.signal)
+        .tint(DSColor.signalText)
         .navigationTitle(chapter.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

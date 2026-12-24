@@ -62,6 +62,7 @@ struct PushView: View {
             if camera.session.isConnected, model != nil, camera.slotWriter.canPush {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Push (\(assignments.count))") { showingConfirm = true }
+                        .dsProminent()
                         .disabled(assignments.isEmpty || isPushing)
                 }
             }
@@ -91,7 +92,7 @@ struct PushView: View {
         } actions: {
             if diagnosticMode {
                 Button("Connect Demo Camera") { Task { await camera.connector.connectDemo() } }
-                    .buttonStyle(.borderedProminent)
+                    .dsProminent()
             }
         }
     }

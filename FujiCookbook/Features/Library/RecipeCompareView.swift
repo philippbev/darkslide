@@ -118,8 +118,7 @@ struct RecipeCompareView: View {
             Button { showingPicker = true } label: {
                 Label("Choose Recipe", systemImage: "plus.circle")
             }
-            .buttonStyle(.borderedProminent)
-            .tint(DSColor.signal)
+            .dsProminent()
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 28)
@@ -219,7 +218,7 @@ struct RecipeCompareView: View {
 
     private func tint(_ status: DiffStatus) -> Color {
         switch status {
-        case .same: return DSColor.signal
+        case .same: return DSColor.signalText
         case .differs, .setOnlyInA, .setOnlyInB: return DSColor.caution
         default: return DSColor.textSecondary.opacity(0.6)
         }

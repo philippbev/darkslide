@@ -101,6 +101,16 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(Tokens.caution.dark, 0xE08C34)
     }
 
+    /// The system draws text and symbols in the accent color, so it is the signal as text: the fill's
+    /// darker blue falls below 4.5:1 on the dark ground.
+    func testAccentColorIsTheSignalAsText() throws {
+        let accent = try XCTUnwrap(UIColor(named: "AccentColor"))
+        for (style, scheme) in [(UIUserInterfaceStyle.light, ColorScheme.light), (.dark, .dark)] {
+            let resolved = accent.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
+            XCTAssertEqual(hex(of: resolved), Tokens.signalText.hex(for: scheme), "\(scheme)")
+        }
+    }
+
     /// `danger` is the system red itself, which iOS may retune between versions, so this reads the
     /// red the system gives now. On a key the label is bold 17 pt, large text, so 3:1 applies.
     func testDangerIsTheSystemRedAndReadsOnAKey() {

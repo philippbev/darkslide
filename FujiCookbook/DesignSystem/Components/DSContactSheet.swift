@@ -77,7 +77,8 @@ struct DSCheckbox: View {
     }
 }
 
-/// The contact sheet: three columns 3 pt apart on the text color, in an archive frame.
+/// The contact sheet: three columns 3 pt apart on black like the film itself, in both modes, so a
+/// frame that is dimmed because it isn't selected darkens instead of washing out.
 struct DSContactSheetGrid<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -88,7 +89,7 @@ struct DSContactSheetGrid<Content: View>: View {
     var body: some View {
         LazyVGrid(columns: Self.columns, spacing: DSSize.contactSheetSpacing) { content }
             .padding(DSSize.contactSheetSpacing)
-            .background(DSColor.textPrimary)
+            .background(DSColor.filmEdge)
             .overlay(Rectangle().strokeBorder(DSColor.rule, lineWidth: DSLine.rule))
     }
 }

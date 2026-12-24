@@ -161,7 +161,7 @@ struct CameraView: View {
             }
             .background(DSColor.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { if showsSlots { actionBar } }
-            .tint(DSColor.signal)
+            .tint(DSColor.signalText)
             .navigationBarTitleDisplayMode(.inline)
             .settingsToolbarItem()
             .toolbar {

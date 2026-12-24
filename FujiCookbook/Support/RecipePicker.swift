@@ -189,6 +189,7 @@ struct RecipePickerSheet: View {
                     onDone(selection)
                     dismiss()
                 }
+                .dsProminent()
             }
         }
     }

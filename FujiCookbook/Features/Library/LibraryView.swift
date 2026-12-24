@@ -368,7 +368,7 @@ struct LibraryView: View {
                 Image(systemName: "plus")
             }
             // The header's one primary action, filled in the signal color.
-            .buttonStyle(.borderedProminent)
+            .dsProminent()
             .accessibilityLabel("New Recipe")
         }
         // The title lives in the list (see `libraryColumn`); an empty principal item keeps the

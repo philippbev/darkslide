@@ -58,7 +58,7 @@ struct ImportReviewView: View {
                     Button("Cancel") { dismiss() }.dsBarItem()
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Import") { performImport() }
+                    Button("Import") { performImport() }.dsProminent()
                 }
             }
             .alert("Couldn't Import Recipes", isPresented: Binding(isPresent: $importFailure)) {

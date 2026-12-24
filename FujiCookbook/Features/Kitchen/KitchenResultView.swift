@@ -142,11 +142,12 @@ struct KitchenResultView: View {
         .navigationTitle(successes.isEmpty ? "Develop failed" : successes.count > 1 ? "\(successes.count) Developed" : "Developed")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button(onContinueTest == nil ? "Done" : "Continue Camera Test") {
                     dismiss()
                     onContinueTest?()
                 }
+                .dsBarItem()
             }
         }
         .photoExportPresentation(share: $shareItem, message: $saveMessage)

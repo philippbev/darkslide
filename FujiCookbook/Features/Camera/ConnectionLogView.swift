@@ -42,7 +42,7 @@ struct ConnectionLogView: View {
                     .disabled(entries.isEmpty)
                     .dsBarItem()
             }
-            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() }
         }
     }
 

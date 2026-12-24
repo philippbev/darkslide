@@ -188,6 +188,7 @@ struct SettingsView: View {
                 Label(diagnosticsCleared ? "Diagnostics Cleared" : "Clear Diagnostics",
                       systemImage: diagnosticsCleared ? "checkmark" : "trash")
             }
+            .tint(DSColor.danger)
             .disabled(diagnosticsCleared || camera.session.status.isBusy)
             if let recoveryExportStatus {
                 Text(recoveryExportStatus).font(.caption).foregroundStyle(DSColor.textSecondary)
@@ -291,8 +292,8 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Done") { dismiss() }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Done") { dismiss() }.dsBarItem()
             }
         }
     }

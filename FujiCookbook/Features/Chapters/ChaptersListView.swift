@@ -73,6 +73,7 @@ struct ChaptersListView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { askForName() } label: { Label("New Roll", systemImage: "plus") }
+                    .dsProminent()
             }
         }
         // Two devices that each seeded a new library meet with two starter rolls once they sync.
@@ -138,7 +139,7 @@ struct ChaptersListView: View {
             Text("A Roll holds a recipe for each of the camera's custom slots C1–C\(Chapter.maxSlots) and loads them all at once. Slots can stay empty.")
         } actions: {
             Button("New Roll") { askForName() }
-                .buttonStyle(.borderedProminent)
+                .dsProminent()
                 .disabled(recipes.isEmpty)
             if recipes.isEmpty {
                 Text("Create some recipes in the Library first.")

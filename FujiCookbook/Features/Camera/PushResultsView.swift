@@ -122,7 +122,7 @@ struct PushResultsView: View {
                     ShareLink(item: report) { Label("Share", systemImage: "square.and.arrow.up") }
                         .dsBarItem()
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() }
             }
         }
     }

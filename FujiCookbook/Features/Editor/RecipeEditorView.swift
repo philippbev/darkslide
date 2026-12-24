@@ -62,6 +62,7 @@ struct RecipeEditorView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { save() }
+                    .dsProminent()
                     .disabled(!draft.canSave)
             }
         }

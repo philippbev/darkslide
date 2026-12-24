@@ -35,7 +35,7 @@ struct PhotoImportView: View {
     var body: some View {
         content
             .background(DSColor.background.ignoresSafeArea())
-            .tint(DSColor.signal)
+            .tint(DSColor.signalText)
             .navigationTitle("Light Table")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -308,6 +308,7 @@ struct PhotoImportView: View {
                         model.setPeriod(.days(from: dayRange.from, to: dayRange.to))
                         choosingDays = false
                     }
+                    .dsProminent()
                 }
             }
         }
