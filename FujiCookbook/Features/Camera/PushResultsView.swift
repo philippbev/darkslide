@@ -104,6 +104,7 @@ struct PushResultsView: View {
                     }
                 }
             }
+            .paperBackground()
             .navigationTitle("Push Results")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

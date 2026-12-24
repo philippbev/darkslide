@@ -51,6 +51,7 @@ struct ImportReviewView: View {
                     }
                 }
             }
+            .paperBackground()
             .navigationTitle("Import Recipes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

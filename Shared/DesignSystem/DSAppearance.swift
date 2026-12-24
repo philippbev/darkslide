@@ -36,6 +36,9 @@ extension View {
     /// The one primary action of a bar or an empty state, such as Save: white on the signal blue. The
     /// fill is named here because the tint the screens inherit is the lighter blue made for text.
     func dsProminent() -> some View { buttonStyle(.borderedProminent).tint(DSColor.signal) }
+
+    /// A system switch that is on fills with the signal blue, for the same reason as `dsProminent()`.
+    func dsSwitchTint() -> some View { tint(DSColor.signal) }
 }
 
 /// A section's mono caption over its content: "WHAT CHANGES".

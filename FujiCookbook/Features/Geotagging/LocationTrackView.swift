@@ -172,6 +172,7 @@ struct CameraClockOffsetView: View {
                 Button("Reset to In Sync") { offset = 0 }.disabled(offset == 0)
             }
         }
+        .paperBackground()
         .navigationTitle("Camera Clock")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() } }

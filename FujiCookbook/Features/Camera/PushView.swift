@@ -45,9 +45,9 @@ struct PushView: View {
                 // A single preselected recipe gets a focused "pick a destination slot" UI;
                 // chapter / multi pushes use the full slot list.
                 if let recipe = preselectedRecipe, preassignedSlots.isEmpty {
-                    singleRecipeList(model, recipe: recipe)
+                    singleRecipeList(model, recipe: recipe).paperBackground()
                 } else {
-                    slotList(model)
+                    slotList(model).paperBackground()
                 }
             }
         }

@@ -42,6 +42,7 @@ struct CameraImportView: View {
 
                 Section {
                     Toggle("Also save as a Roll", isOn: $saveAsChapter)
+                        .dsSwitchTint()
                     if saveAsChapter {
                         TextField(defaultChapterName, text: $chapterName)
                     }
@@ -52,6 +53,7 @@ struct CameraImportView: View {
                 }
             }
         }
+        .paperBackground()
         .navigationTitle("Import from Camera")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
