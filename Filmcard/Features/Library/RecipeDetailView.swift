@@ -69,7 +69,7 @@ struct RecipeDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { recipe.isFavorite.toggle(); recipe.touch() } label: {
+                Button { recipe.toggleFavorite() } label: {
                     Image(systemName: recipe.isFavorite ? "star.fill" : "star")
                         .foregroundStyle(recipe.isFavorite ? DSColor.textPrimary : DSColor.textSecondary)
                 }
@@ -252,6 +252,7 @@ struct RecipeDetailView: View {
             copiedPhoto.recipe = copy
             modelContext.insert(copiedPhoto)
         }
+        modelContext.saveNow()
     }
 
     /// Ask whether to embed photos when the recipe has any; otherwise export straight away.

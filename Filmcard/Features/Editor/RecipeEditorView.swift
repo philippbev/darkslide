@@ -395,6 +395,7 @@ struct RecipeEditorView: View {
         draft.apply(to: recipe)
         PhotoDraft.commit(photos.drafts, to: recipe, in: modelContext)
         recipe.touch()
+        modelContext.saveNow()
         dismiss()
     }
 

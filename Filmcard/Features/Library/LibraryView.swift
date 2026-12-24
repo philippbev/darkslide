@@ -214,7 +214,7 @@ struct LibraryView: View {
                         Button(role: .destructive) { delete(recipe) } label: {
                             Label("Delete", systemImage: "trash")
                         }.tint(.red)
-                        Button { toggleFavorite(recipe) } label: {
+                        Button { recipe.toggleFavorite() } label: {
                             Label("Favorite", systemImage: recipe.isFavorite ? "star.slash" : "star")
                         }.tint(DSColor.signal)
                     }
@@ -421,11 +421,6 @@ struct LibraryView: View {
         } catch {
             AppLog.error(.data, "Numbering recipes failed — \(AppLog.bounded(error))")
         }
-    }
-
-    private func toggleFavorite(_ recipe: Recipe) {
-        recipe.isFavorite.toggle()
-        recipe.touch()
     }
 
     private func delete(_ recipe: Recipe) {

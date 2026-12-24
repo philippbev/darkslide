@@ -215,4 +215,10 @@ extension Recipe {
     var hasPreservedUnsupportedFields: Bool { unsupportedFieldsData.count > 2 }
 
     func touch() { updatedAt = Date() }
+
+    func toggleFavorite() {
+        isFavorite.toggle()
+        touch()
+        modelContext?.saveNow()
+    }
 }

@@ -148,6 +148,7 @@ struct CameraImportView: View {
             summary += "\nSaved roll “\(chapter.name)” with \(count) recipe\(count == 1 ? "" : "s")."
         }
 
+        modelContext.saveNow()
         importSummary = summary
         didImport = true
     }

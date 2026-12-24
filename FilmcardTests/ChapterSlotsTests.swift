@@ -156,6 +156,32 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertEqual(try nextLaunch.fetchCount(FetchDescriptor<Recipe>()), 0)
     }
 
+    /// Autosave takes ten seconds and more, and an app force-quit before that lost the change.
+    func testAFavoriteAndARollEditAreSavedAtOnce() throws {
+        let container = try ModelContainer(for: SharedModelStore.schema,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        defer { withExtendedLifetime(container) {} }
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
+        let recipe = Recipe(name: "Natura")
+        context.insert(chapter)
+        context.insert(recipe)
+        try context.save()
+
+        recipe.toggleFavorite()
+        let afterFavorite = ModelContext(container)
+        XCTAssertEqual(try afterFavorite.fetch(FetchDescriptor<Recipe>()).map(\.isFavorite), [true])
+
+        chapter.editSlots { $0.swap(2, 5) }
+        let afterSwap = ModelContext(container)
+        XCTAssertEqual(try afterSwap.fetch(FetchDescriptor<Chapter>()).map(\.slotAssignments), [[5: a]])
+
+        chapter.rename(to: "Winter")
+        let afterRename = ModelContext(container)
+        XCTAssertEqual(try afterRename.fetch(FetchDescriptor<Chapter>()).map(\.name), ["Winter"])
+    }
+
     // MARK: What the screens say
 
     func testSummaryCountsAndNamesInSlotOrder() {
