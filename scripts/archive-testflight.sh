@@ -28,12 +28,12 @@ archive="${1:?usage: $0 <path>.xcarchive}"
 base=$(sed -n 's/^APP_IDENTIFIER_BASE = *//p' Config/Base.xcconfig)
 entitlements=Config/PersonalTeam-App.entitlements
 
-xcodebuild archive -scheme FujiCookbook -configuration Release \
+xcodebuild archive -scheme Filmcard -configuration Release \
     -destination 'generic/platform=iOS' -archivePath "$archive" -quiet \
     APP_IDENTIFIER_BASE="$base" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
     CODE_SIGNING_ALLOWED=NO
 
-app="$archive/Products/Applications/FujiCookbook.app"
+app="$archive/Products/Applications/Filmcard.app"
 plist="$app/Info.plist"
 buddy=/usr/libexec/PlistBuddy
 group=$($buddy -c 'Print :FCAppGroupIdentifier' "$plist")

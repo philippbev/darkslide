@@ -40,4 +40,4 @@ Bei Fill aller Ebenen „Automatic“ lassen (die Farbe kommt aus der SVG).
 - 29 pt: Karte, Nummernfeld und Strichcode sind noch erkennbar.
 
 ## 5. Speichern
-Als `AppIcon.icon` speichern und die bisherige Datei ersetzen (`docs/fork/design/app-icon/AppIcon.icon` und `FujiCookbook/AppIcon.icon`). Name und Build-Setting bleiben `AppIcon`, in Xcode muss nichts umgestellt werden.
+Als `AppIcon.icon` speichern und die bisherige Datei ersetzen (`docs/fork/design/app-icon/AppIcon.icon` und `Filmcard/AppIcon.icon`). Name und Build-Setting bleiben `AppIcon`, in Xcode muss nichts umgestellt werden.

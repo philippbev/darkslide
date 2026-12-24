@@ -143,7 +143,7 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 **Konzept:** Die Rezeptkarte der App (Archivkarte mit Nummernfeld, Datenzeilen und Strichcode) schwebt leicht gekippt im Klein-blauen Entwicklerbad. Es gibt kein Gefäß: Der ganze Hintergrund ist die Flüssigkeit. Ein Lichtnetz – Licht, das durch die Flüssigkeit fällt – gibt dem Bad Tiefe; Liquid Glass macht es als feines Relief sichtbar. Ein kurzer Schatten lässt die Karte schweben. Das Loch in der Lasche ist ausgeschnitten, man sieht das Bad dahinter. Ersetzt v2.6 „Rezeptkarte im Entwicklertank“.
 
 **Dateien:**
-- **Endprodukt:** `docs/fork/design/app-icon/AppIcon.icon` (Icon Composer, iOS). Eingebunden als `FujiCookbook/AppIcon.icon` im App-Target; Name und Build-Setting `AppIcon` unverändert.
+- **Endprodukt:** `docs/fork/design/app-icon/AppIcon.icon` (Icon Composer, iOS). Eingebunden als `Filmcard/AppIcon.icon` im App-Target; Name und Build-Setting `AppIcon` unverändert.
 - **Quell-Ebenen:** `docs/fork/design/app-icon/v3/` – sieben SVGs (1024 px, nur Flächen, Lage und Drehung schon eingerechnet), Vorschauen hell/dunkel, Checkliste `icon-composer.md`.
 - **Skizzen:** Design-Fläche „Darkslide – App-Icon Skizzen“ (claude.ai), Artboard „K1 – Lichtnetz“. Verworfen: A–I, J, L, K2–K4.
 - Die Figma-Datei „Darkslide – App Icon“ zeigt noch v2.6 und ist nur noch Archiv.
@@ -190,7 +190,7 @@ Der Hintergrund ist keine Ebene, sondern die Füllung des Icons.
 - **Übergang:** Bis zum Ende von Phase 5 ist ein gemischter Zustand (alte Tab-Leiste, alte Screens mit neuem Blau in Systemknöpfen) akzeptiert.
 
 ## Umsetzungsregeln für Phase 1
-- Tokens zentral: `FujiCookbook/DesignSystem/` (`DSColors.swift`, `DSSimulationColors.swift`, `DSTypography.swift`, `DSMetrics.swift`, `Components/…`). v2 **ersetzt** v1 vollständig; v1-Typen werden entfernt. Nach `Shared/` nur, was die ShareExtension braucht.
+- Tokens zentral: `Filmcard/DesignSystem/` (`DSColors.swift`, `DSSimulationColors.swift`, `DSTypography.swift`, `DSMetrics.swift`, `Components/…`). v2 **ersetzt** v1 vollständig; v1-Typen werden entfernt. Nach `Shared/` nur, was die ShareExtension braucht.
 - Komponenten als `ButtonStyle`, `ToggleStyle`, `ViewModifier` und kleine Views; keine hartkodierten Farben/Fonts in Views.
 - Simulationsfarben an das bestehende Filmsimulations-Enum hängen (eine Quelle der Wahrheit).
 - **Phase 1 = Fundament + Komponenten + Galerie-Screen** (unter Settings ▸ Diagnostics), hell und dunkel, plus SwiftUI-Previews. Views, die schon v1 nutzen (`PhotoImportView`, `LocationTrackView`), nur so weit anpassen, dass sie mit v2 kompilieren – neue Tokens und Komponenten, kein neues Layout. Alle anderen Views erst in Phase 5.

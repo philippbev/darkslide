@@ -1,7 +1,7 @@
 # Recipe comparison
 
 *Code: `Shared/Services/SettingsDiff.swift` (the engine), `Shared/Services/RecipeApplicability.swift`
-(which controls apply), `FujiCookbook/Features/Library/RecipeCompareView.swift` (the screen). Tests:
+(which controls apply), `Filmcard/Features/Library/RecipeCompareView.swift` (the screen). Tests:
 `SettingsDiffTests`, `RecipeApplicabilityTests`.*
 
 **Compare Settings…** in a recipe's ⋯ menu compares that recipe with a second one picked from the

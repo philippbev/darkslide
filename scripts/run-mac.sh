@@ -8,12 +8,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 derived="${DERIVED_DATA:-build/DerivedDataMac}"
-xcodebuild build -scheme FujiCookbook -destination 'platform=macOS,variant=Mac Catalyst' \
+xcodebuild build -scheme Filmcard -destination 'platform=macOS,variant=Mac Catalyst' \
     -derivedDataPath "$derived" DEVELOPMENT_TEAM= CODE_SIGNING_ALLOWED=NO -quiet
 
-app="$derived/Build/Products/Debug-maccatalyst/FujiCookbook.app"
+app="$derived/Build/Products/Debug-maccatalyst/Filmcard.app"
 group=$(/usr/libexec/PlistBuddy -c "Print :FCAppGroupIdentifier" "$app/Contents/Info.plist")
-entitlements=$(mktemp -t fujicookbook-entitlements)
+entitlements=$(mktemp -t filmcard-entitlements)
 sed "s/\$(APP_GROUP_IDENTIFIER)/$group/" Config/LocalMac.entitlements > "$entitlements"
 
 codesign --force --sign - --entitlements "$entitlements" "$app"

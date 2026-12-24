@@ -13,7 +13,7 @@ code.
 Two things must never be committed:
 
 - `Config/Local.xcconfig`. It is git-ignored; keep it that way.
-- A `DEVELOPMENT_TEAM` in `FujiCookbook.xcodeproj/project.pbxproj`. Xcode's Signing & Capabilities
+- A `DEVELOPMENT_TEAM` in `Filmcard.xcodeproj/project.pbxproj`. Xcode's Signing & Capabilities
   pane writes one there when you pick a team. Set your team in `Config/Local.xcconfig` instead. CI
   fails a pull request that adds one.
 

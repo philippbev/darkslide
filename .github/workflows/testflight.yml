@@ -11,8 +11,8 @@ on:
       - scripts/archive-testflight.sh
       - scripts/check-entitlements.sh
       - Config/**
-      - FujiCookbook.xcodeproj/**
-      - FujiCookbook/Info.plist
+      - Filmcard.xcodeproj/**
+      - Filmcard/Info.plist
 
 permissions:
   contents: read
@@ -130,6 +130,6 @@ jobs:
           export_archive export "$RUNNER_TEMP/signed"
           ditto -xk "$RUNNER_TEMP"/signed/*.ipa "$RUNNER_TEMP/unpacked"
           base=$(sed -n 's/^APP_IDENTIFIER_BASE = *//p' Config/Base.xcconfig)
-          scripts/check-entitlements.sh "$RUNNER_TEMP/unpacked/Payload/FujiCookbook.app" "$TEAM_ID" "$base"
+          scripts/check-entitlements.sh "$RUNNER_TEMP/unpacked/Payload/Filmcard.app" "$TEAM_ID" "$base"
 
           export_archive upload "$RUNNER_TEMP/uploaded"
