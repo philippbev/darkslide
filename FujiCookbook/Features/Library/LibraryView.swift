@@ -440,7 +440,7 @@ struct LibraryView: View {
 
     private func exportSelected() {
         let chosen = recipes.filter { selection.contains($0.persistentModelID) }
-        startExport(chosen, fileName: "Fuji Recipes")
+        startExport(chosen, fileName: "Filmcard Recipes")
     }
 
     private func exportAll() {

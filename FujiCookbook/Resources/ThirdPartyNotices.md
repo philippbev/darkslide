@@ -269,6 +269,6 @@ Apache License; see TRADEMARKS.md.
 
 ---
 
-Fuji Cookbook is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. FUJIFILM
+Filmcard is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. FUJIFILM
 and the camera model names referenced in this software are trademarks of their respective owners,
 used only to identify the hardware the software interoperates with.

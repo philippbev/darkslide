@@ -118,13 +118,13 @@ struct DSArchiveList<Item: Identifiable, Row: View>: View {
         let slot: String?
     }
     let items = [Item(id: "Kodachrome 64", simulation: .classicChrome, slot: "C1"),
-                 Item(id: "Lua de Mel", simulation: .classicNeg, slot: nil),
+                 Item(id: "Late Light", simulation: .classicNeg, slot: nil),
                  Item(id: "Tri-X 400 with a deliberately long name", simulation: .acrosYe, slot: "C4"),
                  Item(id: "Untitled", simulation: nil, slot: nil)]
     return DSArchiveList(items: items) { item in
         DSRecipeRow(simulation: item.simulation, objectNumber: "034", name: item.id,
                     meta: "\(item.simulation?.displayName ?? "None")   Grain Weak", slot: item.slot,
-                    isFavorite: item.id == "Lua de Mel")
+                    isFavorite: item.id == "Late Light")
     }
     .padding()
     .background(DSColor.background)
