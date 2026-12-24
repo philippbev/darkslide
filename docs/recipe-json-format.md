@@ -193,24 +193,26 @@ point, so an integer beyond 2⁵³ loses precision.
 
 A full backup includes a top-level `chapters` array alongside `recipes`. A shared chapter
 (**Share…** on a chapter) is the same shape with one chapter and only the recipes in it, in slot
-order; a slot whose recipe has been deleted is left out, and a recipe that fills two slots is
+order; a slot whose recipe has been deleted is empty in it, and a recipe that fills two slots is
 written once. Each chapter groups recipes by their stable `uuid`:
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `name` | string | ✅ | Chapter display name. |
-| `recipeUUIDs` | array of strings (UUID) | ✅ | Ordered recipe identities this chapter groups, matching the `uuid` of recipes in the same file. |
+| `recipeUUIDs` | array of strings (UUID) | ✅ | Recipe identities this chapter groups, C1 first, matching the `uuid` of recipes in the same file. |
+| `slots` | array of integers | optional | The camera slot (1–7) of each entry in `recipeUUIDs`, in ascending order. Written only when the chapter has an empty slot; without it the recipes sit from C1 up. Additive — older app versions ignore it and close the gaps. |
 
 ```json
-"chapters": [ { "name": "Travel 2025", "recipeUUIDs": ["…uuid-a…", "…uuid-b…"] } ]
+"chapters": [ { "name": "Travel 2025", "recipeUUIDs": ["…uuid-a…", "…uuid-b…"], "slots": [1, 3] } ]
 ```
 
 On restore, the importer remaps these references to the recipes as they're imported
-(`RecipeImporter.applyBatch`), rebuilding the chapters. A recipe the user skips maps to the
-library recipe it matched. References that don't resolve to an imported or matched recipe are
-dropped, and so is a chapter left with none. A chapter whose name and set of recipes match one
-already in the library is not added again. A chapter holds at most seven recipes
-(`Chapter.maxSlots`), one per camera slot; a longer list keeps its first seven.
+(`RecipeImporter.applyBatch`), rebuilding the chapters. A recipe the user skips maps to the library
+recipe it matched. A reference that doesn't resolve to an imported or matched recipe leaves its slot
+empty, and a chapter left with no recipe is dropped. `slots` is ignored as a whole when it has
+another length than `recipeUUIDs`, names a slot twice, or names one outside 1–7. A chapter whose
+name and set of recipes match one already in the library is not added again. A chapter holds at most
+seven recipes (`Chapter.maxSlots`), one per camera slot; a longer list keeps its first seven.
 
 ## 7. Validation behavior (important for bulk)
 

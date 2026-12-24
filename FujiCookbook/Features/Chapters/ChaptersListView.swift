@@ -1,15 +1,18 @@
 import SwiftUI
 import SwiftData
 
-/// Browse, create, and delete Chapters — ordered sets of up to `Chapter.maxSlots` recipes pushed to
-/// the camera's custom slots in one go. Fully usable offline; pushing happens from a chapter's detail.
+/// Browse, create, and delete Chapters — a recipe or nothing for each of the camera's custom slots,
+/// pushed in one go. Fully usable offline; pushing happens from a chapter's detail.
 struct ChaptersListView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Query(sort: \Chapter.updatedAt, order: .reverse) private var chapters: [Chapter]
     @Query(Recipe.listFetch()) private var recipes: [Recipe]
 
-    @State private var editTarget: Identified<Chapter>?
+    /// The phone stack's pushes, as values, so a new roll can open on its own places.
+    @State private var path: [Chapter] = []
+    @State private var showingNewRoll = false
+    @State private var newRollName = ""
     @State private var splitSelection: PersistentIdentifier?
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
@@ -34,7 +37,7 @@ struct ChaptersListView: View {
             }
             .navigationSplitViewStyle(.balanced)
         } else {
-            NavigationStack {
+            NavigationStack(path: $path) {
                 chaptersColumn
             }
         }
@@ -43,7 +46,9 @@ struct ChaptersListView: View {
     @ViewBuilder
     private var detailColumn: some View {
         if let id = splitSelection, let chapter = chapters.first(where: { $0.persistentModelID == id }) {
+            // Per roll, so the place chosen in one roll isn't the one shown in the next.
             NavigationStack { ChapterDetailView(chapter: chapter) }
+                .id(id)
         } else {
             ContentUnavailableView {
                 Label("Select a Roll", systemImage: "film")
@@ -67,7 +72,7 @@ struct ChaptersListView: View {
         .settingsToolbarItem()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { createChapter() } label: { Label("New Roll", systemImage: "plus") }
+                Button { askForName() } label: { Label("New Roll", systemImage: "plus") }
             }
         }
         .navigationDestination(for: Chapter.self) { ChapterDetailView(chapter: $0) }
@@ -75,9 +80,12 @@ struct ChaptersListView: View {
         .onChange(of: starterRollCopyCount, initial: true) { _, count in
             if count > 1 { collapseStarterCopies() }
         }
-        // `Identified`: the chapter's persistentModelID changes on its first autosave.
-        .sheet(item: $editTarget) { target in
-            NavigationStack { ChapterEditorView(chapter: target.value, isNew: true) }
+        .alert("New Roll", isPresented: $showingNewRoll) {
+            TextField(Self.defaultName, text: $newRollName)
+            Button("Cancel", role: .cancel) {}
+            Button("Create") { createChapter() }
+        } message: {
+            Text("Next, tap a slot to put a recipe in it.")
         }
     }
 
@@ -90,7 +98,8 @@ struct ChaptersListView: View {
                 chapterCard(for: chapter, recipesByUUID: byUUID)
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                    .listRowInsets(EdgeInsets(top: DSSpacing.s, leading: DSSpacing.screenMargin,
+                                              bottom: DSSpacing.s, trailing: DSSpacing.screenMargin))
                     .swipeActions(edge: .trailing) {
                         Button(role: .destructive) { modelContext.delete(chapter) } label: {
                             Label("Delete", systemImage: "trash")
@@ -130,9 +139,9 @@ struct ChaptersListView: View {
         ContentUnavailableView {
             Label("No Rolls Yet", systemImage: "film")
         } description: {
-            Text("A Roll groups up to \(Chapter.maxSlots) recipes and pushes them to the camera's custom slots C1–C\(Chapter.maxSlots) all at once.")
+            Text("A Roll holds a recipe for each of the camera's custom slots C1–C\(Chapter.maxSlots) and loads them all at once. Slots can stay empty.")
         } actions: {
-            Button("New Roll") { createChapter() }
+            Button("New Roll") { askForName() }
                 .buttonStyle(.borderedProminent)
                 .disabled(recipes.isEmpty)
             if recipes.isEmpty {
@@ -153,65 +162,82 @@ struct ChaptersListView: View {
         }
     }
 
+    private static let defaultName = "New Roll"
+
+    private func askForName() {
+        newRollName = ""
+        showingNewRoll = true
+    }
+
+    /// Creates the roll with empty places and opens it.
     private func createChapter() {
-        let chapter = Chapter(name: "New Roll")
+        let name = newRollName.trimmingCharacters(in: .whitespaces)
+        let chapter = Chapter(name: name.isEmpty ? Self.defaultName : name)
         modelContext.insert(chapter)
-        editTarget = Identified(value: chapter)
+        // Saved before it is opened: the first save replaces the temporary persistentModelID the
+        // selection and the path go by.
+        do {
+            try modelContext.save()
+        } catch {
+            AppLog.error(.data, "Saving a new roll failed — \(AppLog.bounded(error))")
+        }
+        if isSplit { splitSelection = chapter.persistentModelID } else { path.append(chapter) }
     }
 }
 
-/// A chapter's card. The slot strip mirrors the camera's custom slots so it's clear at a glance
-/// which are filled.
+/// A chapter's archive card: its name and count, the seven places with an LED each, and the names of
+/// the recipes in them.
 private struct ChapterRow: View {
     let chapter: Chapter
     let recipesByUUID: [UUID: Recipe]
 
-    private var recipeNames: String {
-        let names = chapter.recipeUUIDs.map { recipesByUUID[$0]?.name ?? "Missing recipe" }
-        return names.isEmpty ? "No recipes yet" : names.joined(separator: " · ")
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
+        let slots = chapter.slots
+        let count = RollSummary.count(slots)
+        let names = RollSummary.names(slots) { recipesByUUID[$0]?.name }
+        DSArchiveCard {
+            HStack(alignment: .firstTextBaseline, spacing: DSSpacing.m) {
                 Text(chapter.name)
                     .font(DSFont.headline)
                     .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
-                Spacer()
-                Text("\(chapter.recipeUUIDs.count) of \(Chapter.maxSlots)")
-                    .font(.caption.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(DSColor.signalText)
+                Spacer(minLength: 0)
+                Text(count).dsMetaMono(DSColor.signalText)
             }
-            slotStrip
-                .padding(.top, 14)
-            Text(recipeNames)
-                .font(.footnote)
+            .padding(DSSpacing.m)
+            DSRule()
+            HStack(spacing: 0) {
+                ForEach(ChapterSlots.range, id: \.self) { slot in
+                    if slot > ChapterSlots.range.lowerBound {
+                        Rectangle().fill(DSColor.separator).frame(width: DSLine.hairline)
+                    }
+                    place(slot, isFilled: slots[slot] != nil)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            DSRule()
+            Text(names)
+                .font(DSFont.subhead)
                 .foregroundStyle(DSColor.textSecondary)
                 .lineLimit(2)
-                .padding(.top, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(DSSpacing.m)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .themedCard()
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(chapter.name), \(chapter.recipeUUIDs.count) of \(Chapter.maxSlots) slots filled. \(recipeNames)")
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(chapter.name), \(slots.filled.count) of \(Chapter.maxSlots) slots filled. \(names)")
     }
 
-    private var slotStrip: some View {
-        HStack(spacing: 6) {
-            ForEach(1...Chapter.maxSlots, id: \.self) { index in
-                let filled = index <= chapter.recipeUUIDs.count
-                Text("C\(index)")
-                    .font(.caption2.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(filled ? DSColor.signalText : DSColor.textSecondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
-                    .background(filled ? DSColor.panel : DSColor.panel,
-                                in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-            }
+    private func place(_ slot: Int, isFilled: Bool) -> some View {
+        VStack(spacing: DSSpacing.xs) {
+            DSLED(isOn: isFilled, size: 6)
+            Text("C\(slot)")
+                .dsSmallMono(size: 11, weight: .bold)
+                .foregroundStyle(isFilled ? DSColor.textPrimary : DSColor.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, DSSpacing.s)
     }
 }

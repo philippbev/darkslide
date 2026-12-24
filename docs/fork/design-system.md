@@ -14,7 +14,7 @@ Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum R
 | Tab | SF Symbol | Aufgabe | Vorher |
 |---|---|---|---|
 | **Recipes** | `rectangle.stack` | Alle Rezepte als Archivkarten | Recipes |
-| **Rolls** | `film` | Sätze von genau sieben Rezepten, als Ganzes auf C1–C7 ladbar | Chapters |
+| **Rolls** | `film` | Sieben feste Plätze C1–C7, je ein Rezept oder leer, als Ganzes ladbar | Chapters |
 | **Darkroom** | `camera.filters` | Rezepte an RAW-Dateien testen, Rezepte aus Bildern auslesen | Kitchen |
 | **Camera** | `camera.aperture` | Geräte-Panel, Slots C1–C7, Import | Camera |
 
@@ -22,7 +22,7 @@ Der Tab „Ideen“ aus früheren Fassungen existiert nicht. Offen: Suche als ei
 
 **Import-Screen:** Titel **„Light Table“** (Leuchttisch mit Kontaktbogen).
 
-**Rolls – Regel:** Eine Roll hat **immer genau sieben Plätze**, C1 bis C7, in fester Reihenfolge. Eine Roll lässt sich mit einem Tipp komplett auf die Kamera laden und als Ganzes teilen (Nachfolger des Chapter-Exports). Bestehende Chapters mit mehr als sieben Rezepten müssen bei der Umstellung aufgeteilt werden (Migration noch zu spezifizieren). In der UI heißt das Feld **ROLL** statt KAPITEL.
+**Rolls – Regel:** Eine Roll hat **immer genau sieben Plätze**, C1 bis C7, in fester Reihenfolge. Jeder Platz enthält ein Rezept oder ist leer (Entscheidung 24.12.2026); beim Laden bleibt ein leerer Platz auf der Kamera unverändert. Entfernen leert nur den einen Platz, Umsortieren tauscht zwei Plätze. Eine Roll lässt sich mit einem Tipp komplett auf die Kamera laden und als Ganzes teilen (Nachfolger des Chapter-Exports). Bestehende Chapters hatten nie mehr als sieben Rezepte und bleiben ohne Migration, wie sie sind. In der UI heißt das Feld **ROLL** statt KAPITEL.
 
 ## Richtung
 **iOS-Struktur mit mutigen Details aus Hardware-Instrument und technischem Archiv, Begriffe aus dem Fotolabor.**
@@ -130,7 +130,8 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 2. **Rezept-Detail** – ArchiveCard wie oben, Tags, FloatingActionBar „Auf Kamera laden“ + Teilen.
 3. **Camera** – Large Title, DevicePanel, SlotKey-Raster C1–C7 + Import-Kachel, Archivkarte des gewählten Slots mit drei Knobs (FARBE, KORN, DYNAMIK), FloatingActionBar „Rezept in C3 laden“ + „Rückgängig“.
 4. **Light Table (Import)** – DataFieldRow (QUELLE | MODUS | AUSWAHL n/m), Panel „Standort aus Aufzeichnung“ mit HardwareSwitch, ContactSheet nach Tagen, FloatingActionBar mit Ziel + „N Bilder importieren“, oben „ALLE/KEINE“.
-5. **Rolls** und **Darkroom** – Layout noch zu entwerfen.
+5. **Rolls** – Liste: je Roll eine Archivkarte mit Name und Zähler (3/7), sieben kleinen Plätzen mit LED und den Rezeptnamen. Detail: Large Title + Zähler, SlotKey-Raster C1–C7, Archivkarte des gewählten Platzes mit den Text-Tasten „Replace…“, „Swap…“, „Remove“, FloatingActionBar „Load Roll onto Camera“ + Teilen. Ein Tipp auf einen leeren Platz öffnet die Rezeptauswahl.
+6. **Darkroom** – Layout noch zu entwerfen.
 
 ## App-Icon (v2.7, fertig)
 **Konzept:** Die Rezeptkarte der App (Archivkarte mit Nummernfeld, Datenzeilen und Strichcode) schwebt leicht gekippt im Klein-blauen Entwicklerbad. Es gibt kein Gefäß: Der ganze Hintergrund ist die Flüssigkeit. Ein Lichtnetz – Licht, das durch die Flüssigkeit fällt – gibt dem Bad Tiefe; Liquid Glass macht es als feines Relief sichtbar. Ein kurzer Schatten lässt die Karte schweben. Das Loch in der Lasche ist ausgeschnitten, man sieht das Bad dahinter. Ersetzt v2.6 „Rezeptkarte im Entwicklertank“.

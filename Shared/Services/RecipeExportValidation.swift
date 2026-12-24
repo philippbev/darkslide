@@ -58,19 +58,19 @@ struct RecipeExportSnapshot {
     /// so the chapter re-links to them on import the way a backup's chapters do.
     ///
     /// `recipes` is the library to resolve the chapter's slots against. A slot whose recipe is gone
-    /// is left out of the file and of the chapter in it, so what arrives is a chapter with no holes.
+    /// is left out of the file and empty in the chapter in it; the other places keep their numbers.
     /// Nil when no slot resolves: a file without recipes can't be imported.
     static func chapter(_ chapter: Chapter, recipes: [Recipe], includePhotos: Bool) -> RecipeExportSnapshot? {
         let byUUID = Dictionary(recipes.map { ($0.uuid, $0) }, uniquingKeysWith: { first, _ in first })
-        let slots = chapter.recipeUUIDs.filter { byUUID[$0] != nil }
+        let slots = chapter.slots.mapRecipes { byUUID[$0]?.uuid }
         guard !slots.isEmpty else { return nil }
         // A recipe that fills two slots is written once; both slots refer to it.
         var written = Set<UUID>()
-        let entries = slots.filter { written.insert($0).inserted }
+        let entries = slots.recipeUUIDs.filter { written.insert($0).inserted }
             .compactMap { byUUID[$0] }
             .map { entry($0, includePhotos: includePhotos, includeIdentity: true) }
         return RecipeExportSnapshot(shape: .many, entries: entries,
-                                    chapters: [PortableChapter(name: chapter.name, recipeUUIDs: slots)])
+                                    chapters: [PortableChapter(name: chapter.name, slots: slots)])
     }
 
     private static func entry(_ recipe: Recipe, includePhotos: Bool, includeIdentity: Bool = false,

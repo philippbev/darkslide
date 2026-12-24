@@ -113,7 +113,7 @@ enum RecipePortability {
     }
 
     static func portableChapter(from chapter: Chapter) -> PortableChapter {
-        PortableChapter(name: chapter.name, recipeUUIDs: chapter.recipeUUIDs)
+        PortableChapter(name: chapter.name, slots: chapter.slots)
     }
 
     // MARK: Model <-> portable

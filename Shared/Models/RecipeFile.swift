@@ -57,11 +57,26 @@ extension PortableRecipe {
     var isCameraNameCustom: Bool { cameraNameIsCustom ?? (cameraName != nil) }
 }
 
-/// A chapter in a full backup: a name plus the ordered recipe identities it groups. On restore the
-/// importer remaps these to the imported recipes (see `RecipeImporter.applyBatch`).
+/// A chapter in a full backup or a shared file: a name plus the recipe identities it groups, C1
+/// first. On restore the importer remaps these to the imported recipes (see
+/// `RecipeImporter.applyBatch`).
 struct PortableChapter: Codable, Equatable {
     var name: String
     var recipeUUIDs: [UUID]
+    /// The place (1-based) of each recipe in `recipeUUIDs`. Written only when a place is empty;
+    /// without it the recipes sit from C1 up. Additive — older versions ignore it and close the gaps.
+    var slots: [Int]? = nil
+
+    init(name: String, recipeUUIDs: [UUID], slots: [Int]? = nil) {
+        self.name = name
+        self.recipeUUIDs = recipeUUIDs
+        self.slots = slots
+    }
+
+    init(name: String, slots: ChapterSlots) {
+        self.init(name: name, recipeUUIDs: slots.recipeUUIDs,
+                  slots: slots.slotNumbers.isEmpty ? nil : slots.slotNumbers)
+    }
 }
 
 /// A recipe file envelope. Carries the versioned schema header and either a single recipe
