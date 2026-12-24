@@ -134,6 +134,8 @@ final class ChapterSlotsTests: XCTestCase {
     func testAModelIsGoneOnceItsDeletionIsSaved() throws {
         let container = try ModelContainer(for: SharedModelStore.schema,
                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        // A context doesn't keep its container alive.
+        defer { withExtendedLifetime(container) {} }
         let context = ModelContext(container)
         let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
         let recipe = Recipe(name: "Natura")
