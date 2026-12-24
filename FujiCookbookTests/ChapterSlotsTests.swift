@@ -78,6 +78,8 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertEqual(Chapter(name: "Read", slots: slots).slotAssignments, [1: a, 3: c])
     }
 
+    /// The demo camera holds a setting in C1 and C2 only, and the app refuses to write a slot it
+    /// can't read back first, so the roll fills C2 and leaves C1 empty.
     func testAPushWritesOnlyTheFilledPlaces() async {
         var faults = MockCameraFaults()
         faults.isInstant = true
@@ -85,19 +87,21 @@ final class ChapterSlotsTests: XCTestCase {
         let manager = CameraServices()
         await manager.connector.connectDemo(using: transport)
         let sim = FujiPTP.PresetProp.filmSimulation.rawValue
-        let nameBefore = await transport.storedProperty(FujiPTP.Prop.presetName, slot: 2)
-        let simBefore = await transport.storedProperty(sim, slot: 2)
+        let nameBefore = await transport.storedProperty(FujiPTP.Prop.presetName, slot: 1)
+        let simBefore = await transport.storedProperty(sim, slot: 1)
+        XCTAssertNotNil(simBefore, "C1 must hold something for this to prove anything")
 
-        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([1: a, 3: c]))
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
         let batch = chapter.slotAssignments.keys.sorted().map {
             (settings: RecipeSettings(filmSimulation: .classicNeg), name: "Roll C\($0)", slot: $0)
         }
         let results = await manager.slotWriter.pushBatch(batch)
 
-        XCTAssertEqual(results.map(\.outcome), [.applied, .applied])
-        let nameAfter = await transport.storedProperty(FujiPTP.Prop.presetName, slot: 2)
-        let simAfter = await transport.storedProperty(sim, slot: 2)
-        XCTAssertEqual(nameAfter, nameBefore, "C2 is empty in the roll, so the camera's C2 stays")
+        XCTAssertEqual(results.map(\.slot), [2])
+        XCTAssertEqual(results.map(\.outcome), [.applied])
+        let nameAfter = await transport.storedProperty(FujiPTP.Prop.presetName, slot: 1)
+        let simAfter = await transport.storedProperty(sim, slot: 1)
+        XCTAssertEqual(nameAfter, nameBefore, "C1 is empty in the roll, so the camera's C1 stays")
         XCTAssertEqual(simAfter, simBefore)
     }
 
