@@ -187,8 +187,12 @@ struct ZoomableImage: UIViewRepresentable {
     func updateUIView(_ scrollView: ZoomScrollView, context: Context) {
         context.coordinator.maxZoom = maxZoom
         if context.coordinator.imageView?.image !== image {
+            // Callers may decode the photo again on every body pass. A new copy of the same size keeps
+            // the layout, and with it the zoom someone is looking at.
+            if context.coordinator.imageView?.image?.size != image.size {
+                context.coordinator.invalidateLayout()
+            }
             context.coordinator.imageView?.image = image
-            context.coordinator.invalidateLayout()
         }
         scrollView.setNeedsLayout()
     }
@@ -238,6 +242,11 @@ struct ZoomableImage: UIViewRepresentable {
                   bounds != laidOutSize else { return }
             laidOutSize = bounds
 
+            // The natural size is only right at zoom 1. Set over the scale of an earlier layout, after a
+            // rotation or a fold, the frame would come out enlarged by it.
+            scrollView.minimumZoomScale = 1
+            scrollView.maximumZoomScale = 1
+            scrollView.zoomScale = 1
             imageView.frame = CGRect(origin: .zero, size: image.size)
             scrollView.contentSize = image.size
 

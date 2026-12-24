@@ -64,13 +64,16 @@ struct TestKitchenView: View {
             CookStatusSection(camera: camera,
                               notConnectedMessage: guided == nil
                                   ? "Comparing develops each version on the camera itself. Pick your files and recipes now, then connect a camera to develop."
-                                  : "Choose your RAW file, then reconnect the test camera to create the comparison photos.")
+                                  : "Choose your RAW file, then reconnect the test camera to create the comparison photos.",
+                              offersConnect: guided != nil)
             filesSection
             recipesSection
-            cookSection
+            // Above the notes: after a failed run this is what the user looks for.
             diagnosticsSection
+            DevelopNotesSection(notes: notes)
         }
         .paperBackground()
+        .safeAreaInset(edge: .bottom) { actionBar }
         .navigationTitle("Test Strips")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $cookedBatchID) { id in
@@ -147,7 +150,7 @@ struct TestKitchenView: View {
     }
 
     /// Only the chosen recipes appear here. Printing the entire Library plus every camera slot
-    /// inline would push the Develop button below dozens of rows and offer no way to search for
+    /// inline would bury the rest of the form under dozens of rows and offer no way to search for
     /// anything.
     @ViewBuilder
     private var recipesSection: some View {
@@ -178,7 +181,8 @@ struct TestKitchenView: View {
                 }
             }
         } header: {
-            Text(guided == nil ? (selectedRefs.isEmpty ? "Recipes" : "Recipes (\(selectedRefs.count) of \(Self.maxRecipes))") : "Supplied test recipes")
+            DSStepHeader(number: 2, title: guided == nil ? (selectedRefs.isEmpty ? "Recipes" : "Recipes (\(selectedRefs.count) of \(Self.maxRecipes))") : "Supplied Test Recipes")
+                .textCase(nil)
         } footer: {
             Text(guided == nil
                  ? "Choose up to \(Self.maxRecipes) recipes to compare. Library recipes and programmed camera slots can be mixed."
@@ -186,15 +190,28 @@ struct TestKitchenView: View {
         }
     }
 
-    private var cookSection: some View {
-        Section {
-            CookButton(title: cookButtonTitle, systemImage: "square.grid.2x2",
-                       enabled: canCook, action: cook)
-        } footer: {
-            Text(guided == nil
-                 ? "Develops a grid of \(pickedRAFs.count) file\(pickedRAFs.count == 1 ? "" : "s") × \(resolvedRecipes.count) recipe\(resolvedRecipes.count == 1 ? "" : "s"), saved to Recent Results in the Darkroom.\n\nVersions are developed at reduced resolution — they're for judging a recipe, not for keeping. Develop the winner on its own for the full-resolution file.\n\nKeep the app in the foreground and the camera awake — each version is a separate on-camera conversion."
-                 : "Keep the app open and the USB cable connected until all previews appear. These smaller JPEGs are saved in Darkroom → Recent Results. View each recipe's version, then tap Continue Camera Test to record your observation.")
+    private var notes: [String] {
+        guard guided == nil else {
+            return ["Keep the app open and the USB cable connected until all previews appear. These smaller JPEGs are saved in Darkroom → Recent Results. View each recipe's version, then tap Continue Camera Test to record your observation."]
         }
+        return ["Every file is developed with every recipe, and the versions are saved to Recent Results in the Darkroom.",
+                "Versions are developed at reduced resolution — they're for judging a recipe, not for keeping. Develop the winner on its own for the full-resolution file.",
+                "Keep the app in the foreground and the camera awake — each version is a separate on-camera conversion."]
+    }
+
+    private var actionBar: some View {
+        DevelopActionBar(title: cookButtonTitle,
+                         systemImage: "square.grid.2x2",
+                         state: DevelopActionState(isDeveloping: isCooking,
+                                                   fileCount: pickedRAFs.count,
+                                                   recipeCount: resolvedRecipes.count,
+                                                   isResultPending: pendingCompletion != nil && !completionSaved,
+                                                   isConnected: camera.session.isConnected,
+                                                   canConvert: camera.session.canConvert,
+                                                   cameraName: camera.session.connected.map { $0.model?.displayName ?? $0.productName }),
+                         job: DevelopActionState.job(fileCount: pickedRAFs.count, recipeCount: resolvedRecipes.count, fullSize: false),
+                         offersConnect: guided == nil,
+                         onDevelop: cook)
     }
 
     private var cookButtonTitle: String {

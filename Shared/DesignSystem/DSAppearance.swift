@@ -39,6 +39,18 @@ extension View {
 
     /// A system switch that is on fills with the signal blue, for the same reason as `dsProminent()`.
     func dsSwitchTint() -> some View { tint(DSColor.signal) }
+
+    /// The black surface a photo is judged on, the same in light and dark mode. Text, bars and
+    /// materials on it use their dark variants, because light mode's near-black text can't be read
+    /// over black. The bar's background is named too: the system ignores a bar's color scheme while
+    /// its background is hidden.
+    func dsPhotoStage() -> some View {
+        background(Color.black.ignoresSafeArea())
+            .environment(\.colorScheme, .dark)
+            .toolbarBackground(Color.black, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+    }
 }
 
 /// A section's mono caption over its content: "WHAT CHANGES".

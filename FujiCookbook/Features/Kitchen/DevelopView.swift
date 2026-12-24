@@ -73,24 +73,29 @@ struct DevelopView: View {
         return Dictionary(uniqueKeysWithValues: completedResults.map { ($0.id, guidance) })
     }
 
+    private var showsWorkspace: Bool { !camera.session.isConnected || camera.session.canConvert }
+
     var body: some View {
         List {
             CookStatusSection(camera: camera,
                               notConnectedMessage: guided == nil
                                   ? "Developing happens on the camera itself. Pick your files and recipe now, then connect a camera to develop."
                                   : "Choose your RAW file, then reconnect the test camera to develop it.",
+                              offersConnect: guided != nil,
                               onShowGuide: { showGuide = true })
             // Connected to a body that can't convert: no workspace, since nothing here could be developed.
             // Otherwise show it either way — connected and ready, or not connected yet, so files and
             // a recipe can be staged before plugging in. The cook action itself gates on the camera.
-            if !(camera.session.isConnected && !camera.session.canConvert) {
+            if showsWorkspace {
                 filesSection
                 recipeSection
-                cookSection
+                if diagnosticMode { Section { probeRow } }
+                DevelopNotesSection(notes: notes)
             }
             helpSection
         }
         .paperBackground()
+        .safeAreaInset(edge: .bottom) { if showsWorkspace { actionBar } }
         .navigationTitle("Develop")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -136,8 +141,7 @@ struct DevelopView: View {
                          header: pickedRAFs.count > 1 ? "RAW Files (\(pickedRAFs.count))" : "RAW Files",
                          footer: guided == nil
                              ? "Pick one or more .RAF files. Each will be developed with the recipe below."
-                             : "Choose one RAW file (.RAF) from Photos or Files, taken with this same camera.",
-                         step: 1)
+                             : "Choose one RAW file (.RAF) from Photos or Files, taken with this same camera.")
     }
 
     @ViewBuilder
@@ -158,7 +162,7 @@ struct DevelopView: View {
                                     badge: camera.slotLabel(for: selectedRef))
                 } else if selectedRef != nil {
                     // The slots clear whenever the camera disconnects. Say so rather than silently
-                    // resetting to "nothing chosen" and leaving the Develop button dead.
+                    // resetting to "nothing chosen".
                     Text("That recipe is no longer available. Choose another.")
                         .font(.subheadline)
                         .foregroundStyle(DSColor.textSecondary)
@@ -174,21 +178,29 @@ struct DevelopView: View {
         }
     }
 
-    private var cookSection: some View {
-        Section {
-            CookButton(title: isCooking ? "Developing…" : "Develop \(pickedRAFs.count > 1 ? "\(pickedRAFs.count) Files" : "File")",
-                       systemImage: "wand.and.stars",
-                       enabled: canCook,
-                       action: cook)
-            if diagnosticMode { probeRow }
-        } header: {
-            DSStepHeader(number: 3, title: "Develop")
-                .textCase(nil)
-        } footer: {
-            Text(guided == nil
-                 ? "Developed at full resolution and saved to Recent Results in the Darkroom.\n\nKeep Filmcard in the foreground and the camera awake while developing — backgrounding the app can drop the USB connection and interrupt the transfer.\n\nThe recipe's white balance is applied to the develop, including a color temperature in Kelvin. A recipe with no white balance set keeps the one the photo was shot at.\n\nA recipe's Dynamic Range is capped to what the RAW was shot at — a higher DR (e.g. DR400 on a DR200 file) has no exposure headroom to develop and is reduced automatically (shown in the result)."
-                 : "Keep the app open and the USB cable connected until the photo appears. The full-resolution JPEG is saved in Darkroom → Recent Results. Any Dynamic Range adjustment is shown with the photo.")
+    private var notes: [String] {
+        guard guided == nil else {
+            return ["Keep the app open and the USB cable connected until the photo appears. The full-resolution JPEG is saved in Darkroom → Recent Results. Any Dynamic Range adjustment is shown with the photo."]
         }
+        return ["Developed at full resolution and saved to Recent Results in the Darkroom.",
+                "Keep Filmcard in the foreground and the camera awake while developing — backgrounding the app can drop the USB connection and interrupt the transfer.",
+                "The recipe's white balance is applied to the develop, including a color temperature in Kelvin. A recipe with no white balance set keeps the one the photo was shot at.",
+                "A recipe's Dynamic Range is capped to what the RAW was shot at — a higher DR (e.g. DR400 on a DR200 file) has no exposure headroom to develop and is reduced automatically (shown in the result)."]
+    }
+
+    private var actionBar: some View {
+        DevelopActionBar(title: isCooking ? "Developing…" : pickedRAFs.count > 1 ? "Develop \(pickedRAFs.count) Files" : "Develop File",
+                         systemImage: "wand.and.stars",
+                         state: DevelopActionState(isDeveloping: isCooking || isProbing,
+                                                   fileCount: pickedRAFs.count,
+                                                   recipeCount: resolvedRecipe == nil ? 0 : 1,
+                                                   isResultPending: pendingCompletion != nil && !completionSaved,
+                                                   isConnected: camera.session.isConnected,
+                                                   canConvert: camera.session.canConvert,
+                                                   cameraName: camera.session.connected.map { $0.model?.displayName ?? $0.productName }),
+                         job: DevelopActionState.job(fileCount: pickedRAFs.count, recipeCount: nil, fullSize: true),
+                         offersConnect: guided == nil,
+                         onDevelop: cook)
     }
 
     /// Writes candidate values straight into the conversion profile's Dynamic Range cell to find out

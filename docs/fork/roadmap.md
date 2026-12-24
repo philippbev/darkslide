@@ -97,7 +97,7 @@ Philipp will die App im App Store veröffentlichen und sie vor allem im Alltag m
 ## Offen
 - Rolls: Dateiendung beim Teilen (`.fujirecipe` umbenennen?)
 - Suche als eigener Tab (iOS-26-Muster)?
-- Layout des Darkroom-Screens
+- Darkroom-Screen: Layout geschrieben (24.12.2026), Freigabe durch Philipp offen
 - Rebranding im Code: Anzeigename, sichtbare Texte, App-Icon und Ladescreen erledigt (PR #10, #11); Stufe A läuft mit Phase 0b. Rest nach Checkliste `docs/fork/rebranding.md`: Dokumenttyp und CloudKit-Container (B), Beispielfotos, Bundle-ID, Projekt-/Target-Namen, Doku (C)
 - **Auf dem iPhone prüfen (Philipp):** neuer Ladescreen statt „Fuji Cookbook“ (hell und dunkel), dunkles Icon (Homescreen ▸ Customize ▸ Dark), eckige Roll-Auswahl auf dem iPad, Darkroom ohne Frame & Fit
 - Aufräumen: `AppIconLegacy.appiconset` löschen, sobald das neue Icon auf dem Gerät bestätigt ist

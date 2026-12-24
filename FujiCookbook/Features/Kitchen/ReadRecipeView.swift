@@ -107,23 +107,18 @@ struct ReadRecipeView: View {
         } description: {
             Text("Pick a JPEG straight from a Fujifilm camera and Read Recipe pulls the settings it was shot with out of the file, then tells you which recipe in your library that is.")
         } actions: {
-            VStack(spacing: 10) {
+            VStack(spacing: DSSpacing.m) {
                 Button {
                     showPhotoPicker = true
                 } label: {
                     Label("Choose a Photo", systemImage: "photo")
-                        .font(.headline)
-                        .foregroundStyle(DSColor.onSignal)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 15)
-                        .background(DSColor.signal, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.dsPrimary)
 
-                Button("Browse Files…") { showFilePicker = true }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(DSColor.signalText)
-                    .font(.subheadline.weight(.medium))
+                Button { showFilePicker = true } label: {
+                    Label("Browse Files…", systemImage: "folder")
+                }
+                .buttonStyle(.dsSecondary)
 
                 Text("The photo has to be the original off the camera — apps that re-save a photo throw the recipe away.")
                     .font(.footnote)
@@ -285,23 +280,20 @@ struct ReadRecipeView: View {
 
     private func headerSection(_ reading: PhotoRecipeReading) -> some View {
         Section {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: 12) {
+            DSArchiveCard {
+                HStack(alignment: .top, spacing: DSSpacing.m) {
                     if let proxy = reading.proxy {
                         Image(uiImage: proxy)
                             .resizable()
                             .aspectRatio(contentMode: .fill)
                             .frame(width: 64, height: 64)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .clipped()
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         if reading.recipeStatus == .found {
-                            HStack(spacing: 6) {
-                                FilmSwatch(simulation: reading.settings.filmSimulation, size: 12)
-                                Text(reading.settings.filmSimulation?.displayName ?? "Film Simulation Unknown")
-                                    .font(DSFont.headline)
-                                    .foregroundStyle(DSColor.textPrimary)
-                            }
+                            Text("Recipe Found")
+                                .font(DSFont.headline)
+                                .foregroundStyle(DSColor.textPrimary)
                         } else {
                             // No recipe to headline with — the camera/model is the identifying
                             // fact about this photo instead, matching what's actually in `camera`.
@@ -328,9 +320,11 @@ struct ReadRecipeView: View {
                     }
                     Spacer(minLength: 0)
                 }
+                .padding(DSSpacing.m)
+                if reading.recipeStatus == .found {
+                    DSSimulationBand(simulation: reading.settings.filmSimulation)
+                }
             }
-            .padding(14)
-            .themedCard(cornerRadius: 16)
             .accessibilityElement(children: .combine)
         }
         .listRowInsets(EdgeInsets())
@@ -382,7 +376,7 @@ struct ReadRecipeView: View {
     }
 
     private func matchCard(_ match: RecipeMatchResult, best: RecipeMatch) -> some View {
-        let (fill, tint, icon) = tierStyle(match.tier)
+        let (tint, icon) = tierStyle(match.tier)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 Image(systemName: icon).foregroundStyle(tint)
@@ -424,14 +418,17 @@ struct ReadRecipeView: View {
 
             if !match.simulationNearMisses.isEmpty { simulationNearMissLine(match) }
         }
-        .padding(14)
-        .background(fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(DSSpacing.m)
+        .dsArchiveFrame()
+        .listRowInsets(EdgeInsets())
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
     }
 
     private func diffRow(_ row: FieldComparison) -> some View {
         HStack(spacing: 4) {
             Text(row.label).font(.caption.weight(.medium)).foregroundStyle(DSColor.textSecondary)
-            Text("·").foregroundStyle(DSColor.textSecondary)
+            Spacer(minLength: DSSpacing.s)
             Text(row.photoValue ?? "—").font(.caption).monospacedDigit().foregroundStyle(DSColor.textPrimary)
             Image(systemName: "arrow.right").font(.caption2).foregroundStyle(DSColor.textSecondary)
             Text(row.recipeValue ?? "—").font(.caption).monospacedDigit().foregroundStyle(DSColor.textSecondary)
@@ -446,11 +443,11 @@ struct ReadRecipeView: View {
             .foregroundStyle(DSColor.textSecondary)
     }
 
-    private func tierStyle(_ tier: RecipeMatchResult.Tier) -> (fill: Color, tint: Color, icon: String) {
+    private func tierStyle(_ tier: RecipeMatchResult.Tier) -> (tint: Color, icon: String) {
         switch tier {
-        case .exact: return (DSColor.panel, DSColor.signalText, "checkmark.seal.fill")
-        case .close: return (DSColor.cautionSoft, DSColor.caution, "checkmark.seal")
-        case .closest, .none: return (DSColor.panel, DSColor.textSecondary, "questionmark.circle")
+        case .exact: return (DSColor.textPrimary, "checkmark.seal.fill")
+        case .close: return (DSColor.caution, "checkmark.seal")
+        case .closest, .none: return (DSColor.textSecondary, "questionmark.circle")
         }
     }
 
@@ -550,16 +547,18 @@ struct ReadRecipeView: View {
                 }
             }()
             if suggestPrimary {
-                CookButton(title: "Save as New Recipe", systemImage: "plus.circle.fill", enabled: true) {
-                    saveAsNew(reading)
+                Button { saveAsNew(reading) } label: {
+                    Label("Save as New Recipe", systemImage: "plus")
                 }
+                .buttonStyle(.dsPrimary)
             } else {
                 Button("Save as New Recipe") { saveAsNew(reading) }
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
+                    .buttonStyle(.dsSecondary)
             }
         }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets())
+        .listRowSeparator(.hidden)
     }
 
     private func diagnosticsSection(_ reading: PhotoRecipeReading) -> some View {

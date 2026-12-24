@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 // RAW-conversion session and differ in how many recipes they apply and at what resolution.
 //
 // Both screens pick recipes through `RecipePickerSheet`, Develop one and Test Kitchen up to three.
-// Resolving a selection to settings, the camera status, the RAF picker, the cook button, failure
+// Resolving a selection to settings, the camera status, the RAF picker, failure
 // reporting and saving what came back live here, so the two screens can't drift apart.
 
 extension CameraServices {
@@ -162,8 +162,7 @@ extension RecipeRef {
 }
 
 /// A recipe that has already been chosen, as it appears back on the Develop / Test Kitchen form.
-/// Picking happens in a sheet, so these rows are all the form shows — and the cook button stays a
-/// short scroll away no matter how large the library is.
+/// Picking happens in a sheet, so these rows are all the form shows, however large the library is.
 struct ChosenRecipeRow: View {
     let name: String
     let filmSimulation: FilmSimulation?
@@ -173,22 +172,29 @@ struct ChosenRecipeRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            FilmSwatch(simulation: filmSimulation, size: 12)
+            Text(filmSimulation?.dsCode ?? DSNoSimulation.code)
+                .dsSmallMono(size: 11, weight: .bold)
+                .foregroundStyle(filmSimulation?.dsText ?? DSNoSimulation.text)
+                .frame(width: DSSize.touchTarget, height: DSSize.touchTarget)
+                .background(filmSimulation?.dsFill ?? DSNoSimulation.fill)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(name)
                     .font(DSFont.headline)
                     .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                 Text(filmSimulation?.displayName ?? "No film simulation set")
-                    .font(.caption)
-                    .foregroundStyle(DSColor.textSecondary)
+                    .dsMetaMono()
                     .lineLimit(1)
             }
             Spacer(minLength: 6)
             if let badge { BadgeTag(text: badge) }
             if let onRemove {
                 Button(action: onRemove) {
-                    Image(systemName: "minus.circle.fill").foregroundStyle(DSColor.textSecondary)
+                    Image(systemName: "minus.circle.fill")
+                        .foregroundStyle(DSColor.textSecondary)
+                        .frame(width: DSSize.touchTarget, height: DSSize.touchTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove \(name)")
@@ -233,6 +239,8 @@ struct CookStatusSection: View {
     let camera: CameraServices
     /// Copy for the not-connected case, which differs between a single cook and a comparison grid.
     let notConnectedMessage: String
+    /// Off where the screen's bar already leads to the Camera tab.
+    var offersConnect = true
     var onShowGuide: (() -> Void)?
 
     var body: some View {
@@ -265,7 +273,7 @@ struct CookStatusSection: View {
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(DSColor.caution)
                     }
-                    ConnectInCameraTabButton()
+                    if offersConnect { ConnectInCameraTabButton() }
                 }
             } else if !camera.session.canConvert {
                 Section {
@@ -282,33 +290,25 @@ struct CookStatusSection: View {
     }
 }
 
-/// The Kitchen's "cook" action: full-width, amber, dimmed when it can't run. Both cook screens use
-/// it so developing looks like the same act whichever pathway you came through.
-struct CookButton: View {
-    let title: String
-    let systemImage: String
-    let enabled: Bool
-    let action: () -> Void
+/// What to know before developing, as plain paragraphs under a mono heading at the end of the form.
+struct DevelopNotesSection: View {
+    let notes: [String]
 
     var body: some View {
-        Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .font(.headline)
-                .foregroundStyle(DSColor.onSignal)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .background(DSColor.signal, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        Section {
+            ForEach(notes, id: \.self) { note in
+                Text(note)
+                    .font(DSFont.subhead)
+                    .foregroundStyle(DSColor.textSecondary)
+            }
+        } header: {
+            DSSectionLabel("Good to Know")
         }
-        .buttonStyle(.plain)
-        .disabled(!enabled)
-        .opacity(enabled ? 1 : 0.45)
-        .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets())
     }
 }
 
 /// The RAF picker: Photos and Files as sources, the picked files (deletable), and the pickers.
-/// With `step` set, the header renders as a numbered Kitchen step.
+/// The header is a numbered step of the screen's task.
 struct RAFPickerSection: View {
     /// What Browse Files lets the user pick: Fujifilm RAWs only, so a JPEG or another maker's RAW is
     /// greyed out there. Files types a file by its name, so a `.RAF` without RAF bytes still gets
@@ -321,7 +321,7 @@ struct RAFPickerSection: View {
     var maxFiles: Int?
     let header: String
     let footer: String
-    var step: Int?
+    var step = 1
 
     @State private var showFilePicker = false
     @State private var showPhotoPicker = false
@@ -348,7 +348,8 @@ struct RAFPickerSection: View {
             }
             ForEach(pickedRAFs, id: \.self) { url in
                 Label(url.lastPathComponent, systemImage: "doc")
-                    .font(.subheadline)
+                    .font(DSFont.valueMono)
+                    .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -366,14 +367,9 @@ struct RAFPickerSection: View {
         }
     }
 
-    @ViewBuilder
     private var headerLabel: some View {
-        if let step {
-            DSStepHeader(number: step, title: header)
-                .textCase(nil)
-        } else {
-            Text(header)
-        }
+        DSStepHeader(number: step, title: header)
+            .textCase(nil)
     }
 
     private func presentingPickers(_ anchor: some View) -> some View {

@@ -47,7 +47,7 @@ struct SavedComparisonsView: View {
                 Section { rows(photos) }
             } else {
                 ForEach(batches) { batch in
-                    Section(batch.title) { rows(batch.photos) }
+                    Section { rows(batch.photos) } header: { DSSectionLabel(batch.title) }
                 }
             }
         }
@@ -75,9 +75,9 @@ struct SavedComparisonsView: View {
         return HStack(spacing: 12) {
             filmstrip(versions)
             VStack(alignment: .leading, spacing: 2) {
-                Text(photo.sourceFilename).font(.headline).lineLimit(1).truncationMode(.middle)
+                Text(photo.sourceFilename).font(DSFont.headline).lineLimit(1).truncationMode(.middle)
                 Text("\(versions.count) version\(versions.count == 1 ? "" : "s")")
-                    .font(.subheadline).foregroundStyle(DSColor.textSecondary)
+                    .dsMetaMono()
                 // Comparison runs develop downscaled — say so, so a preview isn't mistaken for the
                 // full-resolution file a Develop run produces.
                 if versions.contains(where: \.isComparisonPreview) {
@@ -91,7 +91,7 @@ struct SavedComparisonsView: View {
     /// before tapping into it, and a single cover image would say nothing about what was compared.
     /// These are the inline 240px thumbnails, so showing three costs no more than showing one.
     private func filmstrip(_ versions: [CookedVersion]) -> some View {
-        HStack(spacing: 3) {
+        HStack(spacing: DSSize.contactSheetSpacing) {
             if versions.isEmpty {
                 thumbnail(nil, size: 56)
             } else {
@@ -100,6 +100,9 @@ struct SavedComparisonsView: View {
                 }
             }
         }
+        // A strip of film, like the Light Table's contact sheet.
+        .padding(DSSize.contactSheetSpacing)
+        .background(DSColor.filmEdge)
     }
 
     private func thumbnail(_ version: CookedVersion?, size: CGFloat) -> some View {
@@ -108,12 +111,12 @@ struct SavedComparisonsView: View {
             if let version, let image = ThumbnailCache.thumbnail(uuid: version.uuid, data: version.thumbnailData) {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                RoundedRectangle(cornerRadius: 8).fill(DSColor.panel)
+                Rectangle().fill(DSColor.panel)
                     .overlay { Image(systemName: "photo").foregroundStyle(DSColor.textSecondary) }
             }
         }
         .frame(width: size, height: size)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .clipped()
     }
 
     // MARK: Grouping (history mode)
@@ -130,7 +133,7 @@ struct SavedComparisonsView: View {
                 let sorted = group.sorted { $0.sortOrder < $1.sortOrder }
                 let date = sorted.first?.createdAt ?? .distantPast
                 let count = sorted.count
-                let title = "\(date.formatted(date: .abbreviated, time: .shortened)) · \(count) photo\(count == 1 ? "" : "s")"
+                let title = "\(date.formatted(date: .abbreviated, time: .shortened))   \(count) photo\(count == 1 ? "" : "s")"
                 return Batch(id: id, title: title, photos: sorted)
             }
             .sorted { ($0.photos.first?.createdAt ?? .distantPast) > ($1.photos.first?.createdAt ?? .distantPast) }
