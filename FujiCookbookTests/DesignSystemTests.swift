@@ -246,6 +246,35 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(DSSpacing.scale.map(\.value), DSSpacing.scale.map(\.value).sorted())
     }
 
+    /// The placeholder behind a photo is light in light mode. A photo that isn't selected must dim
+    /// toward the black sheet and not let that placeholder through.
+    @MainActor
+    func testAnUnselectedFrameDoesNotShowThePlaceholderThroughThePhoto() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let black = UIGraphicsImageRenderer(size: CGSize(width: 90, height: 90), format: format).image {
+            UIColor.black.setFill()
+            $0.fill(CGRect(x: 0, y: 0, width: 90, height: 90))
+        }
+        for scheme in schemes {
+            let renderer = ImageRenderer(content:
+                DSContactSheetTile(image: Image(uiImage: black), frameNumber: "0142", isSelected: false)
+                    .frame(width: 90, height: 90)
+                    .background(DSColor.filmEdge)
+                    .environment(\.colorScheme, scheme))
+            let tile = try XCTUnwrap(renderer.cgImage)
+            // The center carries no label or checkbox, so it shows the photo alone.
+            let center = try XCTUnwrap(tile.cropping(to: CGRect(x: tile.width / 2, y: tile.height / 2,
+                                                                width: 1, height: 1)))
+            var pixel = [UInt8](repeating: 255, count: 4)
+            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8,
+                                                  bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.draw(center, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            XCTAssertLessThan(pixel[0], 5, "\(scheme)")
+        }
+    }
+
     func testRadiiAndLinesMatchTheSpecification() {
         XCTAssertEqual(DSRadius.archive, 0)
         XCTAssertEqual(DSRadius.key, 14)

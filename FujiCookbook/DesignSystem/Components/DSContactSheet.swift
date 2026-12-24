@@ -19,6 +19,9 @@ struct DSContactSheetTile: View {
                 if let image { image.resizable().scaledToFill() }
             }
             .clipped()
+            // Dims the photo and the placeholder under it as one. Without the group each is dimmed on
+            // its own, and the light placeholder shows through the photo in light mode.
+            .compositingGroup()
             .opacity(isSelected ? 1 : 0.4)
             .overlay(alignment: .bottomLeading) { DSFrameLabel(text: frameNumber) }
             .overlay(alignment: .bottomTrailing) {

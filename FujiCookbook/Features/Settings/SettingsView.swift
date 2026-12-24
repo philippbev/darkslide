@@ -180,16 +180,21 @@ struct SettingsView: View {
 
         // Headerless on purpose: a continuation of the section above, and a header here would sit
         // two rows from the "Diagnostics" header on `diagnosticModeSection` and read as its twin.
+        let clearDisabled = diagnosticsCleared || camera.session.status.isBusy
         Section {
             Button(role: .destructive) {
                 recoveryBackups = GuidedRecoveryStore.allRecords()
                 showingDiagnosticsClearConfirm = true
             } label: {
-                Label(diagnosticsCleared ? "Diagnostics Cleared" : "Clear Diagnostics",
-                      systemImage: diagnosticsCleared ? "checkmark" : "trash")
+                Label {
+                    Text(diagnosticsCleared ? "Diagnostics Cleared" : "Clear Diagnostics")
+                } icon: {
+                    // A list row draws its icon in the inherited tint, not in the destructive red.
+                    Image(systemName: diagnosticsCleared ? "checkmark" : "trash")
+                        .foregroundStyle(clearDisabled ? DSColor.textSecondary : DSColor.danger)
+                }
             }
-            .tint(DSColor.danger)
-            .disabled(diagnosticsCleared || camera.session.status.isBusy)
+            .disabled(clearDisabled)
             if let recoveryExportStatus {
                 Text(recoveryExportStatus).font(.caption).foregroundStyle(DSColor.textSecondary)
             }
