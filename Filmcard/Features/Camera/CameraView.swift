@@ -498,7 +498,7 @@ struct CameraView: View {
         if let report = camera.reports.report {
             CameraNotice(title: "This camera isn't supported yet", systemImage: "questionmark.diamond") {
                 Text(ReportSurfaces.current.showsCameraTest
-                     ? "Filmcard read everything \(report.camera.productName) would show it and changed nothing. Sharing a report is what gets this camera supported. It contains what the camera says about itself and the recipe settings it currently holds — nothing leaves the phone until you share it."
+                     ? "Filmcard read everything \(report.camera.productName) would show it and changed nothing. Sharing a report is what gets this camera supported. It contains what the camera says about itself and the recipe settings it currently holds. Nothing leaves the phone until you share it."
                      : "Filmcard read everything \(report.camera.productName) would show it and changed nothing.")
                 // No share button here: the Camera Test below leads to the fuller report — the same
                 // camera data plus the logs and the answers only a person can give — and two
@@ -523,9 +523,9 @@ struct CameraView: View {
             // No model name in the title: the panel directly above already names the body, and
             // `blockReason` opens with it too — three in a row read as a stutter.
             CameraNotice(title: "No custom slots over USB", systemImage: "lock.fill") {
-                Text("\(model.writeSupport.blockReason ?? "This camera's firmware doesn't expose custom slots over USB.") Filmcard read everything it would show and changed nothing — it didn't even ask the camera to select a slot.")
+                Text("\(model.writeSupport.blockReason ?? "This camera's firmware doesn't expose custom slots over USB.") Filmcard read everything it would show and changed nothing. It didn't even ask the camera to select a slot.")
                 if ReportSurfaces.current.showsCameraTest {
-                    Text("Sharing a report is what gets this camera's support confirmed. It holds what the camera says about itself and which settings it answered for — nothing leaves the phone until you share it. The Camera Test walks you through producing one.")
+                    Text("Sharing a report is what gets this camera's support confirmed. It holds what the camera says about itself and which settings it answered for. Nothing leaves the phone until you share it. The Camera Test walks you through producing one.")
                 }
             }
         }
@@ -544,7 +544,7 @@ struct CameraView: View {
                          systemImage: "arrow.triangle.2.circlepath") {
                 ForEach(drift) { Text($0.summary + ".") }
                 Text(dial
-                     ? "Filmcard didn't do this. On the \(camera.session.model?.displayName ?? "camera"), the Film Simulation dial can change a custom slot's film simulation — check that it's on “C”. Push the recipe again to restore it."
+                     ? "Filmcard didn't do this. On the \(camera.session.model?.displayName ?? "camera"), the Film Simulation dial can change a custom slot's film simulation. Check that it's on “C”. Push the recipe again to restore it."
                      : ReportSurfaces.current.showsReportPrompts
                         ? "Filmcard didn't do this. Push the recipe again to restore it, and if it keeps happening, send a report."
                         : "Filmcard didn't do this. Push the recipe again to restore it.")
@@ -573,7 +573,7 @@ struct CameraView: View {
             let count = divergentSlots.reduce(0) { $0 + $1.unsupportedFields.count }
             let names = divergentSlots.map(\.label).joined(separator: ", ")
             CameraNotice(title: "Some settings didn't read cleanly", systemImage: "exclamationmark.triangle.fill") {
-                Text("Filmcard read \(count) value\(count == 1 ? "" : "s") on \(names) that it doesn't recognize on this camera. It left \(count == 1 ? "that setting" : "those settings") blank rather than guessing, so what you see may be incomplete\(ReportSurfaces.current.showsReportPrompts ? " — and that's exactly the kind of fact that gets this camera properly supported" : "").")
+                Text("Filmcard read \(count) value\(count == 1 ? "" : "s") on \(names) that it doesn't recognize on this camera. It left \(count == 1 ? "that setting" : "those settings") blank rather than guessing, so what you see may be incomplete\(ReportSurfaces.current.showsReportPrompts ? ", and that's exactly the kind of fact that gets this camera properly supported" : "").")
                 if ReportSurfaces.current.showsReportPrompts {
                     NavigationLink { DiagnosticsReportView() } label: {
                         Label("Report a Problem", systemImage: "square.and.arrow.up")
@@ -888,7 +888,7 @@ struct CameraView: View {
             .disabled(camera.connector.isConnecting)
             .opacity(camera.connector.isConnecting ? 0.45 : 1)
             .dsArchiveFrame()
-            Text("Connect your camera by USB in “USB RAW Conv./Backup Restore” mode — see Connection Help. Importing photos needs “USB Card Reader” mode instead.")
+            Text("Connect your camera by USB in “USB RAW Conv./Backup Restore” mode (see Connection Help). Importing photos needs “USB Card Reader” mode instead.")
                 .font(DSFont.subhead)
                 .foregroundStyle(DSColor.textSecondary)
 

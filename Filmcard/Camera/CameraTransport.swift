@@ -79,7 +79,7 @@ enum CameraError: LocalizedError, Equatable {
         case .writeBlocked(let reason):
             return reason.isEmpty ? "Writing to this camera isn't enabled yet." : reason
         case .slotSelectIgnored(let asked, let got):
-            return "The camera didn't switch to slot C\(asked) — it's still on \(got.map { "C\($0)" } ?? "another slot"). Nothing was written. Disconnect, reconnect and try again."
+            return "The camera didn't switch to slot C\(asked). It's still on \(got.map { "C\($0)" } ?? "another slot"). Nothing was written. Disconnect, reconnect and try again."
         case .slotSelectFailed(let slot, let code):
             let answer = code.map { ": it answered \(Self.responseLabel($0))" } ?? ""
             return "Couldn't select custom slot C\(slot) on the camera\(answer). Nothing was changed."
@@ -87,8 +87,8 @@ enum CameraError: LocalizedError, Equatable {
         case .sessionFailed(let detail):
             return "Couldn't start a session with the camera: \(detail)"
         case .ptpError(let code):
-            let name = FujiPTP.responseName(code).map { " — \($0)" } ?? ""
-            return String(format: "The camera reported a protocol error (0x%04X)%@.", code, name)
+            let name = FujiPTP.responseName(code).map { ", \($0)" } ?? ""
+            return String(format: "The camera reported a protocol error (0x%04X%@).", code, name)
                 + Self.remedy(for: code)
         case .readBackMismatch(let field):
             return "Write verification failed: after writing, “\(field)” didn't read back as expected. The slot may not have been fully updated."
@@ -453,7 +453,7 @@ struct ConnectedCamera: Equatable {
     /// and a body granted on its own answers at connect has no report at all. The caveat clears
     /// when `CameraSession.markWriteVerified()` runs and comes back with the next connection.
     var capabilityBadge: (text: String, symbol: String) {
-        guard model != nil else { return ("Unrecognized model — writes blocked", "questionmark.diamond") }
+        guard model != nil else { return ("Unrecognized model, writes blocked", "questionmark.diamond") }
         switch writeAccess {
         case .undecided:
             return ("Reading slots…", "hourglass")
@@ -720,7 +720,7 @@ struct SlotWriteResult: Identifiable, Equatable {
         guard rejected.contains(where: { $0.code == FujiPTP.PresetProp.dynamicRange.rawValue }) else { return nil }
         return "The camera decides this one, and it's almost always the ISO: DR200 and DR400 need "
              + "that slot's own ISO at 2× and 4× the camera's base, and the app can't read it. "
-             + "Check the bank in the IQ menu — its ISO, and D-Range Priority, which locks Dynamic "
+             + "Check the bank in the IQ menu: its ISO, and D-Range Priority, which locks Dynamic "
              + "Range out entirely while it's on."
     }
 
@@ -737,7 +737,7 @@ struct SlotWriteResult: Identifiable, Equatable {
         guard rejected.contains(where: { $0.code == FujiPTP.PresetProp.dRangePriority.rawValue })
         else { return nil }
         return "D-Range Priority is gated by that slot's own ISO, and at the camera's base ISO it "
-             + "refuses every write — even one that changes nothing. Raise the bank's ISO if you "
+             + "refuses every write, even one that changes nothing. Raise the bank's ISO if you "
              + "want this recipe's priority, or set it in the camera's IQ menu."
     }
 
@@ -799,12 +799,12 @@ struct SlotWriteResult: Identifiable, Equatable {
             // lands here.
             let bad = rejected.count + unsupportedOnModel.count + notAttempted.count
                     + mismatches.count
-            return "C\(slot) holds a mix of its old contents and your new recipe — \(bad) "
+            return "C\(slot) holds a mix of its old contents and your new recipe: \(bad) "
                  + "\(bad == 1 ? "setting" : "settings") didn't make it."
         case .notWritten:
             return "C\(slot) is unchanged."
         case .unknown:
-            return "C\(slot) may have changed, but the operation could not be verified — "
+            return "C\(slot) may have changed, but the operation could not be verified: "
                  + "its contents are unconfirmed."
         }
     }

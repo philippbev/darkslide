@@ -109,7 +109,7 @@ struct CameraBackup: Codable, Equatable, Identifiable {
     /// an empty slot is offered or an undo of one is refused — the write pass's slot picker and its
     /// restore step both say it.
     static let slotCannotBeEmptied =
-        "A slot can't be emptied again over USB — there's no operation for it, and writing a default "
+        "A slot can't be emptied again over USB: there's no operation for it, and writing a default "
         + "into one would be inventing an entry rather than removing it."
 
     /// The bytes for one slot, back in the shape `restore` wants.
@@ -236,7 +236,7 @@ enum CameraBackupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .wrongSchema(let found):
-            return "That isn't a Filmcard camera backup (it says “\(found)”). A recipe file won't work here — a backup holds the camera's own settings for every slot."
+            return "That isn't a Filmcard camera backup (it says “\(found)”). A recipe file won't work here, because a backup holds the camera's own settings for every slot."
         case .tooNew(let version):
             return "That backup was written by a newer version of Filmcard (format \(version)). Update the app to restore from it."
         case .invalidContents(let detail):

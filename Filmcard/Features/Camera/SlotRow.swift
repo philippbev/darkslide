@@ -40,7 +40,7 @@ struct SlotRow: View {
                     // measurement on this camera. Said as information, so an import of this slot
                     // doesn't look like it lost a white balance: nothing was misread.
                     ForEach(slot.cameraOnlyFields.sorted(by: { $0.key < $1.key }), id: \.key) { field, label in
-                        Label("\(field): \(label) — set on the camera, not part of a recipe",
+                        Label("\(field): \(label), set on the camera, not part of a recipe",
                               systemImage: "camera")
                             .font(.caption2)
                             .foregroundStyle(DSColor.textSecondary)

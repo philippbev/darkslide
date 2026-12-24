@@ -149,7 +149,7 @@ the session has been read back on the body, and comes back with the next connect
 | Blocked on a recorded failure (X-T3, X-T30, X-T20, X-Pro3) | "Read-only · no USB slots" | the entry's own reason; the Camera tab explains the body instead of offering slots |
 | Refused by the walk: the selector answered `0x200A` | "Read-only · no USB slots" | "answers that it has no custom-slot selector over USB"; an unlisted body shows the unsupported-camera card |
 | Refused by the walk for any other reason: the selector read failed, a select was ignored, no bank accepted a select, the selector didn't go back | "Read-only" ("Read-only · matched by name" for a guess) | the refusal, naming what happened |
-| Unknown: no entry and nothing named the body | "Unrecognized model — writes blocked" | not reachable; the Camera tab's unsupported-camera card points to the Camera Test instead, whose report carries the same camera data |
+| Unknown: no entry and nothing named the body | "Unrecognized model, writes blocked" | not reachable; the Camera tab's unsupported-camera card points to the Camera Test instead, whose report carries the same camera data |
 
 A trusted identification — exact or alias — also adds the body to Settings ▸ My Cameras, which the
 Works With card and the Library's camera filter put first. A guess does not, nor does an unlisted

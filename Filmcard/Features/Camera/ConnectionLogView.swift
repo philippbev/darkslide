@@ -47,7 +47,7 @@ struct ConnectionLogView: View {
     }
 
     private var header: some View {
-        Text("Every connect, disconnect, keepalive, and recovery event since the app launched — newest last. Copy or share this when reporting a connection problem.")
+        Text("Every connect, disconnect, keepalive, and recovery event since the app launched, newest last. Copy or share this when reporting a connection problem.")
             .font(.subheadline)
             .foregroundStyle(DSColor.textSecondary)
             .padding(14)

@@ -356,7 +356,7 @@ final class SlotWriter {
                 let alsoDR = clamped.dynamicRange != nil
                     ? " That's also what lets this recipe's Dynamic Range take effect." : ""
                 late.append("D-Range Priority was \(held.displayName) on this slot and the recipe leaves it "
-                            + "unset, so it was turned off — a recipe's default is Off.\(alsoDR)")
+                            + "unset, so it was turned off: a recipe's default is Off.\(alsoDR)")
                 CameraLog.info("Push: \(model.id) C\(slot) — D-Range Priority \(held.displayName) → Off: the recipe leaves it unset, and a recipe's default is Off")
                 self.reports.note("C\(slot): D-Range Priority \(held.displayName) → Off (recipe unset; default Off)")
             }
@@ -836,7 +836,7 @@ final class SlotWriter {
         case .applied, .partiallyApplied: break
         default: return
         }
-        result.notes.append("The camera may now show a red dot on C\(result.slot)'s changed settings in EDIT/SAVE CUSTOM SETTING. That's cosmetic: the push is saved and survives a restart, and the camera's RESET THE CHANGES won't undo it — Undo Last Push will. The dot clears the next time the camera is switched off and on.")
+        result.notes.append("The camera may now show a red dot on C\(result.slot)'s changed settings in EDIT/SAVE CUSTOM SETTING. That's cosmetic: the push is saved and survives a restart, and the camera's RESET THE CHANGES won't undo it, but Undo Last Push will. The dot clears the next time the camera is switched off and on.")
     }
 
     /// A refusal that is about the bank, not the recipe. Image Size isn't a recipe field, so without

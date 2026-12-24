@@ -79,7 +79,7 @@ struct WritePermission: Equatable {
             case .trustedEntry(let level):
                 return level.testerNote
             case .walk:
-                return "This camera hasn't been tested — writing is on because its custom slots answered when it connected. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
+                return "This camera hasn't been tested. Writing is on because its custom slots answered when it connected. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
             }
         }
     }

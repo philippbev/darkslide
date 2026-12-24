@@ -8,7 +8,7 @@ camera's custom slots, and importing photos from the memory card, on iPhone and 
 (Mac Catalyst) build still compiles but is on hold.
 
 Filmcard is not on the App Store yet. For now you can only build it from source. Until December 2026
-it was called Darkslide, and this repository still is.
+it was called Darkslide.
 
 ![Filmcard on iPhone: Recipes, a recipe card, the Camera tab's custom slots, the Darkroom and the Light Table](docs/screenshots/overview.png)
 

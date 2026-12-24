@@ -133,11 +133,11 @@ enum VerificationLevel: Equatable, Hashable {
         case .hardware:
             return nil
         case .ownerReport:
-            return "This camera was checked end to end by one of its owners — written to, switched off and on, and compared against the camera's own menu — but it hasn't been tested on hardware here. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
+            return "This camera was checked end to end by one of its owners (written to, switched off and on, and compared against the camera's own menu), but it hasn't been tested on hardware here. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
         case .community:
             return "This camera is listed as working by other owners, but no report from Filmcard has confirmed it and it hasn't been tested on hardware here. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
         case .inferred:
-            return "This camera hasn't been tested on hardware — it's enabled because it shares its processor and protocol with bodies that were. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
+            return "This camera hasn't been tested on hardware. It's enabled because it shares its processor and protocol with bodies that were. Filmcard records exactly what the slot held before it writes, and tells you exactly what landed."
         }
     }
 

@@ -27,7 +27,7 @@ struct AcknowledgmentsView: View {
                 // screen exists for. Say so loudly rather than showing an empty page.
                 ContentUnavailableView("Notices Unavailable",
                                        systemImage: "exclamationmark.triangle",
-                                       description: Text("The third-party notices couldn't be read from the app bundle. This is a packaging error — please report it."))
+                                       description: Text("The third-party notices couldn't be read from the app bundle. This is a packaging error. Please report it."))
             } else {
                 notices
             }

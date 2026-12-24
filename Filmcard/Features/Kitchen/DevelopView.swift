@@ -183,9 +183,9 @@ struct DevelopView: View {
             return ["Keep the app open and the USB cable connected until the photo appears. The full-resolution JPEG is saved in Darkroom → Recent Results. Any Dynamic Range adjustment is shown with the photo."]
         }
         return ["Developed at full resolution and saved to Recent Results in the Darkroom.",
-                "Keep Filmcard in the foreground and the camera awake while developing — backgrounding the app can drop the USB connection and interrupt the transfer.",
+                "Keep Filmcard in the foreground and the camera awake while developing. Backgrounding the app can drop the USB connection and interrupt the transfer.",
                 "The recipe's white balance is applied to the develop, including a color temperature in Kelvin. A recipe with no white balance set keeps the one the photo was shot at.",
-                "A recipe's Dynamic Range is capped to what the RAW was shot at — a higher DR (e.g. DR400 on a DR200 file) has no exposure headroom to develop and is reduced automatically (shown in the result)."]
+                "A recipe's Dynamic Range is capped to what the RAW was shot at. A higher DR (e.g. DR400 on a DR200 file) has no exposure headroom to develop and is reduced automatically (shown in the result)."]
     }
 
     private var actionBar: some View {

@@ -546,14 +546,14 @@ final class RawConversionService {
                 // camera range:" — wrong twice over, since the limit is this photo's exposure
                 // headroom and not the camera's range at all.
                 result.clampedFields.append("Dynamic Range")
-                result.notes.append("Dynamic Range: developed at DR\(asShotPct), not the recipe's DR\(recipePct). This RAW was shot at DR\(asShotPct), so it holds no extra highlight headroom to develop from — forcing DR\(recipePct) onto it renders a heavy green cast instead of a brighter picture.")
+                result.notes.append("Dynamic Range: developed at DR\(asShotPct), not the recipe's DR\(recipePct). This RAW was shot at DR\(asShotPct), so it holds no extra highlight headroom to develop from. Forcing DR\(recipePct) onto it renders a heavy green cast instead of a brighter picture.")
             case .autoResolved(let picked, let asShot):
                 result.evidence.dynamicRange = "autoResolved(\(picked), asShot \(asShot))"
                 // A note, not a clamp: nothing went wrong, and routing it through `clampedFields`
                 // would both mislabel it ("Clamped to camera range") and mark every DR-Auto develop
                 // as a reportable anomaly.
                 let why = picked < asShot
-                    ? "The recipe says DR Auto, and the camera's Auto never picks DR\(asShot) — that's a manual setting, which is what this frame was shot at."
+                    ? "The recipe says DR Auto, and the camera's Auto never picks DR\(asShot). That's a manual setting, which is what this frame was shot at."
                     : "The recipe says DR Auto, which the camera decides as you shoot; this frame was shot at DR\(asShot)."
                 result.notes.append("Dynamic Range: developed at DR\(picked). \(why)")
             case .applied:
