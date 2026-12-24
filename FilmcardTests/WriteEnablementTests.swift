@@ -109,7 +109,7 @@ final class WriteEnablementTests: XCTestCase {
         XCTAssertTrue(connected.isUnsupported)
         XCTAssertFalse(m.session.canPush)
         XCTAssertTrue(m.session.pushBlockReason?.contains("didn't identify itself") ?? false, m.session.pushBlockReason ?? "nil")
-        XCTAssertEqual(connected.capabilityBadge.text, "Unrecognized model — writes blocked")
+        XCTAssertEqual(connected.capabilityBadge.text, "Unrecognized model, writes blocked")
         let writes = await t.totalWriteCount
         XCTAssertEqual(writes, 0)
     }

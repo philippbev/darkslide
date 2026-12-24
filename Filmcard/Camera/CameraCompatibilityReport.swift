@@ -1111,7 +1111,7 @@ struct CameraCompatibilityReport: Codable, Equatable {
 
     /// How a push's record reads while the push is still running, and for good if it never
     /// returns: cut off by a pulled cable or a quit app, with the slot possibly part-written.
-    static let interruptedPushMessage = "This push was cut off before the app recorded how it ended — the camera was disconnected or the app quit mid-push. The slot may hold a mix of the old and new settings."
+    static let interruptedPushMessage = "This push was cut off before the app recorded how it ended: the camera was disconnected or the app quit mid-push. The slot may hold a mix of the old and new settings."
 
     /// Append a push's entry before its first write, with the recovery copy already in it and the
     /// outcome `unknown`: if the push never returns, this entry is its record, and the copy is what

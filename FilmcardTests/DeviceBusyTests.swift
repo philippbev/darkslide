@@ -25,7 +25,7 @@ final class DeviceBusyTests: XCTestCase {
 
     func testDeviceBusySaysToTurnTheCameraOffAndOn() {
         let message = CameraError.ptpError(code: FujiPTP.responseDeviceBusy).message
-        XCTAssertTrue(message.hasPrefix("The camera reported a protocol error (0x2019) — Device Busy. "), message)
+        XCTAssertTrue(message.hasPrefix("The camera reported a protocol error (0x2019, Device Busy). "), message)
         XCTAssertTrue(message.contains(remedy), message)
     }
 
@@ -33,7 +33,7 @@ final class DeviceBusyTests: XCTestCase {
     /// different cause, and power-cycling the camera would not fix it.
     func testOtherAnswersGetNoRemedy() {
         XCTAssertEqual(CameraError.ptpError(code: 0x2002).message,
-                       "The camera reported a protocol error (0x2002) — General Error.")
+                       "The camera reported a protocol error (0x2002, General Error).")
         XCTAssertFalse(CameraError.slotSelectFailed(slot: 6, code: 0x201C).message.contains(remedy))
         XCTAssertFalse(CameraError.slotSelectFailed(slot: 1, code: nil).message.contains(remedy))
     }

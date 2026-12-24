@@ -146,7 +146,7 @@ struct PushView: View {
         let assigned = assignments[slot].flatMap { id in recipes.first { $0.uuid == id } }
         Section {
             Picker("Recipe", selection: assignmentBinding(slot)) {
-                Text("— Leave unchanged —").tag(UUID?.none)
+                Text("Leave unchanged").tag(UUID?.none)
                 ForEach(recipes) {
                     Text("\($0.name) · \($0.settings.filmSimulation?.displayName ?? "no film simulation")")
                         .tag(UUID?.some($0.uuid))
@@ -267,7 +267,7 @@ struct PushView: View {
                     // An X-T50 (fw 1.32) showed the film simulation of five slots reset to PROVIA
                     // between sessions — every push had written the right value and verified it
                     // byte-for-byte, so the camera changed them afterwards.
-                    Text("On the \(model.displayName), the physical Film Simulation dial sets the film simulation for the custom slot you're using — it can override what a recipe writes, and it can change a slot that was already correct. Turn it to the C (Custom) position before pushing, and leave it there while you shoot these recipes.")
+                    Text("On the \(model.displayName), the physical Film Simulation dial sets the film simulation for the custom slot you're using. It can override what a recipe writes, and it can change a slot that was already correct. Turn it to the C (Custom) position before pushing, and leave it there while you shoot these recipes.")
                         .font(.caption).foregroundStyle(DSColor.textSecondary)
                 }
             } icon: {
@@ -410,7 +410,7 @@ struct PushView: View {
                       systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             } else if !sameName.isEmpty {
-                Label("\(Self.slotLabels(sameName)) will get this same name — the camera shows nothing else to tell them apart.",
+                Label("\(Self.slotLabels(sameName)) will get this same name. The camera shows nothing else to tell them apart.",
                       systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             }

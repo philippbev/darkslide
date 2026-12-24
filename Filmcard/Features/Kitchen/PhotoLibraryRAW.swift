@@ -80,7 +80,7 @@ extension PhotoLibraryRAW.Import {
             } else {
                 sentences.append("\(withoutRAW) of the \(total) photos \(withoutRAW == 1 ? "has" : "have") no RAW file attached.")
             }
-            sentences.append("Pick the .RAF itself — from Photos if the Fujifilm app downloaded it to your phone, or with Browse Files.")
+            sentences.append("Pick the .RAF itself, from Photos if the Fujifilm app downloaded it to your phone, or with Browse Files.")
             sentences.append("A photo Photos holds as a RAW+JPEG pair may offer only its JPEG; bring its .RAF in on its own.")
         }
         if failed > 0 {

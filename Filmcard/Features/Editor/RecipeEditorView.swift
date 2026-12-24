@@ -88,7 +88,7 @@ struct RecipeEditorView: View {
             Toggle(isOn: $draft.isFavorite) { Label("Favorite", systemImage: "star") }
                 .dsSwitchTint()
         } footer: {
-            Text("Who the recipe is by — a photographer, a blog, a YouTube channel. Shown on the recipe and in exported files. Leave blank for your own recipes.")
+            Text("Who the recipe is by: a photographer, a blog, a YouTube channel. Shown on the recipe and in exported files. Leave blank for your own recipes.")
         }
     }
 
@@ -263,7 +263,7 @@ struct RecipeEditorView: View {
             // Worded after the notice `RecipeCompatibility.analyze` gives at push time, for the same
             // reason the film-simulation footer is: two screens, one story.
             if dRangePriorityIsOn && fields.contains(.dynamicRange) {
-                Text("The camera sets Dynamic Range while D-Range Priority is on — and Highlight Tone and Shadow Tone with it.")
+                Text("The camera sets Dynamic Range while D-Range Priority is on, and Highlight Tone and Shadow Tone with it.")
             }
         }
     }

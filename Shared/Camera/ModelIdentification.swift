@@ -90,6 +90,6 @@ enum ModelIdentification: Equatable, Hashable {
     /// The banner shown wherever a guessed body's recipes are read.
     func guessBanner(productName: String) -> String? {
         guard case .heuristic(let m, _) = self else { return nil }
-        return "Treating “\(productName)” as a \(m.displayName) — a guess from the name. Check that what you read looks right. Writing is allowed only once this camera's slots have been read and selected successfully."
+        return "Treating “\(productName)” as a \(m.displayName), a guess from the name. Check that what you read looks right. Writing is allowed only once this camera's slots have been read and selected successfully."
     }
 }

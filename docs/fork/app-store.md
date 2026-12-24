@@ -19,7 +19,7 @@ Stand: 24.12.2026. Was Apple prüft, was dafür erledigt ist und was noch fehlt.
 
 ## Unterschied zum Original
 
-Das Original „The Fuji Cookbook“ (Grove House Studio) steht kostenlos im App Store. Regel 4.1(a) lehnt Apps ab, die eine andere nur leicht verändern, Regel 4.3(b) Apps, die sich von vorhandenen nicht unterscheiden. **Das ist das größte Risiko bei der Prüfung.** Die Beschreibung stellt deshalb voran, was nur Filmcard hat, und die Screenshots zeigen genau das:
+Das Original „The Fuji Cookbook“ (Grove House Studio) steht kostenlos im App Store. Regel 4.1(a) lehnt Apps ab, die eine andere nur leicht verändern, Regel 4.3(b) Apps, die sich von vorhandenen nicht unterscheiden. **Das ist das größte Risiko bei der Prüfung.** Auch andere Apps laden Rezepte per USB auf die Kamera; für sich genommen ist keine Hauptfunktion von Filmcard einmalig (App-Store-Suche, 24.12.2026). Die Beschreibung sagt deshalb nie „einzige“ oder „erste“ und zeigt mit den Screenshots, was Filmcard zusammenbringt:
 
 1. **Light Table:** Fotos von der Speicherkarte über USB importieren, nach Tagen, mit Filmsimulation je Bild, nur neue Bilder, RAF oder JPEG, in Fotos oder einen Ordner.
 2. **Rolls:** sieben feste Plätze C1–C7, leere erlaubt, als Ganzes auf die Kamera ladbar.
@@ -28,7 +28,7 @@ Das Original „The Fuji Cookbook“ (Grove House Studio) steht kostenlos im App
 
 Location Track und Geotagging wären der deutlichste Unterschied gewesen und fehlen in Version 1. Umso wichtiger ist der Light Table.
 
-Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifilm“ und Kameranamen stehen nur in der Beschreibung, um die Kompatibilität zu nennen, mit dem Hinweis, dass keine Verbindung zu Fujifilm besteht.
+Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifilm“ und Kameranamen stehen im Untertitel („Filmrezepte für Fujifilm“, Philipp, 24.12.2026) und in der Beschreibung, um die Kompatibilität zu nennen; die Beschreibung enthält den Hinweis, dass keine Verbindung zu Fujifilm besteht.
 
 ## Prüfhinweise für App Review (Entwurf, Englisch)
 

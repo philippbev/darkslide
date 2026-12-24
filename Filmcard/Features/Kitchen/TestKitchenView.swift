@@ -195,8 +195,8 @@ struct TestKitchenView: View {
             return ["Keep the app open and the USB cable connected until all previews appear. These smaller JPEGs are saved in Darkroom → Recent Results. View each recipe's version, then tap Continue Camera Test to record your observation."]
         }
         return ["Every file is developed with every recipe, and the versions are saved to Recent Results in the Darkroom.",
-                "Versions are developed at reduced resolution — they're for judging a recipe, not for keeping. Develop the winner on its own for the full-resolution file.",
-                "Keep the app in the foreground and the camera awake — each version is a separate on-camera conversion."]
+                "Versions are developed at reduced resolution. They're for judging a recipe, not for keeping. Develop the winner on its own for the full-resolution file.",
+                "Keep the app in the foreground and the camera awake. Each version is a separate on-camera conversion."]
     }
 
     private var actionBar: some View {

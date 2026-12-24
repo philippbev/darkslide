@@ -100,7 +100,7 @@ struct RestoreView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(sourceHeadline).font(.subheadline.weight(.semibold)).foregroundStyle(DSColor.textPrimary)
             Text(sourceExplanation).font(.caption).foregroundStyle(DSColor.textSecondary)
-            Text("This writes to C\(slot) the same way pushing a recipe does. It's the same sequence and the same risk — the difference is that these are the camera's own values.")
+            Text("This writes to C\(slot) the same way pushing a recipe does. It's the same sequence and the same risk. The difference is that these are the camera's own values.")
                 .font(.caption).foregroundStyle(DSColor.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -118,7 +118,7 @@ struct RestoreView: View {
     private var sourceExplanation: String {
         switch source {
         case .lastPush:
-            return "These are the settings C\(slot) held immediately before Filmcard last wrote to it. They're remembered on this phone until you use Clear Diagnostics, which erases them — an exported backup is the copy that lasts."
+            return "These are the settings C\(slot) held immediately before Filmcard last wrote to it. They're remembered on this phone until you use Clear Diagnostics, which erases them. An exported backup is the copy that lasts."
         case .backup:
             return "These are the settings C\(slot) held when you saved this backup."
         }
@@ -159,7 +159,7 @@ struct RestoreView: View {
             DSSectionLabel("What changes").padding(.horizontal, 4)
             VStack(alignment: .leading, spacing: 6) {
                 if changing.isEmpty {
-                    Text("Nothing — C\(slot) already matches this copy.")
+                    Text("Nothing. C\(slot) already matches this copy.")
                         .font(.caption).foregroundStyle(DSColor.textSecondary)
                 } else {
                     ForEach(changing.indices, id: \.self) { index in

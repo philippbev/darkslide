@@ -81,7 +81,7 @@ struct ImportReviewView: View {
             if portable.settings.filmSimulation == nil {
                 // A recipe with no film simulation pushes PROVIA / Standard (`RecipeCompatibility`), so
                 // it is the one omission that has to look like a warning here.
-                Label("No film simulation set — pushed as-is, PROVIA / Standard is written.",
+                Label("No film simulation set. Pushed as-is, PROVIA / Standard is written.",
                       systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             } else {
@@ -94,7 +94,7 @@ struct ImportReviewView: View {
                     .font(.caption).foregroundStyle(DSColor.caution)
             }
             if let model = portable.authoredForModel, CameraModelRegistry.shared.model(withID: model) == nil {
-                Label("Camera profile \(model) isn't known here — its fields are preserved", systemImage: "exclamationmark.triangle")
+                Label("Camera profile \(model) isn't known here. Its fields are preserved", systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             }
             if let match {

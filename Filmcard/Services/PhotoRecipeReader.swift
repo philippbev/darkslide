@@ -139,7 +139,7 @@ enum PhotoRecipeReader {
             settings = decodeSettings(raw, warnings: &warnings, wbShiftScale: wbShiftScale,
                                       cameraModel: modelName)
             if settings == RecipeSettings() {
-                warnings.append("The Fujifilm section is here but carries no recipe settings — some "
+                warnings.append("The Fujifilm section is here but carries no recipe settings. Some "
                     + "older bodies write a shorter version. Camera and exposure below still read fine.")
             }
             recipeExtras = extras(raw)

@@ -97,7 +97,7 @@ struct RecipePhotoSection: View {
         } header: {
             Text("Sample Photos")
         } footer: {
-            Text("Up to \(Recipe.maxPhotos) photos (\(photoDrafts.count)/\(Recipe.maxPhotos) used). The first photo is the cover — it's the library thumbnail and the first image on the recipe page. Press and hold a photo to reorder, swipe to remove. Photos are resized and compressed on import, so full-resolution camera files aren't stored.")
+            Text("Up to \(Recipe.maxPhotos) photos (\(photoDrafts.count)/\(Recipe.maxPhotos) used). The first photo is the cover: it's the library thumbnail and the first image on the recipe page. Press and hold a photo to reorder, swipe to remove. Photos are resized and compressed on import, so full-resolution camera files aren't stored.")
         }
     }
 
