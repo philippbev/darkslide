@@ -64,6 +64,55 @@ final class ChapterShareTests: XCTestCase {
 
         XCTAssertEqual(snapshot.entries.map(\.recipe.name), ["Chrome Street", "Acros Night"])
         XCTAssertEqual(snapshot.chapters?.first?.recipeUUIDs, [recipes.chrome.uuid, recipes.acros.uuid])
+        XCTAssertEqual(snapshot.chapters?.first?.slots, [1, 3], "Acros stays on C3")
+    }
+
+    func testEmptyPlacesSurviveSharing() throws {
+        let source = try context()
+        let recipes = library(in: source)
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: recipes.chrome.uuid, 6: recipes.acros.uuid]))
+        let snapshot = try XCTUnwrap(RecipeExportSnapshot.chapter(
+            chapter, recipes: [recipes.velvia, recipes.chrome, recipes.acros], includePhotos: false))
+
+        let destination = try context()
+        try importFile(RecipePortability.encode(snapshot), into: destination)
+
+        let restored = try XCTUnwrap(destination.fetch(FetchDescriptor<Chapter>()).first)
+        XCTAssertEqual(restored.slots.filled, [2, 6])
+        XCTAssertEqual(try names(of: restored, in: destination), ["Chrome Street", "Acros Night"])
+    }
+
+    func testEmptyPlacesSurviveABackup() throws {
+        let source = try context()
+        let recipes = library(in: source)
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([1: recipes.velvia.uuid, 3: recipes.acros.uuid]))
+        let backup = RecipeExportSnapshot.backup(recipes: [recipes.velvia, recipes.chrome, recipes.acros],
+                                                 chapters: [chapter], includePhotos: false)
+
+        let destination = try context()
+        try importFile(RecipePortability.encode(backup), into: destination)
+
+        XCTAssertEqual(try destination.fetch(FetchDescriptor<Chapter>()).first?.slots.filled, [1, 3])
+    }
+
+    /// The file an older version reads and writes: no `slots` key at all.
+    func testAChapterWithoutGapsIsWrittenAsBefore() throws {
+        let chapter = RecipePortability.portableChapter(from: Chapter(name: "Full", recipeUUIDs: [UUID(), UUID()]))
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(chapter)) as? [String: Any])
+        XCTAssertEqual(Set(object.keys), ["name", "recipeUUIDs"])
+
+        let decoded = try JSONDecoder().decode(PortableChapter.self, from: JSONEncoder().encode(chapter))
+        XCTAssertNil(decoded.slots)
+    }
+
+    /// A reference in the file that matches none of its recipes empties its place.
+    func testAnUnresolvedReferenceLeavesItsPlaceEmpty() throws {
+        let context = try context()
+        let id = UUID()
+        let recipe = PortableRecipe(name: "Only", uuid: id, settings: RecipeSettings(filmSimulation: .velvia))
+        try importFile(ImportTestFixtures.data([recipe], chapters: [PortableChapter(name: "Partial", recipeUUIDs: [UUID(), id])]),
+                       into: context)
+        XCTAssertEqual(try context.fetch(FetchDescriptor<Chapter>()).first?.slots.filled, [2])
     }
 
     func testChapterWithNothingToShareGivesNoSnapshot() throws {

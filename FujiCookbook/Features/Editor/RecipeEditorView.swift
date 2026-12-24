@@ -59,16 +59,17 @@ struct RecipeEditorView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel", role: .cancel) { cancel() }
-                    .confirmationDialog("Discard Changes?", isPresented: $showingDiscardConfirm,
-                                        titleVisibility: .visible) {
-                        Button("Discard", role: .destructive) { discard() }
-                        Button("Keep Editing", role: .cancel) {}
-                    }
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { save() }
                     .disabled(!draft.canSave)
             }
+        }
+        // On the form, not on the Cancel button: the bar's items are rebuilt when an iPhone Duo folds,
+        // and a dialog anchored to one of them can be left with a Discard that does nothing.
+        .alert("Discard Changes?", isPresented: $showingDiscardConfirm) {
+            Button("Discard", role: .destructive) { discard() }
+            Button("Keep Editing", role: .cancel) {}
         }
         // A new recipe is in the store before the editor opens and only Cancel deletes it, so a
         // swipe would leave it behind in the library. An existing recipe swipes away until it
@@ -400,7 +401,7 @@ struct RecipeEditorView: View {
     }
 
     private func discard() {
-        if isNew { modelContext.delete(recipe) }
+        if isNew { modelContext.deleteNow([recipe]) }
         dismiss()
     }
 }

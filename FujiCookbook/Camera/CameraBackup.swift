@@ -189,7 +189,7 @@ struct CameraBackup: Codable, Equatable, Identifiable {
         formatter.dateFormat = "yyyyMMdd-HHmm"
         let body = (camera.modelID ?? camera.productName)
             .replacingOccurrences(of: " ", with: "-")
-        return "darkslide-slots-\(body)-\(formatter.string(from: capturedAt)).json"
+        return "filmcard-slots-\(body)-\(formatter.string(from: capturedAt)).json"
     }
 }
 
@@ -236,9 +236,9 @@ enum CameraBackupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .wrongSchema(let found):
-            return "That isn't a Darkslide camera backup (it says “\(found)”). A recipe file won't work here — a backup holds the camera's own settings for every slot."
+            return "That isn't a Filmcard camera backup (it says “\(found)”). A recipe file won't work here — a backup holds the camera's own settings for every slot."
         case .tooNew(let version):
-            return "That backup was written by a newer version of Darkslide (format \(version)). Update the app to restore from it."
+            return "That backup was written by a newer version of Filmcard (format \(version)). Update the app to restore from it."
         case .invalidContents(let detail):
             return "That backup cannot be restored. " + detail + " Nothing was written."
         case .slotEmptyInBackup(let slot):

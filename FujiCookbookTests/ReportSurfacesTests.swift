@@ -1,14 +1,14 @@
 import XCTest
 @testable import FujiCookbook
 
-/// Darkslide doesn't collect reports yet (`FeatureFlags.reportsEnabled`). These pin what the app
+/// Filmcard doesn't collect reports yet (`FeatureFlags.reportsEnabled`). These pin what the app
 /// shows with reports off and on, and that the shipping configuration is off.
 final class ReportSurfacesTests: XCTestCase {
-    func testReportsStayHiddenUntilDarkslideCollectsThem() {
+    func testReportsStayHiddenUntilFilmcardCollectsThem() {
         XCTAssertFalse(
             FeatureFlags.reportsEnabled,
             """
-            Reports are enabled. docs/privacy-policy.md says Darkslide doesn't collect reports or \
+            Reports are enabled. docs/privacy-policy.md says Filmcard doesn't collect reports or \
             feedback; update it in the same change, then delete this assertion.
             """)
         XCTAssertEqual(ReportSurfaces.current, ReportSurfaces(reportsEnabled: false))

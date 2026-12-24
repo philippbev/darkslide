@@ -24,8 +24,10 @@ struct DSSlotKey: View {
                 Text(name ?? "Empty")
                     .dsSmallMono()
                     .textCase(.uppercase)
-                    .lineLimit(1)
-                    .opacity(name == nil ? 0.6 : 1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    // Dimmed only on the unlit key: on signal blue it would fall below 4.5:1.
+                    .opacity(name == nil && !isSelected ? 0.6 : 1)
             }
             .padding(DSSpacing.s + 2)
             .frame(maxWidth: .infinity)

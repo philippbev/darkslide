@@ -1,9 +1,19 @@
-# Darkslide (Fuji Cookbook Fork) – Roadmap
+# Filmcard (Fuji Cookbook Fork, früher Darkslide) – Roadmap
 
-Stand: 15.11.2026 · Basis: [zgrimz/fuji-cookbook](https://github.com/zgrimz/fuji-cookbook) @ `923d86e` · Kamera: Fujifilm X100VI
+Stand: 24.12.2026 · Basis: [zgrimz/fuji-cookbook](https://github.com/zgrimz/fuji-cookbook) @ `923d86e` · Kamera: Fujifilm X100VI
 
 ## Ziel
 Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workflow ausbaut: Rezepte, Import, Geotagging, Teilen und KI-Anbindung – mit eigenem Design-System. **Neuer Name: Darkslide** (Leitmetapher Fotolabor, siehe Design-System v2.6).
+
+## Neues Ziel seit 24.12.2026: App Store
+Philipp will die App im App Store veröffentlichen und sie vor allem im Alltag mit der X100VI nutzen. Neuer Name: **Filmcard**, Bundle-ID `cloud.bevier.filmcard`. „Darkslide“ entfiel, weil „Darkslide: Camera Import“ schon im App Store steht und Apple fremde Produktnamen verbietet (Guideline 4.1(c)).
+
+1. **Setup:** neuer Name, Bundle-ID, TestFlight-Workflow ([`testflight.md`](testflight.md)).
+2. **Alltagstauglich mit der X100VI:** zweiter Gerätetest (Location Track, Geotagging), Rolls, Darkroom-Layout.
+3. **App-Store-reif:** eigener Dokumenttyp, iCloud-Container oder Version 1 ohne Sync, Datenschutzerklärung, erreichbare Demo-Kamera für die Prüfer, klarer Unterschied zum Original.
+4. **Einreichen:** Texte, Screenshots, Prüfhinweise, rechtliche Angaben.
+
+Ältere Abschnitte unten nennen noch den Namen Darkslide.
 
 ## Leitlinie: Mobile first
 **iPhone (und iPad) haben Vorrang.** Der Mac ist vorerst **on hold**: Die bestehende Catalyst-Basis bleibt im Code und darf nicht kaputtgehen, wird aber nicht weiterentwickelt (keine Mac-spezifischen Anpassungen, keine Mac-only-Features). Neue Features werden auf dem iPhone gebaut und getestet.
@@ -32,14 +42,14 @@ Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workf
 2. ~~**App-Icon einbinden**~~ – erledigt mit PR #10 (`feature/darkslide-naming`), zusammen mit Anzeigename „Darkslide“, vier Tabs und den Laborbegriffen in der Oberfläche. Ergebnisse unten.
 3. ~~**Phase 0b – Repo-Pflege & Rebranding Stufe A**~~ – erledigt mit PR #13.
 4. Phase 3 auf dem iPhone mit der X100VI testen: Import-Modus der Kamera, Geschwindigkeit, Zuordnung der Standorte, RAF-Sidecars. Protokoll: `docs/fork/phase-3-testprotokoll.md`.
-5. Rolls spezifizieren (Datenmodell, Migration der Chapters, Laden auf C1–C7, Teilen).
+5. ~~Rolls spezifizieren und bauen~~ – umgesetzt am 24.12.2026: sieben feste Plätze, leere erlaubt, neues Layout. Gerätetest mit der X100VI offen.
 6. Phase 5 starten, ein Screen pro Branch, nach jedem Screen Freigabe.
 
 ## Entscheidungen 15.11.2026
 - **Name:** Darkslide. Kein „Fuji“ im Namen. UI-Sprache Englisch.
 - **Leitmetapher:** Fotolabor; Koch- und Buchbegriffe entfallen.
 - **Tabs:** Recipes (`rectangle.stack`), Rolls (`film`), Darkroom (`camera.filters`), Camera (`camera.aperture`). Import-Screen heißt „Light Table“.
-- **Rolls ersetzen Chapters:** immer genau sieben Plätze (C1–C7), als Ganzes auf die Kamera ladbar.
+- **Rolls ersetzen Chapters:** immer genau sieben Plätze (C1–C7), als Ganzes auf die Kamera ladbar. Seit 24.12.2026 darf ein Platz leer sein.
 - **App-Icon:** Rezeptkarte im Entwicklertank mit durchscheinendem Klein-blauem Bad; Dumpling-Icon (v2.3) verworfen. Fertig in Icon Composer (`AppIcon.icon`).
 
 ## Entscheidungen 15.11.2026 (Nachmittag)
@@ -63,8 +73,7 @@ Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workf
 - **Ladescreen:** zeigte noch das alte grüne Icon mit „Fuji Cookbook“. Neu: Karte im Tank aus den `AppIcon.icon`-Ebenen (`DarkslideLaunchMark`, erzeugt mit `scripts/render-launch-mark.swift`) auf `#E8E7E3` bzw. `#0F0F0F` (`DarkslideLaunchBackground`). iOS behält einen einmal erzeugten Ladescreen auch über Neustarts, bis sich die `UILaunchScreen`-Einträge ändern – deshalb die neuen Asset-Namen. Bei künftigen Änderungen am Ladescreen wieder umbenennen.
 - **Rolls auf dem iPad:** Die Auswahl war ein abgerundeter Rahmen auf der eckigen Archivkarte; jetzt eckig (`DSRadius.archive`).
 - **Frame & Fit und Share Cards entfernt** (Philipp braucht sie nicht): Darkroom-Kachel, Menüpunkt „Share Card…“ im Rezept-Detail, `FrameAndFitView`, `FrameRenderer`, `ShareCard/` und 27 Tests. `pixelSize(of:)` lebt jetzt in `ImageDownsampler`. Damit entfallen auch `BrandMark`/`CardWordmark` aus Stufe C.
-- **Gespeicherte Namen:** Bestehende Rolls heißen in den Daten noch „Chapter 1“ o. Ä. Umbenennen gehört in den Rolls-Branch (Migration), neue Rolls heißen „New Roll“.
-- **Offen für Phase 5 (Rolls-Layout):** Die Rezeptnamen in der Roll-Karte sind noch mit „·“ getrennt, die Detailansicht nutzt noch Systemlisten mit runden Ecken.
+- **Gespeicherte Namen:** Bestehende Rolls heißen in den Daten noch „Chapter 1“ o. Ä. Die App benennt sie nicht um (24.12.2026), weil sie nicht erkennt, ob der Name Absicht ist; neue Rolls heißen „New Roll“.
 
 **Noch auf das Original verweisend (Restliste):**
 - **Stufe A, dringend:** Support-Adresse `fujicookbook@grovehouse.xyz` (`SupportContact.swift`) – Berichte und Feedback aus Darkslide landen sonst beim Autor des Originals. Datenschutz-URL `fujicookbook.grovehouse.xyz` (`SettingsView.swift`).
@@ -86,12 +95,11 @@ Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workf
 - **Name Darkslide:** Im App Store gibt es eine Skateboard-App „DarkSlide“ (andere Kategorie); `darkslide.app` nutzt ein browserbasierter Foto-Editor. Für die persönliche App unkritisch, vor einer Veröffentlichung prüfen.
 
 ## Offen
-- Rolls: Migration bestehender Chapters mit mehr als sieben Rezepten; Dateiendung beim Teilen (`.fujirecipe` umbenennen?)
+- Rolls: Dateiendung beim Teilen (`.fujirecipe` umbenennen?)
 - Suche als eigener Tab (iOS-26-Muster)?
-- Layout der Screens Rolls und Darkroom
+- Layout des Darkroom-Screens
 - Rebranding im Code: Anzeigename, sichtbare Texte, App-Icon und Ladescreen erledigt (PR #10, #11); Stufe A läuft mit Phase 0b. Rest nach Checkliste `docs/fork/rebranding.md`: Dokumenttyp und CloudKit-Container (B), Beispielfotos, Bundle-ID, Projekt-/Target-Namen, Doku (C)
 - **Auf dem iPhone prüfen (Philipp):** neuer Ladescreen statt „Fuji Cookbook“ (hell und dunkel), dunkles Icon (Homescreen ▸ Customize ▸ Dark), eckige Roll-Auswahl auf dem iPad, Darkroom ohne Frame & Fit
 - Aufräumen: `AppIconLegacy.appiconset` löschen, sobald das neue Icon auf dem Gerät bestätigt ist
 - Aufräumen: Warnung `ImplicitStrongCapture` in `PhotoImportModel.swift:199` (bestand schon vor dem Darkslide-Naming)
 - Eigene Lösung für Fehlerberichte und Feedback (nach Phase 0b, Zeitpunkt offen)
-- Rolls-Migration: gespeicherte Namen wie „Chapter 1“ / „New Chapter“ mit umbenennen? (Entscheidung offen)

@@ -268,7 +268,7 @@ struct TestKitchenView: View {
                     // The camera did its part; the local store didn't. Saying "nothing developed"
                     // here would blame the camera for a SwiftData failure.
                     failure = CookFailure(title: "Couldn't save the comparison",
-                                          message: "The previews were developed but could not be saved to Recent Results. Recovery copies are kept in Files → Darkslide → Recovered Develops.")
+                                          message: "The previews were developed but could not be saved to Recent Results. Recovery copies are kept in Files → Filmcard → Recovered Develops.")
                 }
             }
         }

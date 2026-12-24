@@ -1,11 +1,12 @@
-# Darkslide Privacy Policy
+# Filmcard Privacy Policy
 
-**Effective date:** November 15, 2026 · **Version 1.1**
+**Effective date:** December 24, 2026 · **Version 1.2**
 
-Darkslide is a personal iPhone and iPad app for Fujifilm X cameras: it keeps film-simulation
+Filmcard is a personal iPhone and iPad app for Fujifilm X cameras: it keeps film-simulation
 recipes, writes them to the camera's custom slots over USB, develops RAW files on the camera, and
 imports photos from the camera's memory card. It is an independent fork of Fuji Cookbook and is
-not distributed through the App Store; it is built from the source code in this repository.
+not on the App Store: you can build it from the source code in this repository, and I may offer
+test builds through Apple's TestFlight (Section 9). Earlier versions were called Darkslide.
 
 ## 1. Who is responsible
 
@@ -17,7 +18,7 @@ build.
 
 ## 2. The short version
 
-- **Your data stays on your device.** There is no account and no Darkslide server. The app
+- **Your data stays on your device.** There is no account and no Filmcard server. The app
   contains no analytics, tracking, advertising or crash-reporting service.
 - **Information leaves the device only when you make it:** by saving or sharing files yourself, or
   by turning on iCloud sync where the build supports it (Section 8). The app doesn't send your data
@@ -42,11 +43,11 @@ build.
 
 Device and iCloud backups can include the app's local data under your Apple settings. Some files,
 such as developed photos the app recovered after an interrupted save, are visible in the Files app
-under Darkslide.
+under Filmcard.
 
 ## 4. Permissions the app asks for
 
-- **Camera.** iOS uses this permission for cameras connected over USB. Darkslide asks for it to
+- **Camera.** iOS uses this permission for cameras connected over USB. Filmcard asks for it to
   talk to your Fujifilm camera. It never uses the iPhone's or iPad's own camera or microphone.
 - **Files and Folders.** iOS asks for this as well before the app can read the connected camera's
   contents.
@@ -111,14 +112,19 @@ through your own private iCloud database, which I can't access, and the app may 
 the background on silent CloudKit notifications to fetch changes. Diagnostics and location tracks
 are never synced.
 
-The builds I make for my own devices are signed with a free Apple developer account that can't
-use iCloud, so sync doesn't work in them.
+The builds I make, for my own devices and for TestFlight, don't have that capability, so sync
+doesn't work in them.
 
 ## 9. Reports and feedback
 
-Darkslide doesn't collect reports or feedback at the moment. The app's diagnostics report
+Filmcard doesn't collect reports or feedback at the moment. The app's diagnostics report
 (Settings ▸ Diagnostics Report) can be read and copied on the device but offers no way to send it,
 and there is no feedback form.
+
+**TestFlight builds** are the exception, because TestFlight is Apple's service, not part of the app.
+If you install one, Apple gives me crash reports, information about your use of the test build (such
+as sessions and device model), and any feedback or screenshots you send through TestFlight. Apple's
+own terms and privacy policy cover that. I use it only to fix the app.
 
 If you email me yourself, I receive your email address, your message and any attachments, and use
 them only to answer you. I delete them when they are no longer needed for that, at the latest after
@@ -130,7 +136,7 @@ three years. My email is hosted by a third-party provider.
 - **Clear Diagnostics:** removes logs and camera test data, including backups
   of your camera's original settings (the app offers to export them first). It keeps what the app
   last wrote to each slot, so it can notice when a slot changed.
-- **iOS Settings:** turn off Location, Photos or Camera access for Darkslide at any time.
+- **iOS Settings:** turn off Location, Photos or Camera access for Filmcard at any time.
 - **Deleting the app** removes its local data. The serial-coding value in the Keychain can
   survive.
 
@@ -150,8 +156,10 @@ legitimate interest in replying to messages about the app (Art. 6(1)(f) GDPR).
 When the app changes how it handles information, I update this policy, its date and version. The
 history of every change is in this repository.
 
+**Version 1.2** gives the app its new name, Filmcard, and describes TestFlight builds.
+
 **Version 1.1** removes the optional AI scan. Earlier builds could send a recipe screenshot to
-Anthropic or OpenAI with an API key you entered, also through a Share Extension. Darkslide no
+Anthropic or OpenAI with an API key you entered, also through a Share Extension. Filmcard no
 longer has either, and the app contains no code that contacts an AI service. When you first open a
 version without them, the app deletes what they stored on the device: API keys in the Keychain, the
 AI settings, and screenshots that were waiting to be scanned. Keys you created stay valid at your

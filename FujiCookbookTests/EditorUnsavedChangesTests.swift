@@ -1,8 +1,8 @@
 import XCTest
 @testable import FujiCookbook
 
-/// The recipe and chapter editors refuse a swipe that would throw away an edit, and ask before
-/// Cancel does; both read whether the draft holds a change. A draft that misses a change loses it
+/// The recipe editor refuses a swipe that would throw away an edit, and asks before Cancel does; both
+/// read whether the draft holds a change. A draft that misses a change loses it
 /// without a word, and one that reports a change where there is none asks on every Cancel.
 @MainActor
 final class EditorUnsavedChangesTests: XCTestCase {
@@ -114,47 +114,5 @@ final class EditorUnsavedChangesTests: XCTestCase {
         photos = StagedPhotos([stagedPhoto(), stagedPhoto()])
         photos.drafts.reverse()
         XCTAssertTrue(photos.hasChanges, "moved: the order is the order Save writes")
-    }
-
-    // MARK: Chapter
-
-    private let first = UUID()
-    private let second = UUID()
-
-    private func savedChapter() -> Chapter {
-        Chapter(name: "Summer", recipeUUIDs: [first, second])
-    }
-
-    func testAnExistingChapterOpensWithNoChanges() {
-        XCTAssertFalse(ChapterDraft(from: savedChapter()).hasChanges)
-    }
-
-    /// The editor's own starting point for a new chapter (`ChaptersListView.createChapter`).
-    func testANewUntouchedChapterHasNoChanges() {
-        XCTAssertFalse(ChapterDraft(from: Chapter(name: "New Chapter")).hasChanges)
-    }
-
-    func testRenamingAChapterIsAChangeUntilItIsUndone() {
-        var draft = ChapterDraft(from: savedChapter())
-
-        draft.name = "Winter"
-        XCTAssertTrue(draft.hasChanges)
-
-        draft.name = "Summer"
-        XCTAssertFalse(draft.hasChanges)
-    }
-
-    func testAddingRemovingOrMovingASlotIsAChange() {
-        var draft = ChapterDraft(from: savedChapter())
-        draft.recipeUUIDs.append(UUID())
-        XCTAssertTrue(draft.hasChanges, "added")
-
-        draft = ChapterDraft(from: savedChapter())
-        draft.recipeUUIDs.removeLast()
-        XCTAssertTrue(draft.hasChanges, "removed")
-
-        draft = ChapterDraft(from: savedChapter())
-        draft.recipeUUIDs.reverse()
-        XCTAssertTrue(draft.hasChanges, "moved: position is the camera slot")
     }
 }

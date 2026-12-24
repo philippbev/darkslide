@@ -48,7 +48,7 @@ struct CameraImportView: View {
                 } header: {
                     Text("Roll")
                 } footer: {
-                    Text("Groups the selected recipes into a roll in camera-slot order (C1 first). Recipes already in your library are reused, not duplicated. Up to \(Chapter.maxSlots) slots.")
+                    Text("Groups the selected recipes into a roll. Each keeps its camera slot, and slots you leave out stay empty. Recipes already in your library are reused, not duplicated.")
                 }
             }
         }
@@ -116,9 +116,9 @@ struct CameraImportView: View {
 
     private func performImport() {
         var added = 0, replaced = 0, skipped = 0
-        // Slot index → resulting library recipe, for chapter ordering. A skipped slot maps to the
-        // existing recipe it matched.
-        var chapterEntries: [(slot: Int, uuid: UUID)] = []
+        // The roll's places: each camera slot keeps its number. A skipped slot holds the existing
+        // recipe it matched.
+        var rollSlots = ChapterSlots()
 
         var usedNameKeys = Set(existing.map { RecipeImporter.nameKey($0.name) })
         for slot in occupiedSlots.sorted(by: { $0.index < $1.index }) where selected.contains(slot.index) {
@@ -132,18 +132,16 @@ struct CameraImportView: View {
             case .replaced: replaced += 1
             case .skipped: skipped += 1
             }
-            if let recipe = result.recipe { chapterEntries.append((slot.index, recipe.uuid)) }
+            if let recipe = result.recipe { rollSlots[slot.index] = recipe.uuid }
         }
 
         var summary = "Added \(added), replaced \(replaced), skipped \(skipped)."
 
-        if saveAsChapter && !chapterEntries.isEmpty {
-            let ordered = chapterEntries.sorted { $0.slot < $1.slot }.map(\.uuid)
+        if saveAsChapter && !rollSlots.isEmpty {
             let trimmed = chapterName.trimmingCharacters(in: .whitespaces)
-            let chapter = Chapter(name: trimmed.isEmpty ? defaultChapterName : trimmed,
-                                  recipeUUIDs: Array(ordered.prefix(Chapter.maxSlots)))
+            let chapter = Chapter(name: trimmed.isEmpty ? defaultChapterName : trimmed, slots: rollSlots)
             modelContext.insert(chapter)
-            let count = min(ordered.count, Chapter.maxSlots)
+            let count = rollSlots.filled.count
             summary += "\nSaved roll “\(chapter.name)” with \(count) recipe\(count == 1 ? "" : "s")."
         }
 

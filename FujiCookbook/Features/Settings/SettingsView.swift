@@ -85,7 +85,7 @@ struct SettingsView: View {
     /// installed from the App Store.
     private static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
-    /// `docs/privacy-policy.md` as GitHub renders it. Darkslide isn't on the App Store, so this link
+    /// `docs/privacy-policy.md` as GitHub renders it. Filmcard isn't on the App Store, so this link
     /// is the only place the policy is published; if it moves (to bevier.cloud, say), only this
     /// URL changes.
     static let privacyPolicyURL = URL(string: "https://github.com/philippbev/darkslide/blob/main/docs/privacy-policy.md")!
@@ -235,8 +235,8 @@ struct SettingsView: View {
             Text("About")
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Darkslide is an independent fork of Fuji Cookbook, created by Zachary Grimshaw and open source under the Apache License 2.0. It is not affiliated with Fuji Cookbook's authors or Grove House Studio LLC.")
-                Text("Darkslide is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation.")
+                Text("Filmcard is an independent fork of Fuji Cookbook, created by Zachary Grimshaw and open source under the Apache License 2.0. It is not affiliated with Fuji Cookbook's authors or Grove House Studio LLC.")
+                Text("Filmcard is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation.")
             }
         }
     }
@@ -376,7 +376,7 @@ struct SettingsView: View {
         let files = recoveryBackups.map(\.exportFile)
         guard let first = files.first else { return }
         let report = ShareableReport(kind: .backup, address: "",
-                                    body: "Darkslide original camera backups. Save these files before clearing recovery data.",
+                                    body: "Filmcard original camera backups. Save these files before clearing recovery data.",
                                     fileName: first.fileName, data: first.data,
                                     mimeType: "application/json", extraFiles: Array(files.dropFirst()))
         do {
@@ -459,7 +459,7 @@ struct SettingsView: View {
             let (recipes, chapters) = try fetchLibrary()
             let snapshot = RecipeExportSnapshot.backup(recipes: recipes, chapters: chapters,
                                                        includePhotos: includePhotos)
-            backupRunner.start(snapshot, named: "Darkslide Backup") { result in
+            backupRunner.start(snapshot, named: "Filmcard Backup") { result in
                 switch result {
                 case .success(let url): backupShareItem = ShareItem(url: url)
                 case .failure(let error): backupError = error.localizedDescription

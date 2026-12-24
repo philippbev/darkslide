@@ -58,19 +58,19 @@ struct RecipeExportSnapshot {
     /// so the chapter re-links to them on import the way a backup's chapters do.
     ///
     /// `recipes` is the library to resolve the chapter's slots against. A slot whose recipe is gone
-    /// is left out of the file and of the chapter in it, so what arrives is a chapter with no holes.
+    /// is left out of the file and empty in the chapter in it; the other places keep their numbers.
     /// Nil when no slot resolves: a file without recipes can't be imported.
     static func chapter(_ chapter: Chapter, recipes: [Recipe], includePhotos: Bool) -> RecipeExportSnapshot? {
         let byUUID = Dictionary(recipes.map { ($0.uuid, $0) }, uniquingKeysWith: { first, _ in first })
-        let slots = chapter.recipeUUIDs.filter { byUUID[$0] != nil }
+        let slots = chapter.slots.mapRecipes { byUUID[$0]?.uuid }
         guard !slots.isEmpty else { return nil }
         // A recipe that fills two slots is written once; both slots refer to it.
         var written = Set<UUID>()
-        let entries = slots.filter { written.insert($0).inserted }
+        let entries = slots.recipeUUIDs.filter { written.insert($0).inserted }
             .compactMap { byUUID[$0] }
             .map { entry($0, includePhotos: includePhotos, includeIdentity: true) }
         return RecipeExportSnapshot(shape: .many, entries: entries,
-                                    chapters: [PortableChapter(name: chapter.name, recipeUUIDs: slots)])
+                                    chapters: [PortableChapter(name: chapter.name, slots: slots)])
     }
 
     private static func entry(_ recipe: Recipe, includePhotos: Bool, includeIdentity: Bool = false,
@@ -102,10 +102,10 @@ enum RecipeExportValidation {
     static func check(_ snapshot: RecipeExportSnapshot, limits: RecipeImportLimits = .standard,
                       progress: ProgressHandler = { _ in }) throws {
         guard snapshot.entries.count <= limits.recipes else {
-            throw tooLarge("This export has more than \(limits.recipes) recipes, more than Darkslide can import from one file. Export fewer recipes at a time.")
+            throw tooLarge("This export has more than \(limits.recipes) recipes, more than Filmcard can import from one file. Export fewer recipes at a time.")
         }
         guard (snapshot.chapters?.count ?? 0) <= limits.chapters else {
-            throw tooLarge("This export has more than \(limits.chapters) rolls, more than Darkslide can import from one file.")
+            throw tooLarge("This export has more than \(limits.chapters) rolls, more than Filmcard can import from one file.")
         }
         for entry in snapshot.entries {
             if let field = RecipeSettingsPortabilityValidation.invalidField(in: entry.recipe.settings) {
@@ -117,11 +117,11 @@ enum RecipeExportValidation {
         var encodedPhotoBytes = 0
         for entry in snapshot.entries {
             guard entry.photos.count <= Recipe.maxPhotos else {
-                throw tooLarge("“\(entry.recipe.name)” has more than \(Recipe.maxPhotos) sample photos, more than Darkslide can import. Remove the extras or export without sample photos.")
+                throw tooLarge("“\(entry.recipe.name)” has more than \(Recipe.maxPhotos) sample photos, more than Filmcard can import. Remove the extras or export without sample photos.")
             }
             for photo in entry.photos {
                 guard photo.count <= limits.photoBytes else {
-                    throw tooLarge("A sample photo in “\(entry.recipe.name)” is larger than Darkslide can import. Export without sample photos.")
+                    throw tooLarge("A sample photo in “\(entry.recipe.name)” is larger than Filmcard can import. Export without sample photos.")
                 }
                 let encodedBytes = (photo.count + 2) / 3 * 4
                 guard encodedBytes <= limits.fileBytes - encodedPhotoBytes else {
@@ -163,7 +163,7 @@ enum RecipeExportValidation {
     }
 
     private static func fileTooLarge(_ limits: RecipeImportLimits) -> RecipeExportError {
-        tooLarge("This export would be larger than the \(limits.fileBytes / 1_048_576) MiB Darkslide can import, so it couldn't be opened again. Export fewer recipes at a time, or export without sample photos.")
+        tooLarge("This export would be larger than the \(limits.fileBytes / 1_048_576) MiB Filmcard can import, so it couldn't be opened again. Export fewer recipes at a time, or export without sample photos.")
     }
 
     private static func tooLarge(_ detail: String) -> RecipeExportError {

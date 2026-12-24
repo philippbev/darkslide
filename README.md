@@ -1,4 +1,4 @@
-# Darkslide
+# Filmcard
 
 [![CI](https://github.com/philippbev/darkslide/actions/workflows/ci.yml/badge.svg)](https://github.com/philippbev/darkslide/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/philippbev/darkslide)](LICENSE)
@@ -7,9 +7,10 @@ A personal app for a Fujifilm workflow built around the X100VI: film-simulation 
 camera's custom slots, and importing photos from the memory card, on iPhone and iPad. The Mac
 (Mac Catalyst) build still compiles but is on hold.
 
-Darkslide is not on the App Store. You can only build it from source.
+Filmcard is not on the App Store yet. For now you can only build it from source. Until December 2026
+it was called Darkslide, and this repository still is.
 
-![Darkslide on iPhone: Recipes, a recipe card, the Camera tab's custom slots, the Darkroom and the Light Table](docs/screenshots/overview.png)
+![Filmcard on iPhone: Recipes, a recipe card, the Camera tab's custom slots, the Darkroom and the Light Table](docs/screenshots/overview.png)
 
 <details>
 <summary>Single screens</summary>
@@ -47,14 +48,14 @@ licensed to a camera voids the camera's limited warranty.
 
 ## Privacy
 
-Darkslide has no account and no server, and sends nothing on its own: no analytics, crash
+Filmcard has no account and no server, and sends nothing on its own: no analytics, crash
 reporting or tracking. The details are in the [privacy policy](docs/privacy-policy.md).
 
 ## Building from source
 
 ### Requirements
 
-- Xcode 26 or later; the code uses the iOS 26 SDK behind availability checks.
+- Xcode 27.1 or later for released builds, so the app fills the iPhone Duo's open display. The code uses the iOS 26 SDK behind availability checks.
 - No third-party dependencies, and no Apple developer account for the Simulator.
 
 ### Steps
@@ -96,7 +97,7 @@ entitlement and crashes at launch, before any test runs.
 SwiftUI and SwiftData, in two targets: the app in `FujiCookbook/` and `FujiCookbookTests/`.
 `Shared/` holds the models and services, `Config/` holds signing settings, and `docs/` holds the reference docs, indexed in
 [docs/README.md](docs/README.md). Plans and specifications for this fork are in
-[`docs/fork/`](docs/fork/) (German).
+[`docs/fork/`](docs/fork/) (German), including the [TestFlight setup](docs/fork/testflight.md).
 
 ## Status
 
@@ -109,7 +110,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits & license
 
-Darkslide is an independent fork of [Fuji Cookbook](https://github.com/zgrimz/fuji-cookbook) by
+Filmcard is an independent fork of [Fuji Cookbook](https://github.com/zgrimz/fuji-cookbook) by
 Zachary Grimshaw, released under the Apache License 2.0. It is not affiliated with Fuji Cookbook's
 authors or with Grove House Studio. Fuji Cookbook's camera support is built on the
 [Fujifilm PTP reference](https://github.com/zgrimz/fujifilm-ptp-reference)
@@ -120,6 +121,6 @@ The source code is licensed under the [Apache License, Version 2.0](LICENSE). Ke
 [NOTICE](NOTICE) file with any distribution. The original app's name, icon, artwork and sample
 photos are not covered by the license; see [TRADEMARKS.md](TRADEMARKS.md).
 
-> FUJIFILM is a trademark of FUJIFILM Corporation. Darkslide is not affiliated with, endorsed by,
+> FUJIFILM is a trademark of FUJIFILM Corporation. Filmcard is not affiliated with, endorsed by,
 > or sponsored by FUJIFILM Corporation. Camera model names are trademarks of their respective
 > owners.

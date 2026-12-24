@@ -3,8 +3,8 @@ import SwiftData
 
 /// The recipe inventory — fully usable with no camera connected.
 ///
-/// Compact widths push detail onto a stack; regular widths (iPad) show a list + detail
-/// `NavigationSplitView`, which combines with the sidebar-adaptable tab bar into a three-column
+/// Compact widths push the detail; regular widths (iPad, an open iPhone Duo) show it beside the list
+/// (`ListDetailSplit`), which combines with the sidebar-adaptable tab bar into a three-column
 /// layout — "pick on the left, read on the right, no push/pop."
 ///
 /// On the phone the search field and the sort/filter menu sit in a bar at the bottom of the list
@@ -28,20 +28,17 @@ struct LibraryView: View {
     /// field is applied by `SearchableColumn`, not here, for the same reason.
     @State private var filter = RecipeFilter()
     @State private var searchText = ""
-    @State private var splitSelection: PersistentIdentifier?
-    @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    @State private var openRecipeID: PersistentIdentifier?
+    @State private var compactColumn: NavigationSplitViewColumn = .sidebar
     @State private var selection = Set<PersistentIdentifier>()
     @State private var editMode: EditMode = .inactive
 
-    /// The phone stack's pushes, as values — and the search field's focus, which is owned here
-    /// rather than inside `LibrarySearchBar`: the field lives in the stack root's bottom safe-area
-    /// inset, so focus that outlives a push is restored during the pop, into a layout that settled
-    /// without the keyboard. The keyboard then comes back over a bar that is no longer being lifted
-    /// by it, and the bar is left underneath it. Dropping focus as the stack grows is the fix.
-    @State private var path: [Recipe] = []
+    /// The search field's focus, owned here rather than inside `LibrarySearchBar` so that opening a
+    /// recipe can drop it (see `open`).
     @FocusState private var searchFocused: Bool
 
     @State private var editTarget: Identified<Recipe>?
+    @State private var detailSheets = RecipeDetailSheets()
     @State private var showingImporter = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
@@ -55,42 +52,41 @@ struct LibraryView: View {
     private var isSplit: Bool { horizontalSizeClass == .regular }
 
     var body: some View {
-        if isSplit {
-            // Balanced + visible-at-launch so the list is side by side with the detail even on
-            // the narrowest iPads (mini portrait) instead of hiding behind the sidebar toggle.
-            NavigationSplitView(columnVisibility: $columnVisibility) {
+        // The sheets and alerts hang on the split view rather than on the column: the column is
+        // rebuilt when the width changes, and a new recipe's unsaved edits would go with it.
+        presentations(on: ListDetailSplit(compactColumn: $compactColumn, hasSelection: selectedRecipe != nil) {
+            if isSplit {
                 SearchableColumn(searchText: $searchText) { libraryColumn }
-                    .navigationSplitViewColumnWidth(min: 320, ideal: 380)
-                    // iPadOS 26 floats this toggle as its own glass capsule at the column
-                    // boundary, right where the sidebar-adaptable tab pill sits — so it ends up
-                    // covered and untappable. It's also redundant here: `columnVisibility` is
-                    // pinned to `.all` on purpose (see above), and the tab pill has its own
-                    // sidebar control.
-                    .toolbar(removing: .sidebarToggle)
-            } detail: {
-                detailColumn
-            }
-            .navigationSplitViewStyle(.balanced)
-            .tint(DSColor.signal)
-        } else {
-            NavigationStack(path: $path) {
+            } else {
                 libraryColumn
             }
-            // Drop the keyboard as the stack grows, for the reason on `path` above. The explicit
-            // path is what makes the push observable at all: it comes from a transparent
-            // `NavigationLink` inside a row, which has no action of its own to hang this on.
-            .onChange(of: path.count) { _, depth in
-                if depth > 0 { searchFocused = false }
-            }
-            // On the container, so the toolbar and the swipe actions pick it up.
-            .tint(DSColor.signal)
+        } detail: {
+            detailColumn
+        })
+        // Side by side, the list has no edit mode to leave.
+        .onChange(of: isSplit) { _, split in
+            guard split else { return }
+            editMode = .inactive
+            selection.removeAll()
         }
+    }
+
+    private var selectedRecipe: Recipe? {
+        openRecipeID.flatMap { id in recipes.first { $0.persistentModelID == id } }
+    }
+
+    private func open(_ recipe: Recipe) {
+        // Focus that outlives the push would bring the keyboard back over the search bar during the
+        // pop, with the bar left underneath it.
+        searchFocused = false
+        openRecipeID = recipe.persistentModelID
+        compactColumn = .detail
     }
 
     @ViewBuilder
     private var detailColumn: some View {
-        if let id = splitSelection, let recipe = recipes.first(where: { $0.persistentModelID == id }) {
-            NavigationStack { RecipeDetailView(recipe: recipe) }
+        if let recipe = selectedRecipe {
+            NavigationStack { RecipeDetailView(recipe: recipe, sheets: $detailSheets) }
         } else {
             ContentUnavailableView {
                 Label("Select a Recipe", systemImage: "book.pages")
@@ -117,6 +113,11 @@ struct LibraryView: View {
         .toolbar { toolbarContent }
         .settingsToolbarItem(isPresented: $showingSettings)
         .environment(\.editMode, $editMode)
+    }
+
+    /// Everything the list presents, and what has to run whichever column is showing.
+    private func presentations(on content: some View) -> some View {
+        content
         // Stable wrapper id so autosave flipping the new recipe's persistentModelID (e.g. while
         // typing its name) doesn't dismiss the editor sheet mid-edit.
         .sheet(item: $editTarget) { target in
@@ -124,6 +125,7 @@ struct LibraryView: View {
                 RecipeEditorView(recipe: target.value, isNew: true)
             }
         }
+        .recipeDetailSheets($detailSheets)
         .sheet(isPresented: $showingImporter) {
             DocumentPicker { urls in
                 for url in urls { importCoordinator.load(url: url) }
@@ -160,7 +162,7 @@ struct LibraryView: View {
         .onChange(of: numberingState, initial: true) { _, state in
             if state.needsWork { numberRecipes() }
         }
-        .onChange(of: editTarget?.value.uuid) { _, open in
+        .onChange(of: editTarget?.id) { _, open in
             if open == nil { numberRecipes() }
         }
     }
@@ -223,29 +225,23 @@ struct LibraryView: View {
         .scrollContentBackground(.hidden)
         .background(DSColor.background)
         .scrollDismissesKeyboard(.interactively)
-        .navigationDestination(for: Recipe.self) { RecipeDetailView(recipe: $0) }
         .safeAreaInset(edge: .bottom) { bottomAccessory }
     }
 
-    /// One recipe row. In a stack, a transparent NavigationLink keeps navigation without the system
-    /// chevron, which the archive row doesn't have; in the split layout tapping drives the detail
-    /// pane and the chosen row sits on `panel`.
+    /// One recipe row; a tap opens the recipe. Side by side with the detail, the open recipe's row
+    /// sits on `panel`. While editing it isn't a button, so a tap ticks the row.
     @ViewBuilder
     private func recipeCard(for recipe: Recipe, slot: String?, slotIsLive: Bool) -> some View {
-        if isSplit {
-            let isChosen = splitSelection == recipe.persistentModelID
-            Button { splitSelection = recipe.persistentModelID } label: {
-                RecipeRow(recipe: recipe, slot: slot, slotIsLive: slotIsLive)
-                    .background(isChosen ? DSColor.panel : DSColor.surface)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(isChosen ? .isSelected : [])
+        let isChosen = isSplit && openRecipeID == recipe.persistentModelID
+        let row = RecipeRow(recipe: recipe, slot: slot, slotIsLive: slotIsLive)
+            .background(isChosen ? DSColor.panel : DSColor.surface)
+            .contentShape(Rectangle())
+        if editMode == .active {
+            row
         } else {
-            RecipeRow(recipe: recipe, slot: slot, slotIsLive: slotIsLive)
-                .overlay {
-                    NavigationLink(value: recipe) { EmptyView() }.opacity(0)
-                }
+            Button { open(recipe) } label: { row }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isChosen ? .isSelected : [])
         }
     }
 
@@ -416,9 +412,11 @@ struct LibraryView: View {
     /// Silent on failure, like the starter collapse: the rows show a dash, and the next change to
     /// the library tries again.
     private func numberRecipes() {
+        // Cancel deletes the new recipe while its sheet is still closing, and it can't be read then.
+        let newRecipeInEditor: Set<UUID> = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
         do {
             try RecipeArchiveNumbering.assignMissing(in: modelContext,
-                                                     excluding: editTarget.map { [$0.value.uuid] } ?? [])
+                                                     excluding: newRecipeInEditor)
         } catch {
             AppLog.error(.data, "Numbering recipes failed — \(AppLog.bounded(error))")
         }
@@ -430,13 +428,11 @@ struct LibraryView: View {
     }
 
     private func delete(_ recipe: Recipe) {
-        modelContext.delete(recipe)
+        modelContext.deleteNow([recipe])
     }
 
     private func deleteSelected() {
-        for recipe in recipes where selection.contains(recipe.persistentModelID) {
-            modelContext.delete(recipe)
-        }
+        modelContext.deleteNow(recipes.filter { selection.contains($0.persistentModelID) })
         selection.removeAll()
         editMode = .inactive
     }
@@ -447,7 +443,7 @@ struct LibraryView: View {
     }
 
     private func exportAll() {
-        startExport(recipes, fileName: "Darkslide Library")
+        startExport(recipes, fileName: "Filmcard Library")
     }
 
     /// Begin an export: if any recipe carries sample photos, ask whether to embed them; otherwise

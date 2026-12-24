@@ -6,17 +6,16 @@ import UIKit
 /// slot name, which cameras run it — with its actions in a floating bar.
 struct RecipeDetailView: View {
     @Bindable var recipe: Recipe
+    /// The editor and the load, presented by the screen around this one (`RecipeDetailSheets`).
+    @Binding var sheets: RecipeDetailSheets
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(CameraServices.self) private var camera
-    @Environment(AppRouter.self) private var router
 
-    @State private var showingEditor = false
     @State private var showingDeleteConfirm = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
     @State private var exportRunner = RecipeExportRunner()
-    @State private var showingPush = false
     @State private var viewerIndex: Int?
     @State private var showingExportOptions = false
     @State private var showingCompare = false
@@ -31,6 +30,15 @@ struct RecipeDetailView: View {
     private var chapters: [Chapter] { allChapters.filter { $0.recipeUUIDs.contains(recipe.uuid) } }
 
     var body: some View {
+        // Another device or the list can delete it while this screen is still up.
+        if recipe.isGoneFromStore {
+            DSColor.background.ignoresSafeArea()
+        } else {
+            screen
+        }
+    }
+
+    private var screen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.block) {
                 archiveCard
@@ -69,7 +77,7 @@ struct RecipeDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button { showingEditor = true } label: { Label("Edit", systemImage: "pencil") }
+                    Button { sheets.editing = Identified(value: recipe) } label: { Label("Edit", systemImage: "pencil") }
                     Button { duplicate() } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
                     // "Compare Settings", not "Compare": the Kitchen already offers to compare
                     // recipes, and means the developed images. This is the parameters.
@@ -89,13 +97,7 @@ struct RecipeDetailView: View {
         .navigationDestination(isPresented: $showingCompare) {
             RecipeCompareView(recipeA: recipe)
         }
-        .sheet(isPresented: $showingEditor) {
-            NavigationStack { RecipeEditorView(recipe: recipe, isNew: false) }
-        }
         .sheet(item: $shareItem) { ShareSheet(items: $0.urls) }
-        .sheet(isPresented: $showingPush) {
-            NavigationStack { PushView(preselectedRecipe: recipe) }
-        }
         .fullScreenCover(isPresented: Binding(isPresent: $viewerIndex)) {
             PhotoViewerView(photos: recipe.sortedPhotos, selection: viewerIndex ?? 0)
         }
@@ -108,7 +110,7 @@ struct RecipeDetailView: View {
         }
         .confirmationDialog("Delete “\(recipe.name)”?", isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
             Button("Delete Recipe", role: .destructive) {
-                modelContext.delete(recipe)
+                modelContext.deleteNow([recipe])
                 dismiss()
             }
             Button("Cancel", role: .cancel) {}
@@ -214,7 +216,7 @@ struct RecipeDetailView: View {
                     Text(value.displayString).font(DSFont.valueMono).foregroundStyle(DSColor.textPrimary)
                 }
             }
-            Label("These came from another camera or app version, or from a camera that reported a value Darkslide doesn't recognize. Either way they're kept intact and re-exported unchanged, so nothing is silently lost — but they can't be shown properly or pushed back to a camera.",
+            Label("These came from another camera or app version, or from a camera that reported a value Filmcard doesn't recognize. Either way they're kept intact and re-exported unchanged, so nothing is silently lost — but they can't be shown properly or pushed back to a camera.",
                   systemImage: "exclamationmark.triangle")
                 .font(DSFont.subhead)
                 .foregroundStyle(DSColor.textSecondary)
@@ -223,54 +225,10 @@ struct RecipeDetailView: View {
 
     // MARK: Action bar
 
-    /// Push needs a connected body that we're allowed to write to, whose slot walk didn't fail — the
-    /// same gate the Camera tab's Push tile uses, so the two screens never disagree about whether a
-    /// push can happen.
-    private var canPush: Bool { camera.slotWriter.canPush }
-
-    /// The screen's primary action, always shown. Dimmed and inert while a push can't happen, with
-    /// the status line and a line underneath saying why, so a tap on a dead key is never the way the
-    /// user finds out.
+    /// The screen's primary action, always shown (`LoadActionBar`).
     private var actionBar: some View {
-        DSFloatingActionBar(status: pushStatus) {
-            HStack(spacing: DSSpacing.m) {
-                // An icon key, so the primary key keeps its whole label at every text size.
-                DSIconKey(systemImage: "square.and.arrow.up", label: "Share") { initiateShare() }
-                Button { showingPush = true } label: {
-                    Label("Load onto Camera", systemImage: "arrow.up.to.line")
-                }
-                .buttonStyle(.dsPrimary)
-                .disabled(!canPush)
-            }
-            pushHint
-        }
-    }
-
-    /// "X100VI   Write  Read back  Verify": what a push does, and to which camera.
-    private var pushStatus: String {
-        guard camera.session.isConnected else { return "No camera connected" }
-        let name = camera.session.model?.displayName ?? "Camera"
-        return canPush ? "\(name)   Write  Read back  Verify" : "\(name)   Read only"
-    }
-
-    /// Why the key is dim, and — when it's just a missing connection — the way to fix it.
-    @ViewBuilder
-    private var pushHint: some View {
-        if !camera.session.isConnected {
-            Button { router.selectedTab = .camera } label: {
-                Text("Connect in the Camera tab")
-                    .font(DSFont.subhead.weight(.semibold))
-                    .foregroundStyle(DSColor.signalText)
-                    .frame(maxWidth: .infinity, minHeight: DSSize.touchTarget)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPlainPressStyle())
-        } else if !canPush {
-            Text(camera.slotWriter.pushBlockReason ?? "Push isn't available for \(camera.session.model?.displayName ?? "this camera").")
-                .font(DSFont.subhead)
-                .foregroundStyle(DSColor.textSecondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
+        LoadActionBar(title: "Load onto Camera", onShare: initiateShare,
+                      onLoad: { sheets.loading = Identified(value: recipe) })
     }
 
     private func duplicate() {

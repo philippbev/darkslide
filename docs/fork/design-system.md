@@ -1,9 +1,11 @@
-# Darkslide – Design-System v2.7
+# Filmcard – Design-System v2.7
 
 Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum Rollout der Rezepte-Liste; v2.3: App-Icon; v2.4: Name „Darkslide“, Leitmetapher Fotolabor, vier Tabs, Rolls statt Chapters, Dumpling-Icon verworfen; v2.5: neues App-Icon „Rezeptkarte im Entwicklertank“; v2.6: App-Icon in Icon Composer fertig, acht Ebenen; **v2.7: neues App-Icon „Rezeptkarte schwebt im Bad“ mit Lichtnetz, sieben Ebenen**). Quelle: Canvas „Fuji Cookbook – Design-Richtung“ (claude.ai), Artboards „Grundlagen v2“, „Rezepte“, „Rezept als Archivkarte“, „Kamera als Instrument“, „Import“; App-Icon: Design-Fläche „Darkslide – App-Icon Skizzen“ (Artboard „K1 – Lichtnetz“) und `AppIcon.icon`. Ablage im Repo: `docs/fork/design-system.md`. Ersetzt v1 vollständig.
 
 ## Name, Leitmetapher und Struktur (v2.4)
-**App-Name: Darkslide.** Der Darkslide ist der Schieber vor der Filmkassette – erst wenn er gezogen ist, kann belichtet werden. Der Name spielt bewusst auf die Dunkelkammer an. Kein „Fuji“ im Namen (Marke von Fujifilm). Fujifilm höchstens beschreibend im App-Store-Untertitel (z. B. „Film recipes for your X camera“). Oberflächensprache: **Englisch**.
+**App-Name: Filmcard** (seit 24.12.2026): die Rezeptkarte im Filmarchiv, passend zum App-Icon. Kein „Fuji“ im Namen. Der frühere Name Darkslide entfiel, weil im App Store schon „Darkslide: Camera Import“ steht.
+
+**Früherer Name: Darkslide.** Der Darkslide ist der Schieber vor der Filmkassette – erst wenn er gezogen ist, kann belichtet werden. Der Name spielt bewusst auf die Dunkelkammer an. Kein „Fuji“ im Namen (Marke von Fujifilm). Fujifilm höchstens beschreibend im App-Store-Untertitel (z. B. „Film recipes for your X camera“). Oberflächensprache: **Englisch**.
 
 **Leitmetapher: Fotolabor.** Jeder Begriff in der App muss in diese Welt passen. Die visuelle Sprache bleibt technisches Archiv + Hardware-Instrument; die Begriffe kommen aus dem Labor. Keine Koch- oder Buch-Begriffe mehr („Kitchen“, „Chapter“, „Cookbook“).
 
@@ -12,7 +14,7 @@ Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum R
 | Tab | SF Symbol | Aufgabe | Vorher |
 |---|---|---|---|
 | **Recipes** | `rectangle.stack` | Alle Rezepte als Archivkarten | Recipes |
-| **Rolls** | `film` | Sätze von genau sieben Rezepten, als Ganzes auf C1–C7 ladbar | Chapters |
+| **Rolls** | `film` | Sieben feste Plätze C1–C7, je ein Rezept oder leer, als Ganzes ladbar | Chapters |
 | **Darkroom** | `camera.filters` | Rezepte an RAW-Dateien testen, Rezepte aus Bildern auslesen | Kitchen |
 | **Camera** | `camera.aperture` | Geräte-Panel, Slots C1–C7, Import | Camera |
 
@@ -20,7 +22,7 @@ Der Tab „Ideen“ aus früheren Fassungen existiert nicht. Offen: Suche als ei
 
 **Import-Screen:** Titel **„Light Table“** (Leuchttisch mit Kontaktbogen).
 
-**Rolls – Regel:** Eine Roll hat **immer genau sieben Plätze**, C1 bis C7, in fester Reihenfolge. Eine Roll lässt sich mit einem Tipp komplett auf die Kamera laden und als Ganzes teilen (Nachfolger des Chapter-Exports). Bestehende Chapters mit mehr als sieben Rezepten müssen bei der Umstellung aufgeteilt werden (Migration noch zu spezifizieren). In der UI heißt das Feld **ROLL** statt KAPITEL.
+**Rolls – Regel:** Eine Roll hat **immer genau sieben Plätze**, C1 bis C7, in fester Reihenfolge. Jeder Platz enthält ein Rezept oder ist leer (Entscheidung 24.12.2026); beim Laden bleibt ein leerer Platz auf der Kamera unverändert. Entfernen leert nur den einen Platz, Umsortieren tauscht zwei Plätze. Eine Roll lässt sich mit einem Tipp komplett auf die Kamera laden und als Ganzes teilen (Nachfolger des Chapter-Exports). Bestehende Chapters hatten nie mehr als sieben Rezepte und bleiben ohne Migration, wie sie sind. In der UI heißt das Feld **ROLL** statt KAPITEL.
 
 ## Richtung
 **iOS-Struktur mit mutigen Details aus Hardware-Instrument und technischem Archiv, Begriffe aus dem Fotolabor.**
@@ -121,14 +123,17 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 **Barcode** – rein dekorativ, aus der Rezept-ID deterministisch erzeugte Strichbreiten 1–3 pt, Höhe 24–28, `accessibilityHidden(true)`.
 **ContactSheet** (Import) – 3 Spalten, Abstand 3 auf `textPrimary`-Grund im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
 **Tag** – eckig, Rahmen 1.5, `metaMono` 11 Bold (z. B. Roll STREET).
-**FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste.
+**FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste. Eine Statuszeile und eine Tastenreihe, mehr nicht: Ohne Kamera wird die Primär-Taste zu „Connect Camera“, statt gesperrt über einem Link zu stehen. So bleibt die Leiste auf den kurzen Displays des iPhone Duo flach.
+
+**Liste + Detail** – `ListDetailSplit`: eine einzige `NavigationSplitView` für jede Breite. Nie zwei Layouts je nach Größenklasse austauschen, sonst gehen beim Auf- und Zuklappen des iPhone Duo offene Ansichten und Eingaben verloren. Aus demselben Grund hängen Sheets mit Eingaben (Editor, Laden, Umbenennen) außen an der `ListDetailSplit`, nicht in der Detail-Ansicht.
 
 ## Screens (Referenz-PNGs folgen in `docs/fork/design/`; bis dahin gilt der Text)
 1. **Recipes** – Toolbar mit Systemknöpfen (unter iOS 26 Glas, „+“ darf Glas-Knopf mit blauem Symbol sein), Large Title + DataFieldRow (ARCHIV | KAMERA), eine horizontal scrollende Reihe Text-Tasten mit LED: zuerst die Filter (Alle, Favoriten, Kameras, Filmsimulationen), dann nach einem Trenner die Rolls; genau eine Taste aktiv. RecipeRow-Liste. **Suche bleibt unten** (Daumenbereich, iOS-26-Muster). System-Tab-Bar mit den vier Tabs aus v2.4.
 2. **Rezept-Detail** – ArchiveCard wie oben, Tags, FloatingActionBar „Auf Kamera laden“ + Teilen.
 3. **Camera** – Large Title, DevicePanel, SlotKey-Raster C1–C7 + Import-Kachel, Archivkarte des gewählten Slots mit drei Knobs (FARBE, KORN, DYNAMIK), FloatingActionBar „Rezept in C3 laden“ + „Rückgängig“.
 4. **Light Table (Import)** – DataFieldRow (QUELLE | MODUS | AUSWAHL n/m), Panel „Standort aus Aufzeichnung“ mit HardwareSwitch, ContactSheet nach Tagen, FloatingActionBar mit Ziel + „N Bilder importieren“, oben „ALLE/KEINE“.
-5. **Rolls** und **Darkroom** – Layout noch zu entwerfen.
+5. **Rolls** – Liste: je Roll eine Archivkarte mit Name und Zähler (3/7), sieben kleinen Plätzen mit LED und den Rezeptnamen. Detail: Large Title + Zähler, SlotKey-Raster C1–C7, Archivkarte des gewählten Platzes mit den Text-Tasten „Replace…“, „Swap…“, „Remove“, FloatingActionBar „Load Roll onto Camera“ + Teilen. Ein Tipp auf einen leeren Platz öffnet die Rezeptauswahl.
+6. **Darkroom** – Layout noch zu entwerfen.
 
 ## App-Icon (v2.7, fertig)
 **Konzept:** Die Rezeptkarte der App (Archivkarte mit Nummernfeld, Datenzeilen und Strichcode) schwebt leicht gekippt im Klein-blauen Entwicklerbad. Es gibt kein Gefäß: Der ganze Hintergrund ist die Flüssigkeit. Ein Lichtnetz – Licht, das durch die Flüssigkeit fällt – gibt dem Bad Tiefe; Liquid Glass macht es als feines Relief sichtbar. Ein kurzer Schatten lässt die Karte schweben. Das Loch in der Lasche ist ausgeschnitten, man sieht das Bad dahinter. Ersetzt v2.6 „Rezeptkarte im Entwicklertank“.

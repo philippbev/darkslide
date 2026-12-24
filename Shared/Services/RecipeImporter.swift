@@ -50,12 +50,15 @@ enum RecipeImporter {
                     }
                 }
                 for chapter in chapters {
-                    let mapped = chapter.recipeUUIDs.compactMap { idMap[$0] }
+                    // A reference that resolves to nothing empties its place rather than closing
+                    // the gap: the places are camera slots.
+                    let mapped = ChapterSlots(recipeUUIDs: chapter.recipeUUIDs, slotNumbers: chapter.slots)
+                        .mapRecipes { idMap[$0] }
                     guard !mapped.isEmpty else { continue }
                     guard !existingChapters.contains(where: {
-                        $0.name == chapter.name && Set($0.recipeUUIDs) == Set(mapped)
+                        $0.name == chapter.name && Set($0.recipeUUIDs) == Set(mapped.recipeUUIDs)
                     }) else { continue }
-                    context.insert(Chapter(name: chapter.name, recipeUUIDs: Array(mapped.prefix(Chapter.maxSlots))))
+                    context.insert(Chapter(name: chapter.name, slots: mapped))
                 }
                 try context.save()
             }

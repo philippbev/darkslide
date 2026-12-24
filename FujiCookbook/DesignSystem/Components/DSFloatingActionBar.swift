@@ -11,7 +11,8 @@ struct DSFloatingActionBar<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.m) {
-            if let status { Text(status).dsMetaMono() }
+            // In the primary color: the content scrolling behind the glass can take the gray's contrast.
+            if let status { Text(status).dsMetaMono(DSColor.textPrimary) }
             content
         }
         .padding(DSSpacing.l)

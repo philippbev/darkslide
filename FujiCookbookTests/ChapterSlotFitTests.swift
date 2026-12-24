@@ -31,10 +31,17 @@ final class ChapterSlotFitTests: XCTestCase {
         XCTAssertEqual(chapter(0).slotsBeyond(4), [])
     }
 
+    func testAnEmptyPlaceIsNotLeftOut() {
+        let gaps = Chapter(name: "Gaps", slots: ChapterSlots([1: UUID(), 5: UUID(), 7: UUID()]))
+        XCTAssertEqual(gaps.slotsBeyond(4), [5, 7])
+    }
+
     func testSlotRunLabels() {
         XCTAssertEqual(Chapter.slotRunLabel([7]), "C7")
         XCTAssertEqual(Chapter.slotRunLabel([6, 7]), "C6 and C7")
         XCTAssertEqual(Chapter.slotRunLabel([5, 6, 7]), "C5–C7")
+        XCTAssertEqual(Chapter.slotRunLabel([5, 7]), "C5 and C7")
+        XCTAssertEqual(Chapter.slotRunLabel([4, 5, 7]), "C4, C5 and C7", "a run with a gap isn't a range")
         XCTAssertEqual(Chapter.slotRunLabel([]), "")
     }
 
