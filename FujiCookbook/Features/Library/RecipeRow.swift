@@ -13,15 +13,18 @@ struct RecipeRow: View {
     var slotIsLive = false
 
     var body: some View {
-        DSRecipeRow(simulation: recipe.settings.filmSimulation,
-                    objectNumber: Self.objectNumber(recipe.archiveNumber),
-                    name: recipe.name,
-                    meta: Self.meta(filmSimulation: recipe.settings.filmSimulation,
-                                    authoredFor: recipe.authoredForModel),
-                    slot: slot,
-                    slotIsLoaded: slotIsLive,
-                    isFavorite: recipe.isFavorite,
-                    warning: recipe.hasPreservedUnsupportedFields ? "Contains fields not modeled by this app" : nil)
+        // The list can run a row once more after its recipe was deleted.
+        if !recipe.isGoneFromStore {
+            DSRecipeRow(simulation: recipe.settings.filmSimulation,
+                        objectNumber: Self.objectNumber(recipe.archiveNumber),
+                        name: recipe.name,
+                        meta: Self.meta(filmSimulation: recipe.settings.filmSimulation,
+                                        authoredFor: recipe.authoredForModel),
+                        slot: slot,
+                        slotIsLoaded: slotIsLive,
+                        isFavorite: recipe.isFavorite,
+                        warning: recipe.hasPreservedUnsupportedFields ? "Contains fields not modeled by this app" : nil)
+        }
     }
 
     /// "034"; a dash for a recipe the numbering hasn't reached yet (an open editor's new recipe).
