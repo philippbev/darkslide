@@ -65,6 +65,7 @@ extension Chapter {
         guard edited != slots else { return }
         slots = edited
         touch()
+        modelContext?.saveNow()
     }
 
     /// Takes the name as typed into a field; blank keeps the old one.
@@ -73,6 +74,7 @@ extension Chapter {
         guard !trimmed.isEmpty, trimmed != name else { return }
         name = trimmed
         touch()
+        modelContext?.saveNow()
     }
 
     /// slot index (1-based) → recipe uuid, for handing straight to the push flow. Empty places

@@ -1,6 +1,6 @@
 # Camera Compatibility Report
 
-*Format note for `CameraCompatibilityReport` (`FujiCookbook/Camera/CameraCompatibilityReport.swift`).
+*Format note for `CameraCompatibilityReport` (`Filmcard/Camera/CameraCompatibilityReport.swift`).
 `reportVersion` is **7**. Every version's changes are additive: reports written at earlier versions
 still decode, and their fields and hardware observations keep their original meanings.*
 
@@ -419,7 +419,7 @@ Two app behaviours rest on what the X-T50 has shown:
 `maxSelectableSlot` from `probedSlotCount`, `productName` and `firmwareVersion` from `camera`, and —
 since v2 — **`rawReadValues` from `slots.reads[].divergences`**, which is the only way to make the
 mock answer a value the app's own encoder could not have produced. The test fixture
-`.divergentWhiteBalance` (`FujiCookbookTests/MockCameraFaults+Fixtures.swift`) is a worked example.
+`.divergentWhiteBalance` (`FilmcardTests/MockCameraFaults+Fixtures.swift`) is a worked example.
 Nothing loads a captured report into the mock automatically; the faults are set by hand in a test.
 
 ## Why there is no separate backup file

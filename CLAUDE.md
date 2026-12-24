@@ -1,6 +1,6 @@
 # Filmcard
 
-Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/filmcard (bis 24.12.2026 `philippbev/darkslide`, bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen noch `FujiCookbook` (Umbenennung in Stufe C, eigener Branch; der Pflichttest auf `main` heißt „FujiCookbook | Tests | Test - iOS“ und muss dabei mit Philipps Freigabe angepasst werden, sonst lässt sich nichts mehr mergen). Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
+Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/filmcard (bis 24.12.2026 `philippbev/darkslide`, bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen ebenfalls `Filmcard` (bis 24.12.2026 `FujiCookbook`). Der Pflichttest auf `main` kommt aus Xcode Cloud und trägt den Namen von Projekt, Workflow und Aktion: Wer einen davon ändert, muss mit Philipps Freigabe auch „Protect main“ anpassen, sonst lässt sich nichts mehr mergen. Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
 
 ## Mobile first (verbindlich)
 - iPhone und iPad haben Vorrang. macOS ist on hold.
@@ -17,7 +17,7 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - Einmalig: `cp Config/Local.example.xcconfig Config/Local.xcconfig`, dort `DEVELOPMENT_TEAM` (Personal Team fürs eigene iPhone) und `APP_IDENTIFIER_BASE` setzen. Die ausgelieferte Bundle-ID ist `cloud.bevier.filmcard` (`Config/Base.xcconfig`); sie bleibt nach dem ersten Upload fest. Philipps bisherige Installation nutzt `cloud.bevier.fujicookbook`: eine andere ID öffnet eine leere Bibliothek, also vorher Backup exportieren.
 - TestFlight: Workflow `.github/workflows/testflight.yml`, von Hand auf `main` gestartet; Einrichtung in `docs/fork/testflight.md`.
 - Tests (keine Hardware nötig), Simulator an die lokal verfügbaren anpassen:
-  `xcodebuild test -scheme FujiCookbook -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never`
+  `xcodebuild test -scheme Filmcard -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never`
 - Nach jeder Änderung bauen und die betroffenen Tests laufen lassen; vor einem Merge die ganze Suite.
 - Kamera ohne Hardware: Camera-Tab ▸ Connect Demo Camera (ohne Diagnose-Schalter, auch für Apples Prüfer; `DemoEntry`).
 - Mac (Mac Catalyst, ohne Apple-Team): `scripts/run-mac.sh` baut, signiert lokal mit `Config/LocalMac.entitlements` und startet. Dieser Build hat eine eigene Bibliothek (`SharedContainer`), kein iCloud und keinen USB-Kamerazugriff (`SharedContainer.isLocalMacBuild`). Mac-UI-Prüfung: Menüs per `osascript`/System Events, Fenster per `screencapture -l`.
@@ -28,11 +28,11 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 
 ## Struktur
 - `Shared/` – Modelle (Recipe, Chapter, RecipeFile/PortableChapter), Import, Matching, Design-Tokens
-- `FujiCookbook/Camera/` – PTP-Protokoll, Session, Slots lesen/schreiben, RAW-Konvertierung, Diagnose
-- `FujiCookbook/Features/` – UI: Library, Editor, Chapters, Camera, Kitchen, Recommender, ImportExport, Settings
-- `FujiCookbook/Support/` – EXIF/MakerNote, RAF-Header, Rendering, Feature Flags
+- `Filmcard/Camera/` – PTP-Protokoll, Session, Slots lesen/schreiben, RAW-Konvertierung, Diagnose
+- `Filmcard/Features/` – UI: Library, Editor, Chapters, Camera, Kitchen, Recommender, ImportExport, Settings
+- `Filmcard/Support/` – EXIF/MakerNote, RAF-Header, Rendering, Feature Flags
 
-## Feature Flags (`FujiCookbook/Support/FeatureFlags.swift`)
+## Feature Flags (`Filmcard/Support/FeatureFlags.swift`)
 - `reportsEnabled = false`: Filmcard sammelt keine Berichte/kein Feedback. Ausgeblendet: Send Feedback, Teilen und Support-Adresse im Diagnose-Screen, „Report a Problem“-Hinweise in Camera/Darkroom, der Camera Test. Welche View was zeigt, steht zentral in `ReportSurfaces` – Views lesen `ReportSurfaces.current`, nicht das Flag. Der Diagnosebericht bleibt unter Settings lesbar und kopierbar. Wiedereinschalten nur zusammen mit `docs/privacy-policy.md`.
 - `iCloudSyncEnabled = false` und `locationTrackEnabled = false`: nicht in Version 1 (Philipp, 24.12.2026), kommen vielleicht per Update zurück. Ohne Location Track gibt es auch kein Geotagging. Was beim Einschalten sonst noch nötig ist (Hintergrundmodi, Entitlements, Datenschutz), steht am Flag.
 - Dateien: Export als `.filmcard` (`cloud.bevier.filmcard.recipe`), `.fujirecipe` bleibt importierbar (Umzug aus Darkslide).
@@ -58,7 +58,7 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 
 ## Design-System
 - Spezifikation: `docs/fork/design-system.md` (v2.8: Hardware-Instrument + technisches Archiv, neutrale Grautöne ohne Farbstich, Signalfarbe Klein-Blau nur für Aktives und die Hauptaktion, Begriffe aus dem Fotolabor). Vor jeder UI-Arbeit lesen. Referenz-PNGs folgen in `docs/fork/design/`.
-- Code mit Präfix `DS`: Tokens in `Shared/DesignSystem/`, Komponenten in `FujiCookbook/DesignSystem/Components/`:
+- Code mit Präfix `DS`: Tokens in `Shared/DesignSystem/`, Komponenten in `Filmcard/DesignSystem/Components/`:
   - Tokens: `DSColor` (`DSColors.swift`), Simulationsfarben als Extension `FilmSimulation.dsStyle`/`dsCode`/`dsFill`/`dsText` (`DSSimulationColors.swift`), `DSFont` + Modifier `dsObjectNumber`/`dsFieldLabel`/`dsMetaMono`/`dsKeyLabel` (feste Größen skalieren über `@ScaledMetric`), `DSSpacing`, `DSRadius`, `DSLine`, `DSSize` (`DSMetrics.swift`), Navigationsleiste `DSAppearance` und `DSSectionLabel` (`DSAppearance.swift`).
   - Komponenten unter `Components/`: `DSHardwareKeyStyle` (`.dsPrimary`, `.dsSecondary`, `DSIconKey`, `DSTextKey`), `DSLED`, `DSSlotKey`, `DSKnob`, `DSHardwareSwitchStyle` (`.dsHardware`, `.dsHardwareSwitchOnly`), `DSDevicePanel`, `DSArchiveCard` + Teile, `DSDataFieldRow`, `DSRecipeRow`/`DSArchiveList`, `DSBarcode`, `DSContactSheetTile`/`DSContactSheetGrid`, `DSTag`, `DSFloatingActionBar`, `DSStepHeader`, `DSFlowLayout`, `DSArchiveSection`. Komponenten bekommen Daten nur als Parameter.
   - Vorschau: Settings ▸ Diagnostics ▸ Show Diagnostic Tools ▸ Design System, plus `#Preview` in jeder Komponenten-Datei.

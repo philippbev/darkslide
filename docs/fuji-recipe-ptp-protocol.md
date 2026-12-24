@@ -35,7 +35,7 @@ published as its own repository. The chapter links below use its `main` branch.
 Its [`SOURCES.md`](https://github.com/zgrimz/fujifilm-ptp-reference/blob/main/SOURCES.md) says what each published project
 contributed and under which licence. These are protocol facts and captures used for the app's own
 implementation, not linked or bundled dependencies, so the app reproduces no third-party license
-text. [ThirdPartyNotices.md](../FujiCookbook/Resources/ThirdPartyNotices.md) (Settings ▸ About ▸
+text. [ThirdPartyNotices.md](../Filmcard/Resources/ThirdPartyNotices.md) (Settings ▸ About ▸
 Acknowledgments) credits the reference, names the projects it builds on most directly, and links
 `SOURCES.md` for the rest.
 

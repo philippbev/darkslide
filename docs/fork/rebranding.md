@@ -44,6 +44,7 @@ Test, der mitzieht: `RecipeUTITests`.
 | ✅ | Entfällt: Share Cards samt `BrandMark`/`CardWordmark` entfernt (PR #11) | `FujiCookbook/Features/Library/ShareCard/ShareCardTypography.swift` |
 | ✅ | Entfällt: Lua de Mel samt Beispielfotos entfernt; neue Bibliotheken starten mit Acros Pro, FUJICOLOR 400, NATURAL und der Roll „Starter“ (`StarterLibrary`) | `FujiCookbook/Resources/*.fujirecipe` |
 | ✅ | `APP_IDENTIFIER_BASE = cloud.bevier.filmcard`; das Team kommt aus `Local.xcconfig` oder dem TestFlight-Workflow | `Config/Base.xcconfig` |
+| ✅ | Projekt, Targets, Schema und Ordner heißen `Filmcard` statt `FujiCookbook` (24.12.2026). Ältere Pfade in diesem Dokument nennen den alten Ordner. Die Kennung `xyz.grovehouse.fujicookbook.recipe` bleibt, sonst öffnet die App `.fujirecipe`-Dateien des Originals nicht mehr | `Filmcard.xcodeproj` |
 | ✅ | Wortmarke und Screenshots der Doku gelöscht (PR #13); neue Bilder nach Phase 5 | `docs/images/` |
 
 Tests, die mitziehen müssen: `StarterLibraryTests` (prüft die drei gebündelten Rezepte und die Roll) sowie die sechs Testdateien, die den App-Namen in Berichts- und Feedback-Texten abgleichen.

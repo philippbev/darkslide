@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
-if grep -n 'DEVELOPMENT_TEAM' FujiCookbook.xcodeproj/project.pbxproj; then
+if grep -n 'DEVELOPMENT_TEAM' Filmcard.xcodeproj/project.pbxproj; then
     echo "DEVELOPMENT_TEAM belongs in Config/Local.xcconfig, not the project file." >&2
     exit 1
 fi

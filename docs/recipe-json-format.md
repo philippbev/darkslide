@@ -362,4 +362,4 @@ This format is defined in:
 - `Shared/Services/RecipeExportValidation.swift` — export checks
 - `Shared/Services/RecipeImporter.swift` — duplicate resolution, overwrite and chapter restore
 - `Shared/Support/PhotoProcessing.swift` — photo size and thumbnail
-- `FujiCookbook/Services/RecipeExporter.swift` — recipe file writing (single / combined / backup)
+- `Filmcard/Services/RecipeExporter.swift` — recipe file writing (single / combined / backup)

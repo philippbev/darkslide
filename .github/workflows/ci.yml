@@ -23,7 +23,7 @@ jobs:
       - name: Check for settings that must not be committed
         run: |
           status=0
-          if grep -n 'DEVELOPMENT_TEAM' FujiCookbook.xcodeproj/project.pbxproj; then
+          if grep -n 'DEVELOPMENT_TEAM' Filmcard.xcodeproj/project.pbxproj; then
             echo "::error::DEVELOPMENT_TEAM belongs in Config/Base.xcconfig or Config/Local.xcconfig, not the project file."
             status=1
           fi
@@ -70,7 +70,7 @@ jobs:
           # No Apple team on CI: sign for the Simulator only, under a placeholder identifier.
           printf 'DEVELOPMENT_TEAM =\nAPP_IDENTIFIER_BASE = com.example.fujicookbook.ci\n' > Config/Local.xcconfig
           xcodebuild test \
-            -scheme FujiCookbook \
+            -scheme Filmcard \
             -destination "id=${{ steps.simulator.outputs.udid }}" \
             -resultBundlePath TestResults.xcresult \
             -collect-test-diagnostics never \

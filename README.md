@@ -64,11 +64,10 @@ reporting or tracking. The details are in the [privacy policy](docs/privacy-poli
 git clone https://github.com/philippbev/filmcard.git
 cd filmcard
 cp Config/Local.example.xcconfig Config/Local.xcconfig
-open FujiCookbook.xcodeproj
+open Filmcard.xcodeproj
 ```
 
-The Xcode project, scheme and folders still carry the original name `FujiCookbook`. Run the
-**FujiCookbook** scheme on any iOS Simulator. For a camera there, use
+Run the **Filmcard** scheme on any iOS Simulator. For a camera there, use
 **Connect Demo Camera** on the Camera tab, which runs the real encoding and
 safe-write code in memory.
 
@@ -85,7 +84,7 @@ Signing & Capabilities pane, which writes it into the project file.
 The tests need no hardware. Boot a Simulator, then:
 
 ```sh
-xcodebuild test -scheme FujiCookbook -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never
+xcodebuild test -scheme Filmcard -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never
 ```
 
 Keep `-collect-test-diagnostics never`, or a failing run spends ten minutes on diagnostics before
@@ -94,7 +93,7 @@ entitlement and crashes at launch, before any test runs.
 
 ## Project structure
 
-SwiftUI and SwiftData, in two targets: the app in `FujiCookbook/` and `FujiCookbookTests/`.
+SwiftUI and SwiftData, in two targets: the app in `Filmcard/` and `FilmcardTests/`.
 `Shared/` holds the models and services, `Config/` holds signing settings, and `docs/` holds the reference docs, indexed in
 [docs/README.md](docs/README.md). Plans and specifications for this fork are in
 [`docs/fork/`](docs/fork/) (German), including the [TestFlight setup](docs/fork/testflight.md).

@@ -3,7 +3,7 @@
 The app keeps a list of camera models (`Shared/Camera/CameraModelRegistry.swift`) for two things:
 what each body's menus offer, so a recipe can be encoded and judged for it, and how firmly its writes
 have been confirmed. Whether the app writes to a connected body is decided from what the body answers
-at connect, not from the list (`WriteDecision`, in `FujiCookbook/Camera/Session/WritePermission.swift`):
+at connect, not from the list (`WriteDecision`, in `Filmcard/Camera/Session/WritePermission.swift`):
 a body the list vouches for, identified by its exact product name or a known alias, writes on the
 list's word; any other body writes once its slot selector has answered a bank number, every slot it
 accepted has read back, and the selector has gone back where it was. A body is kept out by an entry

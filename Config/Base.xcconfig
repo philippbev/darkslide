@@ -20,7 +20,7 @@ ICLOUD_CONTAINER_IDENTIFIER = iCloud.$(APP_IDENTIFIER_BASE)
 // The entitlements the app signs with. A personal team (a free Apple ID) can't sign iCloud or
 // push, so Local.xcconfig points this at Config/PersonalTeam-App.entitlements for a build on your
 // own iPhone; see Local.example.xcconfig.
-FC_APP_ENTITLEMENTS = FujiCookbook/FujiCookbook.entitlements
+FC_APP_ENTITLEMENTS = Filmcard/Filmcard.entitlements
 
 // Every target also builds for the Mac through Mac Catalyst. iOS builds are unaffected.
 SUPPORTS_MACCATALYST = YES

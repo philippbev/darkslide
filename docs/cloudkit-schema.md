@@ -6,7 +6,7 @@ initializes Development from `SharedModelStore.modelTypes`, including `Recommend
 an empty temporary store. It does not open the recipe library or change the sync preference.
 The process prints `CLOUDKIT_SCHEMA_INITIALIZATION_SUCCEEDED` or a failure and exits.
 The command is excluded from Release builds and rejects any container other than the one named
-in `FujiCookbook/Support/CloudKitSchemaInitializer.swift`; a fork with its own container changes it
+in `Filmcard/Support/CloudKitSchemaInitializer.swift`; a fork with its own container changes it
 there ([rebranding a fork](rebranding-a-fork.md)).
 
 After a successful run, review **Deploy Schema Changes** in CloudKit Console and deploy the

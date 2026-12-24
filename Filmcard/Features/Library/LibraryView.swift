@@ -1,0 +1,492 @@
+import SwiftUI
+import SwiftData
+
+/// The recipe inventory — fully usable with no camera connected.
+///
+/// Compact widths push the detail; regular widths (iPad, an open iPhone Duo) show it beside the list
+/// (`ListDetailSplit`), which combines with the sidebar-adaptable tab bar into a three-column
+/// layout — "pick on the left, read on the right, no push/pop."
+///
+/// On the phone the search field and the sort/filter menu sit in a bar at the bottom of the list
+/// (`LibrarySearchBar`), within reach of the thumb; the iPad column keeps the system search field
+/// under its title.
+struct LibraryView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(ImportCoordinator.self) private var importCoordinator
+    @Environment(OwnedCameras.self) private var ownedCameras
+    @Environment(CameraServices.self) private var camera
+    /// The camera's slots as last read, and which camera that was (`CameraSlotSnapshot`).
+    @AppStorage(CameraSlotSnapshot.storageKey) private var slotSnapshotsJSON = ""
+    @AppStorage(RememberedCamera.displayNameKey) private var rememberedCameraName = ""
+    @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.updatedAt, order: .reverse)]))
+    private var recipes: [Recipe]
+
+    /// What the list shows. This view only hands them down as bindings and never reads them: a read
+    /// here would re-run the whole body, and every sheet, alert and control it hosts, on each
+    /// keystroke. `LibraryRecipeRows` and the search field are what read them. On iPad the system
+    /// field is applied by `SearchableColumn`, not here, for the same reason.
+    @State private var filter = RecipeFilter()
+    @State private var searchText = ""
+    @State private var openRecipeID: PersistentIdentifier?
+    @State private var compactColumn: NavigationSplitViewColumn = .sidebar
+    @State private var selection = Set<PersistentIdentifier>()
+    @State private var editMode: EditMode = .inactive
+
+    /// The search field's focus, owned here rather than inside `LibrarySearchBar` so that opening a
+    /// recipe can drop it (see `open`).
+    @FocusState private var searchFocused: Bool
+
+    @State private var editTarget: Identified<Recipe>?
+    @State private var detailSheets = RecipeDetailSheets()
+    @State private var showingImporter = false
+    @State private var shareItem: ShareItem?
+    @State private var exportError: String?
+    @State private var pendingExport: PendingExport?
+    @State private var exportRunner = RecipeExportRunner()
+    @State private var isAddingStarter = false
+    @State private var starterError: String?
+
+    @State private var showingSettings = false
+
+    private var isSplit: Bool { horizontalSizeClass == .regular }
+
+    var body: some View {
+        // The sheets and alerts hang on the split view rather than on the column: the column is
+        // rebuilt when the width changes, and a new recipe's unsaved edits would go with it.
+        presentations(on: ListDetailSplit(compactColumn: $compactColumn, hasSelection: selectedRecipe != nil) {
+            if isSplit {
+                SearchableColumn(searchText: $searchText) { libraryColumn }
+            } else {
+                libraryColumn
+            }
+        } detail: {
+            detailColumn
+        })
+        // Side by side, the list has no edit mode to leave.
+        .onChange(of: isSplit) { _, split in
+            guard split else { return }
+            editMode = .inactive
+            selection.removeAll()
+        }
+    }
+
+    private var selectedRecipe: Recipe? {
+        openRecipeID.flatMap { id in recipes.first { $0.persistentModelID == id } }
+    }
+
+    private func open(_ recipe: Recipe) {
+        // Focus that outlives the push would bring the keyboard back over the search bar during the
+        // pop, with the bar left underneath it.
+        searchFocused = false
+        openRecipeID = recipe.persistentModelID
+        compactColumn = .detail
+    }
+
+    @ViewBuilder
+    private var detailColumn: some View {
+        if let recipe = selectedRecipe {
+            NavigationStack { RecipeDetailView(recipe: recipe, sheets: $detailSheets) }
+        } else {
+            ContentUnavailableView {
+                Label("Select a Recipe", systemImage: "book.pages")
+            } description: {
+                Text("Pick a recipe on the left to read it here.")
+            }
+            .background(DSColor.background.ignoresSafeArea())
+        }
+    }
+
+    private var libraryColumn: some View {
+        Group {
+            if recipes.isEmpty {
+                emptyState
+            } else {
+                recipeList
+            }
+        }
+        .background(DSColor.background.ignoresSafeArea())
+        .navigationTitle("Recipes")
+        // The title is drawn in the list (see `header`), with the archive's fields under it. The
+        // navigation title stays for the back button and VoiceOver.
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbarContent }
+        .settingsToolbarItem(isPresented: $showingSettings)
+        .environment(\.editMode, $editMode)
+    }
+
+    /// Everything the list presents, and what has to run whichever column is showing.
+    private func presentations(on content: some View) -> some View {
+        content
+        // Stable wrapper id so autosave flipping the new recipe's persistentModelID (e.g. while
+        // typing its name) doesn't dismiss the editor sheet mid-edit.
+        .sheet(item: $editTarget) { target in
+            NavigationStack {
+                RecipeEditorView(recipe: target.value, isNew: true)
+            }
+        }
+        .recipeDetailSheets($detailSheets)
+        .sheet(isPresented: $showingImporter) {
+            DocumentPicker { urls in
+                for url in urls { importCoordinator.load(url: url) }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(item: $shareItem) { item in
+            ShareSheet(items: item.urls)
+        }
+        .confirmationDialog("Share Recipes", isPresented: Binding(isPresent: $pendingExport),
+                            titleVisibility: .visible, presenting: pendingExport) { pending in
+            Button("Include Sample Photos") { performExport(pending, includePhotos: true) }
+            Button("Recipes Only") { performExport(pending, includePhotos: false) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Embedding photos makes the shared file larger.")
+        }
+        .alert("Export Failed", isPresented: Binding(isPresent: $exportError)) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(exportError ?? "") }
+        .alert("Couldn't Add the Starter Recipes", isPresented: Binding(isPresent: $starterError)) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(starterError ?? "") }
+        .exportProgress(exportRunner)
+        // iCloud sync can bring another device's copies of the starters in at any moment after launch.
+        // This query is what sees it arrive, so the collapse rides on it rather than on a second,
+        // filtered query of its own.
+        .onChange(of: hasDuplicateStarters, initial: true) { _, duplicated in
+            if duplicated { collapseStarterCopies() }
+        }
+        // Every way a recipe arrives (new, import, camera, sync) shows up here as an
+        // unnumbered row; a recipe in the new-recipe editor waits until the sheet closes, so a
+        // cancel doesn't use up a number.
+        .onChange(of: numberingState, initial: true) { _, state in
+            if state.needsWork { numberRecipes() }
+        }
+        .onChange(of: editTarget?.id) { _, open in
+            if open == nil { numberRecipes() }
+        }
+    }
+
+    // MARK: Derived data
+
+    private var hasDuplicateStarters: Bool { StarterLibrary.hasDuplicates(recipeUUIDs: recipes.map(\.uuid)) }
+
+    /// What the numbering watches: recipes without a number, numbers held twice (two devices that
+    /// numbered before syncing), and the highest number, which the high-water mark has to follow
+    /// even when nothing needs a number, so a restored recipe's number isn't freed by deleting it.
+    private var numberingState: ArchiveNumberingState {
+        ArchiveNumberingState(numbers: recipes.map(\.archiveNumber))
+    }
+
+    /// The user's cameras for the chips, and every body for the menu.
+    private var filterCameras: RecipeFilterCameras {
+        RecipeFilterCameras(owned: ownedCameras.models, all: ownedCameras.selectable)
+    }
+
+    // MARK: List
+
+    private var recipeList: some View {
+        List(selection: $selection) {
+            header
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: DSSpacing.s, leading: DSSpacing.screenMargin,
+                                          bottom: DSSpacing.m, trailing: DSSpacing.screenMargin))
+                .selectionDisabled()
+
+            filterKeyRow
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: DSSpacing.l, trailing: 0))
+                .selectionDisabled()
+
+            let slots = slotSnapshot?.slotLabels(for: recipes) ?? [:]
+            let slotsAreLive = cameraField.isLive
+            LibraryRecipeRows(recipes: recipes, searchText: $searchText, filter: $filter) { recipe, isLast in
+                recipeCard(for: recipe, slot: slots[recipe.uuid], slotIsLive: slotsAreLive)
+                    .dsArchiveListRow(isLast: isLast)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 0, leading: DSSpacing.screenMargin,
+                                              bottom: 0, trailing: DSSpacing.screenMargin))
+                    .tag(recipe.persistentModelID)
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) { delete(recipe) } label: {
+                            Label("Delete", systemImage: "trash")
+                        }.tint(.red)
+                        Button { recipe.toggleFavorite() } label: {
+                            Label("Favorite", systemImage: recipe.isFavorite ? "star.slash" : "star")
+                        }.tint(DSColor.signal)
+                    }
+            }
+        }
+        .listStyle(.plain)
+        .environment(\.defaultMinListRowHeight, 0)
+        .scrollContentBackground(.hidden)
+        .background(DSColor.background)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom) { bottomAccessory }
+    }
+
+    /// One recipe row; a tap opens the recipe. Side by side with the detail, the open recipe's row
+    /// sits on `panel`. While editing it isn't a button, so a tap ticks the row.
+    @ViewBuilder
+    private func recipeCard(for recipe: Recipe, slot: String?, slotIsLive: Bool) -> some View {
+        let isChosen = isSplit && openRecipeID == recipe.persistentModelID
+        let row = RecipeRow(recipe: recipe, slot: slot, slotIsLive: slotIsLive)
+            .background(isChosen ? DSColor.panel : DSColor.surface)
+            .contentShape(Rectangle())
+        if editMode == .active {
+            row
+        } else {
+            Button { open(recipe) } label: { row }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isChosen ? .isSelected : [])
+        }
+    }
+
+    /// The title in the design system's heavy cut and the archive's two fields under it.
+    private var header: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.m) {
+            Text("Recipes")
+                .dsLargeTitle()
+                .accessibilityAddTraits(.isHeader)
+            DSDataFieldRow(fields: LibraryHeaderFields.fields(recipeCount: recipes.count, camera: cameraField))
+        }
+    }
+
+    /// The last read of the camera the app last pushed to; nil when it was never read.
+    private var slotSnapshot: CameraSlotSnapshot? {
+        CameraSlotSnapshot.all(from: slotSnapshotsJSON)[rememberedCameraName]
+    }
+
+    private var cameraField: LibraryCameraField {
+        LibraryCameraField(snapshot: slotSnapshot,
+                           connectedCameraName: camera.session.isConnected ? camera.session.model?.displayName : nil)
+    }
+
+    /// The filters as keys with an LED at the top of the list, the same chips the recipe picker
+    /// sheet shows. On the phone the search field sits at the bottom instead (`LibrarySearchBar`).
+    private var filterKeyRow: some View {
+        LibraryFilterKeys(filter: $filter,
+                          availableFilmSimulations: recipes.availableFilmSimulations,
+                          cameras: filterCameras)
+    }
+
+    private var selectionBar: some View {
+        DSFloatingActionBar(status: "\(selection.count) selected") {
+            HStack(spacing: DSSpacing.m) {
+                Button(role: .destructive) {
+                    deleteSelected()
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+                .buttonStyle(.dsSecondary)
+                Button {
+                    exportSelected()
+                } label: {
+                    Label("Export", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(.dsPrimary)
+            }
+        }
+    }
+
+    /// The bottom safe-area slot has one occupant: the selection bar while editing with something
+    /// ticked, the search bar on the phone otherwise, nothing on iPad (its search is under the
+    /// column title) or while editing with nothing ticked. Removing the search bar while editing
+    /// also drops the keyboard.
+    @ViewBuilder
+    private var bottomAccessory: some View {
+        if editMode == .active {
+            if !selection.isEmpty { selectionBar }
+        } else if !isSplit {
+            LibrarySearchBar(searchText: $searchText,
+                             filter: $filter,
+                             availableFilmSimulations: recipes.availableFilmSimulations,
+                             cameras: filterCameras,
+                             isFocused: $searchFocused) {
+                filterMenuExtras
+            }
+        }
+    }
+
+    /// The Library's own section on the sort/filter menu, shared by the iPad toolbar button and the
+    /// phone's bottom bar so "Export All" lives in one place.
+    @ViewBuilder
+    private var filterMenuExtras: some View {
+        if !recipes.isEmpty {
+            Section {
+                Button { exportAll() } label: {
+                    Label("Export All (\(recipes.count))", systemImage: "square.and.arrow.up.on.square")
+                }
+            }
+        }
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("No Recipes Yet", systemImage: "tray")
+        } description: {
+            Text("Create a recipe, import a recipe file, or read recipes from your camera. Or start with three recipes and a roll that holds them.")
+        } actions: {
+            VStack(spacing: DSSpacing.m) {
+                Button("New Recipe") { createRecipe() }
+                    .buttonStyle(.dsPrimary)
+                Button("Import from File") { showingImporter = true }
+                    .buttonStyle(.dsSecondary)
+                Button("Add Starter Recipes") { addStarterRecipes() }
+                    .buttonStyle(.dsSecondary)
+                    .disabled(isAddingStarter)
+            }
+            .frame(maxWidth: 320)
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            // Multi-select edit mode is a stack-layout affordance; the split list selects instead.
+            if !isSplit && !recipes.isEmpty { EditButton().dsBarItem() }
+        }
+        // On the phone the sort/filter menu sits in `LibrarySearchBar`, beside the search field.
+        if isSplit {
+            ToolbarItem(placement: .topBarTrailing) {
+                RecipeFilterMenu(filter: $filter,
+                                 availableFilmSimulations: recipes.availableFilmSimulations,
+                                 cameras: filterCameras) {
+                    filterMenuExtras
+                }
+                .dsBarItem()
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Menu {
+                Button { createRecipe() } label: { Label("New Recipe", systemImage: "plus") }
+                Button { showingImporter = true } label: { Label("Import from File", systemImage: "square.and.arrow.down") }
+            } label: {
+                Image(systemName: "plus")
+            }
+            // The header's one primary action, filled in the signal color.
+            .dsProminent()
+            .accessibilityLabel("New Recipe")
+        }
+        // The title lives in the list (see `libraryColumn`); an empty principal item keeps the
+        // bar from repeating it inline.
+        ToolbarItem(placement: .principal) {
+            Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+        }
+    }
+
+    // MARK: Actions
+
+    private func createRecipe() {
+        let recipe = Recipe(name: "New Recipe")
+        modelContext.insert(recipe)
+        editTarget = Identified(value: recipe)
+    }
+
+    /// Disabled while it runs, so a second tap doesn't decode the bundled files again.
+    private func addStarterRecipes() {
+        isAddingStarter = true
+        Task {
+            defer { isAddingStarter = false }
+            do {
+                try await StarterLibrary.add(to: modelContext)
+            } catch {
+                AppLog.error(.importExport, "Adding the starter recipes failed — \(AppLog.bounded(error))")
+                starterError = error.localizedDescription
+            }
+        }
+    }
+
+    /// Silent on failure: the duplicate stays on screen for the user to delete, and the next copy
+    /// that arrives tries again.
+    private func collapseStarterCopies() {
+        do {
+            try StarterLibrary.collapseCopies(in: modelContext)
+        } catch {
+            AppLog.error(.data, "Collapsing starter copies failed — \(AppLog.bounded(error))")
+        }
+    }
+
+    /// Silent on failure, like the starter collapse: the rows show a dash, and the next change to
+    /// the library tries again.
+    private func numberRecipes() {
+        // Cancel deletes the new recipe while its sheet is still closing, and it can't be read then.
+        let newRecipeInEditor: Set<UUID> = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
+        do {
+            try RecipeArchiveNumbering.assignMissing(in: modelContext,
+                                                     excluding: newRecipeInEditor)
+        } catch {
+            AppLog.error(.data, "Numbering recipes failed — \(AppLog.bounded(error))")
+        }
+    }
+
+    private func delete(_ recipe: Recipe) {
+        modelContext.deleteNow([recipe])
+    }
+
+    private func deleteSelected() {
+        modelContext.deleteNow(recipes.filter { selection.contains($0.persistentModelID) })
+        selection.removeAll()
+        editMode = .inactive
+    }
+
+    private func exportSelected() {
+        let chosen = recipes.filter { selection.contains($0.persistentModelID) }
+        startExport(chosen, fileName: "Filmcard Recipes")
+    }
+
+    private func exportAll() {
+        startExport(recipes, fileName: "Filmcard Library")
+    }
+
+    /// Begin an export: if any recipe carries sample photos, ask whether to embed them; otherwise
+    /// export straight away.
+    private func startExport(_ toExport: [Recipe], fileName: String) {
+        guard !toExport.isEmpty else { return }
+        let pending = PendingExport(recipes: toExport, fileName: fileName)
+        if toExport.contains(where: { !$0.sortedPhotos.isEmpty }) {
+            pendingExport = pending
+        } else {
+            performExport(pending, includePhotos: false)
+        }
+    }
+
+    private func performExport(_ pending: PendingExport, includePhotos: Bool) {
+        let single = pending.recipes.count == 1
+        let snapshot: RecipeExportSnapshot = single
+            ? .single(pending.recipes[0], includePhotos: includePhotos)
+            : .many(pending.recipes, includePhotos: includePhotos)
+        exportRunner.start(snapshot, named: single ? pending.recipes[0].name : pending.fileName) { result in
+            switch result {
+            case .success(let url): shareItem = ShareItem(url: url)
+            case .failure(let error): exportError = error.localizedDescription
+            }
+        }
+    }
+}
+
+/// The iPad column, with the system search field applied to it.
+///
+/// Its own view so that a keystroke re-runs this body and not `LibraryView`'s: the view that applies
+/// `.searchable` re-runs whenever its text changes, without reading it (iOS 26.5), so applied by
+/// `LibraryView` it would re-run that body, and every sheet, alert and control it hosts, on every
+/// keystroke. `content` is built by `LibraryView` and passed through as it is.
+private struct SearchableColumn<Content: View>: View {
+    @Binding var searchText: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content.searchable(text: $searchText, prompt: "Search recipes")
+    }
+}
+
+/// A library export awaiting the user's "include photos?" choice.
+private struct PendingExport: Identifiable {
+    let id = UUID()
+    let recipes: [Recipe]
+    let fileName: String
+}
+

@@ -1,5 +1,5 @@
 // Renders the launch screen mark from AppIcon.icon (light and dark), cropped to the artwork.
-// usage: swift scripts/render-launch-mark.swift FujiCookbook/AppIcon.icon FujiCookbook/Assets.xcassets/DarkslideLaunchCard.imageset
+// usage: swift scripts/render-launch-mark.swift Filmcard/AppIcon.icon Filmcard/Assets.xcassets/DarkslideLaunchCard.imageset
 // Rerun after changing AppIcon.icon so the launch screen keeps matching the icon.
 //
 // Layer order and colours come from icon.json, so the script needs no edits when the icon changes.

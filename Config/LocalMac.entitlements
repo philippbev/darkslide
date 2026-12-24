@@ -9,7 +9,7 @@
 	     So this build runs unsandboxed and claims only the App Group, which still names where the
 	     library and the settings are. iCloud sync and the Keychain group are off in it.
 
-	     A build signed by a team uses FujiCookbook.entitlements as on iOS. -->
+	     A build signed by a team uses Filmcard.entitlements as on iOS. -->
 	<key>com.apple.security.application-groups</key>
 	<array>
 		<string>$(APP_GROUP_IDENTIFIER)</string>
