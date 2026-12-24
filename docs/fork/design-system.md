@@ -123,7 +123,9 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 **Barcode** – rein dekorativ, aus der Rezept-ID deterministisch erzeugte Strichbreiten 1–3 pt, Höhe 24–28, `accessibilityHidden(true)`.
 **ContactSheet** (Import) – 3 Spalten, Abstand 3 auf `textPrimary`-Grund im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
 **Tag** – eckig, Rahmen 1.5, `metaMono` 11 Bold (z. B. Roll STREET).
-**FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste.
+**FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste. Eine Statuszeile und eine Tastenreihe, mehr nicht: Ohne Kamera wird die Primär-Taste zu „Connect Camera“, statt gesperrt über einem Link zu stehen. So bleibt die Leiste auf den kurzen Displays des iPhone Duo flach.
+
+**Liste + Detail** – `ListDetailSplit`: eine einzige `NavigationSplitView` für jede Breite. Nie zwei Layouts je nach Größenklasse austauschen, sonst gehen beim Auf- und Zuklappen des iPhone Duo offene Ansichten und Eingaben verloren.
 
 ## Screens (Referenz-PNGs folgen in `docs/fork/design/`; bis dahin gilt der Text)
 1. **Recipes** – Toolbar mit Systemknöpfen (unter iOS 26 Glas, „+“ darf Glas-Knopf mit blauem Symbol sein), Large Title + DataFieldRow (ARCHIV | KAMERA), eine horizontal scrollende Reihe Text-Tasten mit LED: zuerst die Filter (Alle, Favoriten, Kameras, Filmsimulationen), dann nach einem Trenner die Rolls; genau eine Taste aktiv. RecipeRow-Liste. **Suche bleibt unten** (Daumenbereich, iOS-26-Muster). System-Tab-Bar mit den vier Tabs aus v2.4.

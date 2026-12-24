@@ -12,7 +12,6 @@ struct ChapterDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(CameraServices.self) private var camera
-    @Environment(AppRouter.self) private var router
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var allRecipes: [Recipe]
 
     /// The place the card shows; nil until the user picks one (`RollSummary.selection`).
@@ -267,53 +266,11 @@ struct ChapterDetailView: View {
     // MARK: Actions
 
     private var actionBar: some View {
-        DSFloatingActionBar(status: pushStatus) {
-            HStack(spacing: DSSpacing.m) {
-                DSIconKey(systemImage: "square.and.arrow.up", label: "Share") { initiateShare() }
-                    .disabled(loadableRecipes.isEmpty)
-                Button { showingPush = true } label: {
-                    Label("Load Roll onto Camera", systemImage: "arrow.up.to.line")
-                        .minimumScaleFactor(0.8)
-                }
-                .buttonStyle(.dsPrimary)
-                .disabled(!canPush || loadableRecipes.isEmpty)
-            }
-            pushHint
-        }
-    }
-
-    /// "X100VI   Write  Read back  Verify": what a push does, and to which camera.
-    private var pushStatus: String {
-        guard camera.session.isConnected else { return "No camera connected" }
-        let name = camera.session.model?.displayName ?? "Camera"
-        return canPush ? "\(name)   Write  Read back  Verify" : "\(name)   Read only"
-    }
-
-    /// Why the key is dim, and — when it's just a missing connection — the way to fix it.
-    @ViewBuilder
-    private var pushHint: some View {
-        if loadableRecipes.isEmpty {
-            // Nothing to push regardless of the camera, so the connection prompt would be noise.
-            hintText("Tap a slot to put a recipe in this roll.")
-        } else if !camera.session.isConnected {
-            Button { router.selectedTab = .camera } label: {
-                Text("Connect in the Camera tab")
-                    .font(DSFont.subhead.weight(.semibold))
-                    .foregroundStyle(DSColor.signalText)
-                    .frame(maxWidth: .infinity, minHeight: DSSize.touchTarget)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPlainPressStyle())
-        } else if !canPush {
-            hintText(camera.slotWriter.pushBlockReason ?? "Push isn't available for \(camera.session.model?.displayName ?? "this camera").")
-        }
-    }
-
-    private func hintText(_ text: String) -> some View {
-        Text(text)
-            .font(DSFont.subhead)
-            .foregroundStyle(DSColor.textSecondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        LoadActionBar(title: "Load Roll onto Camera",
+                      emptyNote: loadableRecipes.isEmpty ? "Tap a slot to add a recipe" : nil,
+                      canShare: !loadableRecipes.isEmpty,
+                      onShare: initiateShare,
+                      onLoad: { showingPush = true })
     }
 
     /// Ask whether to embed photos when a recipe in the chapter has any; otherwise export straight

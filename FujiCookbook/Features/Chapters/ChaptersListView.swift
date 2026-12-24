@@ -9,13 +9,12 @@ struct ChaptersListView: View {
     @Query(sort: \Chapter.updatedAt, order: .reverse) private var chapters: [Chapter]
     @Query(Recipe.listFetch()) private var recipes: [Recipe]
 
-    /// The phone stack's pushes, as values, so a new roll can open on its own places.
-    @State private var path: [Chapter] = []
     @State private var showingNewRoll = false
     @State private var newRollName = ""
-    @State private var splitSelection: PersistentIdentifier?
-    @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    @State private var selection: PersistentIdentifier?
+    @State private var compactColumn: NavigationSplitViewColumn = .sidebar
 
+    /// Whether the list and the detail are side by side, so the list marks the open roll.
     private var isSplit: Bool { horizontalSizeClass == .regular }
 
     /// Fast lookup from a recipe's stable uuid to the recipe, for slot summaries.
@@ -24,31 +23,28 @@ struct ChaptersListView: View {
     }
 
     var body: some View {
-        if isSplit {
-            // Balanced + visible-at-launch so the list shares the screen with the detail even on
-            // the narrowest iPads (mini portrait) instead of hiding behind the sidebar toggle.
-            NavigationSplitView(columnVisibility: $columnVisibility) {
-                chaptersColumn
-                    .navigationSplitViewColumnWidth(min: 320, ideal: 380)
-                    // iPadOS 26 hides this toggle under the tab pill; see LibraryView.
-                    .toolbar(removing: .sidebarToggle)
-            } detail: {
-                detailColumn
-            }
-            .navigationSplitViewStyle(.balanced)
-        } else {
-            NavigationStack(path: $path) {
-                chaptersColumn
-            }
+        ListDetailSplit(compactColumn: $compactColumn, hasSelection: selectedChapter != nil) {
+            chaptersColumn
+        } detail: {
+            detailColumn
         }
+    }
+
+    private var selectedChapter: Chapter? {
+        selection.flatMap { id in chapters.first { $0.persistentModelID == id } }
+    }
+
+    private func open(_ chapter: Chapter) {
+        selection = chapter.persistentModelID
+        compactColumn = .detail
     }
 
     @ViewBuilder
     private var detailColumn: some View {
-        if let id = splitSelection, let chapter = chapters.first(where: { $0.persistentModelID == id }) {
+        if let chapter = selectedChapter {
             // Per roll, so the place chosen in one roll isn't the one shown in the next.
             NavigationStack { ChapterDetailView(chapter: chapter) }
-                .id(id)
+                .id(chapter.persistentModelID)
         } else {
             ContentUnavailableView {
                 Label("Select a Roll", systemImage: "film")
@@ -75,7 +71,6 @@ struct ChaptersListView: View {
                 Button { askForName() } label: { Label("New Roll", systemImage: "plus") }
             }
         }
-        .navigationDestination(for: Chapter.self) { ChapterDetailView(chapter: $0) }
         // Two devices that each seeded a new library meet with two starter rolls once they sync.
         .onChange(of: starterRollCopyCount, initial: true) { _, count in
             if count > 1 { collapseStarterCopies() }
@@ -111,28 +106,22 @@ struct ChaptersListView: View {
         .paperBackground()
     }
 
-    /// One chapter card row — stack layout navigates via a hidden link; split layout selects into
-    /// the detail pane with a square signal frame on the chosen card.
-    @ViewBuilder
+    /// One chapter card row. Side by side with the detail, the open roll's card has a square signal
+    /// frame.
     private func chapterCard(for chapter: Chapter, recipesByUUID: [UUID: Recipe]) -> some View {
-        if isSplit {
-            Button { splitSelection = chapter.persistentModelID } label: {
-                ChapterRow(chapter: chapter, recipesByUUID: recipesByUUID)
-            }
-            .buttonStyle(.plain)
-            .overlay {
-                // Square like the archive card it sits on (DSRadius.archive), drawn over its rule.
-                if splitSelection == chapter.persistentModelID {
-                    RoundedRectangle(cornerRadius: DSRadius.archive)
-                        .strokeBorder(DSColor.signal, lineWidth: 2)
-                }
-            }
-        } else {
+        let isChosen = isSplit && selection == chapter.persistentModelID
+        return Button { open(chapter) } label: {
             ChapterRow(chapter: chapter, recipesByUUID: recipesByUUID)
-                .overlay {
-                    NavigationLink(value: chapter) { EmptyView() }.opacity(0)
-                }
         }
+        .buttonStyle(.plain)
+        .overlay {
+            // Square like the archive card it sits on (DSRadius.archive), drawn over its rule.
+            if isChosen {
+                RoundedRectangle(cornerRadius: DSRadius.archive)
+                    .strokeBorder(DSColor.signal, lineWidth: 2)
+            }
+        }
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 
     private var emptyState: some View {
@@ -175,13 +164,13 @@ struct ChaptersListView: View {
         let chapter = Chapter(name: name.isEmpty ? Self.defaultName : name)
         modelContext.insert(chapter)
         // Saved before it is opened: the first save replaces the temporary persistentModelID the
-        // selection and the path go by.
+        // selection goes by.
         do {
             try modelContext.save()
         } catch {
             AppLog.error(.data, "Saving a new roll failed — \(AppLog.bounded(error))")
         }
-        if isSplit { splitSelection = chapter.persistentModelID } else { path.append(chapter) }
+        open(chapter)
     }
 }
 

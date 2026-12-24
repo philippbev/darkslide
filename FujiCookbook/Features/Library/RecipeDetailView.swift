@@ -9,7 +9,6 @@ struct RecipeDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(CameraServices.self) private var camera
-    @Environment(AppRouter.self) private var router
 
     @State private var showingEditor = false
     @State private var showingDeleteConfirm = false
@@ -223,54 +222,9 @@ struct RecipeDetailView: View {
 
     // MARK: Action bar
 
-    /// Push needs a connected body that we're allowed to write to, whose slot walk didn't fail — the
-    /// same gate the Camera tab's Push tile uses, so the two screens never disagree about whether a
-    /// push can happen.
-    private var canPush: Bool { camera.slotWriter.canPush }
-
-    /// The screen's primary action, always shown. Dimmed and inert while a push can't happen, with
-    /// the status line and a line underneath saying why, so a tap on a dead key is never the way the
-    /// user finds out.
+    /// The screen's primary action, always shown (`LoadActionBar`).
     private var actionBar: some View {
-        DSFloatingActionBar(status: pushStatus) {
-            HStack(spacing: DSSpacing.m) {
-                // An icon key, so the primary key keeps its whole label at every text size.
-                DSIconKey(systemImage: "square.and.arrow.up", label: "Share") { initiateShare() }
-                Button { showingPush = true } label: {
-                    Label("Load onto Camera", systemImage: "arrow.up.to.line")
-                }
-                .buttonStyle(.dsPrimary)
-                .disabled(!canPush)
-            }
-            pushHint
-        }
-    }
-
-    /// "X100VI   Write  Read back  Verify": what a push does, and to which camera.
-    private var pushStatus: String {
-        guard camera.session.isConnected else { return "No camera connected" }
-        let name = camera.session.model?.displayName ?? "Camera"
-        return canPush ? "\(name)   Write  Read back  Verify" : "\(name)   Read only"
-    }
-
-    /// Why the key is dim, and — when it's just a missing connection — the way to fix it.
-    @ViewBuilder
-    private var pushHint: some View {
-        if !camera.session.isConnected {
-            Button { router.selectedTab = .camera } label: {
-                Text("Connect in the Camera tab")
-                    .font(DSFont.subhead.weight(.semibold))
-                    .foregroundStyle(DSColor.signalText)
-                    .frame(maxWidth: .infinity, minHeight: DSSize.touchTarget)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPlainPressStyle())
-        } else if !canPush {
-            Text(camera.slotWriter.pushBlockReason ?? "Push isn't available for \(camera.session.model?.displayName ?? "this camera").")
-                .font(DSFont.subhead)
-                .foregroundStyle(DSColor.textSecondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
+        LoadActionBar(title: "Load onto Camera", onShare: initiateShare, onLoad: { showingPush = true })
     }
 
     private func duplicate() {
