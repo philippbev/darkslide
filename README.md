@@ -55,7 +55,7 @@ reporting or tracking. The details are in the [privacy policy](docs/privacy-poli
 
 ### Requirements
 
-- Xcode 26 or later; the code uses the iOS 26 SDK behind availability checks.
+- Xcode 27.1 or later for released builds, so the app fills the iPhone Duo's open display. The code uses the iOS 26 SDK behind availability checks.
 - No third-party dependencies, and no Apple developer account for the Simulator.
 
 ### Steps

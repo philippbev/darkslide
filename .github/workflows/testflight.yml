@@ -23,13 +23,21 @@ concurrency:
 
 jobs:
   archive:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      # The image carries one Xcode 27 release and moves it forward, so the path isn't pinned. An
+      # app fills the iPhone Duo's open display only when it is built with the iOS 27.1 SDK or later.
+      - name: Check the iOS SDK
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          if [ "$(printf '27.1\n%s\n' "$sdk" | sort -V | head -n 1)" != 27.1 ]; then
+            echo "::error::iOS SDK $sdk is older than 27.1."
+            exit 1
+          fi
 
       - name: Archive
         env:
@@ -57,7 +65,7 @@ jobs:
   upload:
     needs: archive
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     # Holds the App Store Connect key. Limit it to the main branch in the repository settings.
     environment: testflight
@@ -67,8 +75,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      # The image carries one Xcode 27 release and moves it forward, so the path isn't pinned. An
+      # app fills the iPhone Duo's open display only when it is built with the iOS 27.1 SDK or later.
+      - name: Check the iOS SDK
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          if [ "$(printf '27.1\n%s\n' "$sdk" | sort -V | head -n 1)" != 27.1 ]; then
+            echo "::error::iOS SDK $sdk is older than 27.1."
+            exit 1
+          fi
 
       - name: Fetch the archive
         env:

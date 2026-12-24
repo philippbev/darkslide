@@ -6,13 +6,14 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - iPhone und iPad haben Vorrang. macOS ist on hold.
 - Die Mac-Catalyst-Basis bleibt im Code und darf nicht kaputtgehen: Änderungen müssen weiter für Catalyst kompilieren (`#if`/`isMacCatalystApp`-Zweige mitpflegen).
 - Keine Mac-spezifischen Anpassungen und keine Mac-only-Features mehr, bis Philipp den Mac wieder aufnimmt.
+- Die App muss auch auf dem iPhone Duo laufen, auf- und zugeklappt (Philipp, 24.12.2026). Aufgeklappt ist die Breite `regular` wie auf dem iPad; Layout nie am Gerätetyp festmachen, und offene Ansichten und ungespeicherte Änderungen müssen das Klappen überstehen.
 - Neue Features werden auf dem iPhone gebaut und getestet: Simulator (iPhone 17 Pro) für die laufende Arbeit, das eigene iPhone für Gerätetests.
 
 ## Sprache
 - Mit Philipp auf Deutsch kommunizieren. Code, Kommentare und Commit-Messages auf Englisch (wie im Upstream).
 
 ## Build & Test
-- Xcode 26+, iOS-SDK 26 hinter Availability-Checks, Deployment Target iOS 17, Swift 5, keine Drittanbieter-Abhängigkeiten.
+- Xcode 27.1+ (CI und TestFlight laufen auf dem GitHub-Runner `xcode-27`): Erst mit dem iOS-SDK 27.1 nutzt die App das aufgeklappte Display des iPhone Duo ganz. iOS-SDK 26 hinter Availability-Checks, Deployment Target iOS 17, Swift 5, keine Drittanbieter-Abhängigkeiten.
 - Einmalig: `cp Config/Local.example.xcconfig Config/Local.xcconfig`, dort `DEVELOPMENT_TEAM` (Personal Team fürs eigene iPhone) und `APP_IDENTIFIER_BASE` setzen. Die ausgelieferte Bundle-ID ist `cloud.bevier.filmcard` (`Config/Base.xcconfig`); sie bleibt nach dem ersten Upload fest. Philipps bisherige Installation nutzt `cloud.bevier.fujicookbook`: eine andere ID öffnet eine leere Bibliothek, also vorher Backup exportieren.
 - TestFlight: Workflow `.github/workflows/testflight.yml`, von Hand auf `main` gestartet; Einrichtung in `docs/fork/testflight.md`.
 - Tests (keine Hardware nötig), Simulator an die lokal verfügbaren anpassen:
