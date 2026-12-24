@@ -130,6 +130,28 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertGreaterThan(chapter.updatedAt, .distantPast)
     }
 
+    /// A deleted roll's or recipe's stored properties can't be read, so views ask this first.
+    func testAModelIsGoneOnceItsDeletionIsSaved() throws {
+        let container = try ModelContainer(for: SharedModelStore.schema,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        // A context doesn't keep its container alive.
+        defer { withExtendedLifetime(container) {} }
+        let context = ModelContext(container)
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
+        let recipe = Recipe(name: "Natura")
+        context.insert(chapter)
+        context.insert(recipe)
+        try context.save()
+        XCTAssertFalse(chapter.isGoneFromStore)
+        XCTAssertFalse(recipe.isGoneFromStore)
+
+        context.delete(chapter)
+        context.delete(recipe)
+        try context.save()
+        XCTAssertTrue(chapter.isGoneFromStore)
+        XCTAssertTrue(recipe.isGoneFromStore)
+    }
+
     // MARK: What the screens say
 
     func testSummaryCountsAndNamesInSlotOrder() {

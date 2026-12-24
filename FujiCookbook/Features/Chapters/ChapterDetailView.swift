@@ -57,6 +57,15 @@ struct ChapterDetailView: View {
     }
 
     var body: some View {
+        // Another device or the list can delete it while this screen is still up.
+        if chapter.isGoneFromStore {
+            DSColor.background.ignoresSafeArea()
+        } else {
+            screen
+        }
+    }
+
+    private var screen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.block) {
                 header

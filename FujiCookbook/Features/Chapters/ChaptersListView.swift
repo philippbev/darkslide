@@ -116,7 +116,8 @@ struct ChaptersListView: View {
     private func chapterCard(for chapter: Chapter, recipesByUUID: [UUID: Recipe]) -> some View {
         let isChosen = isSplit && selection == chapter.persistentModelID
         return Button { open(chapter) } label: {
-            ChapterRow(chapter: chapter, recipesByUUID: recipesByUUID)
+            ChapterRow(name: chapter.name, slots: chapter.slots,
+                       recipeNames: RollSummary.names(chapter.slots) { recipesByUUID[$0]?.name })
         }
         .buttonStyle(.plain)
         .overlay {
@@ -180,23 +181,22 @@ struct ChaptersListView: View {
 }
 
 /// A chapter's archive card: its name and count, the seven places with an LED each, and the names of
-/// the recipes in them.
+/// the recipes in them. Plain values rather than the roll: the list can run a row's body once more
+/// after its roll was deleted, and reading the deleted roll there stops the app.
 private struct ChapterRow: View {
-    let chapter: Chapter
-    let recipesByUUID: [UUID: Recipe]
+    let name: String
+    let slots: ChapterSlots
+    let recipeNames: String
 
     var body: some View {
-        let slots = chapter.slots
-        let count = RollSummary.count(slots)
-        let names = RollSummary.names(slots) { recipesByUUID[$0]?.name }
         DSArchiveCard {
             HStack(alignment: .firstTextBaseline, spacing: DSSpacing.m) {
-                Text(chapter.name)
+                Text(name)
                     .font(DSFont.headline)
                     .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                 Spacer(minLength: 0)
-                Text(count).dsMetaMono(DSColor.textPrimary)
+                Text(RollSummary.count(slots)).dsMetaMono(DSColor.textPrimary)
             }
             .padding(DSSpacing.m)
             DSRule()
@@ -210,7 +210,7 @@ private struct ChapterRow: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             DSRule()
-            Text(names)
+            Text(recipeNames)
                 .font(DSFont.subhead)
                 .foregroundStyle(DSColor.textSecondary)
                 .lineLimit(2)
@@ -219,7 +219,7 @@ private struct ChapterRow: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(chapter.name), \(slots.filled.count) of \(Chapter.maxSlots) slots filled. \(names)")
+        .accessibilityLabel("\(name), \(slots.filled.count) of \(Chapter.maxSlots) slots filled. \(recipeNames)")
     }
 
     private func place(_ slot: Int, isFilled: Bool) -> some View {

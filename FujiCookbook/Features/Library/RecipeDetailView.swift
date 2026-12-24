@@ -30,6 +30,15 @@ struct RecipeDetailView: View {
     private var chapters: [Chapter] { allChapters.filter { $0.recipeUUIDs.contains(recipe.uuid) } }
 
     var body: some View {
+        // Another device or the list can delete it while this screen is still up.
+        if recipe.isGoneFromStore {
+            DSColor.background.ignoresSafeArea()
+        } else {
+            screen
+        }
+    }
+
+    private var screen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.block) {
                 archiveCard
