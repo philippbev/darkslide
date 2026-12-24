@@ -57,7 +57,7 @@ struct PushView: View {
         .interactiveDismissDisabled(isPushing)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }.disabled(isPushing)
+                Button("Cancel") { dismiss() }.disabled(isPushing).dsBarItem()
             }
             if camera.session.isConnected, model != nil, camera.slotWriter.canPush {
                 ToolbarItem(placement: .confirmationAction) {

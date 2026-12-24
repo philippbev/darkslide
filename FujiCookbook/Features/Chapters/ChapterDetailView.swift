@@ -94,6 +94,7 @@ struct ChapterDetailView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle").accessibilityLabel("More")
                 }
+                .dsBarItem()
             }
         }
         .sheet(item: $shareItem) { ShareSheet(items: $0.urls) }
@@ -129,7 +130,7 @@ struct ChapterDetailView: View {
                 .minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            Text("Slots \(RollSummary.count(chapter.slots))").dsMetaMono(DSColor.signalText)
+            Text("Slots \(RollSummary.count(chapter.slots))").dsMetaMono(DSColor.textPrimary)
         }
     }
 

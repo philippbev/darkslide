@@ -52,11 +52,11 @@ private struct DSScaledFont: ViewModifier {
 }
 
 extension View {
-    /// A recipe's archive number in signal blue: 64 on the card, 52 in a header, 26 in a list.
+    /// A recipe's archive number in the text color, since it isn't tappable: 64 on the card, 52 in a header, 26 in a list.
     func dsObjectNumber(size: CGFloat = 64) -> some View {
         modifier(DSScaledFont(size: size, relativeTo: .largeTitle, weight: .heavy, design: .default,
                               tracking: DSFont.objectNumberTracking, monospacedDigits: true))
-            .foregroundStyle(DSColor.signalText)
+            .foregroundStyle(DSColor.textPrimary)
     }
 
     /// The screen title's heavy cut with its tighter tracking.

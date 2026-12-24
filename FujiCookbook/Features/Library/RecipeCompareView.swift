@@ -64,6 +64,7 @@ struct RecipeCompareView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showingPicker = true } label: { Image(systemName: "arrow.left.arrow.right") }
                         .accessibilityLabel("Choose a different recipe to compare against")
+                        .dsBarItem()
                 }
             }
         }

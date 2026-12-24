@@ -116,9 +116,11 @@ struct PushResultsView: View {
                     } label: {
                         Label(didCopy ? "Copied" : "Copy", systemImage: didCopy ? "checkmark" : "doc.on.doc")
                     }
+                    .dsBarItem()
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     ShareLink(item: report) { Label("Share", systemImage: "square.and.arrow.up") }
+                        .dsBarItem()
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }

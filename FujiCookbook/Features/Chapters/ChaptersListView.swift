@@ -196,7 +196,7 @@ private struct ChapterRow: View {
                     .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                 Spacer(minLength: 0)
-                Text(count).dsMetaMono(DSColor.signalText)
+                Text(count).dsMetaMono(DSColor.textPrimary)
             }
             .padding(DSSpacing.m)
             DSRule()

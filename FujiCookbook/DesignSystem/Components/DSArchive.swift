@@ -14,7 +14,6 @@ struct DSDataField: Identifiable, Equatable {
 /// A field's caption and value, stacked.
 struct DSDataFieldCell: View {
     let field: DSDataField
-    var valueColor: Color = DSColor.textPrimary
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -26,7 +25,7 @@ struct DSDataFieldCell: View {
                 }
                 Text(field.value)
                     .font(DSFont.valueMono)
-                    .foregroundStyle(valueColor)
+                    .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 if let note = field.note {
@@ -42,14 +41,12 @@ struct DSDataFieldCell: View {
 /// A row of equally wide fields separated by 1.5 pt rules, framed: "ARCHIVE 024 | CAMERA 5/7".
 struct DSDataFieldRow: View {
     let fields: [DSDataField]
-    /// Counters read in signal blue.
-    var valueColor: Color = DSColor.signalText
 
     var body: some View {
         HStack(spacing: 0) {
             ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
                 if index > 0 { DSRule(vertical: true) }
-                DSDataFieldCell(field: field, valueColor: valueColor)
+                DSDataFieldCell(field: field)
                     .padding(.horizontal, DSSpacing.m)
                     .padding(.vertical, DSSpacing.s)
             }

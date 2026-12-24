@@ -55,7 +55,7 @@ struct ImportReviewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") { dismiss() }.dsBarItem()
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Import") { performImport() }

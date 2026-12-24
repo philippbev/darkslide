@@ -60,6 +60,7 @@ struct ReadRecipeView: View {
                         Button { showPhotoPicker = true } label: { Label("Choose a Photo", systemImage: "photo") }
                         Button { showFilePicker = true } label: { Label("Browse Files…", systemImage: "folder") }
                     }
+                    .dsBarItem()
                 }
             }
         }

@@ -347,7 +347,7 @@ struct LibraryView: View {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             // Multi-select edit mode is a stack-layout affordance; the split list selects instead.
-            if !isSplit && !recipes.isEmpty { EditButton() }
+            if !isSplit && !recipes.isEmpty { EditButton().dsBarItem() }
         }
         // On the phone the sort/filter menu sits in `LibrarySearchBar`, beside the search field.
         if isSplit {
@@ -357,6 +357,7 @@ struct LibraryView: View {
                                  cameras: filterCameras) {
                     filterMenuExtras
                 }
+                .dsBarItem()
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

@@ -83,6 +83,7 @@ struct RecipeDetailView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
+                .dsBarItem()
             }
         }
         .navigationDestination(isPresented: $showingCompare) {

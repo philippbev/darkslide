@@ -27,6 +27,7 @@ final class DesignSystemTests: XCTestCase {
         (Tokens.caution, Tokens.background),
         (Tokens.caution, Tokens.surface),
         (Tokens.signalText, Tokens.surface),
+        (Tokens.signalText, Tokens.panel),
         (Tokens.filmEdgeText, Tokens.filmEdge)
     ]
 
@@ -70,10 +71,27 @@ final class DesignSystemTests: XCTestCase {
         }
     }
 
+    /// The ground, the surfaces and the text carry no tint, warm or cool: red, green and blue are
+    /// equal in each. Only the signal, the LED, danger and caution have a hue.
+    func testGraysAreNeutral() {
+        let hued: Set<String> = ["signal", "signalText", "ledOK", "danger", "caution", "cautionSoft"]
+        for token in Tokens.all where !hued.contains(token.name) {
+            for scheme in schemes {
+                let hex = token.hex(for: scheme)
+                XCTAssertTrue((hex >> 16) & 0xFF == (hex >> 8) & 0xFF && (hex >> 8) & 0xFF == hex & 0xFF,
+                              "\(token.name) in \(scheme) is #\(String(format: "%06X", hex))")
+            }
+        }
+    }
+
     func testTokensMatchTheSpecification() {
+        XCTAssertEqual(Tokens.background.light, 0xEBEBEB)
+        XCTAssertEqual(Tokens.background.dark, 0x000000)
+        XCTAssertEqual(Tokens.surface.light, 0xFFFFFF)
+        XCTAssertEqual(Tokens.surface.dark, 0x1A1A1A)
         XCTAssertEqual(Tokens.signal.light, 0x1F3BD6)
         XCTAssertEqual(Tokens.signal.dark, 0x3350F0)
-        XCTAssertEqual(Tokens.signalText.dark, 0x7D93FF)
+        XCTAssertEqual(Tokens.signalText.dark, 0x8A9EFF)
         XCTAssertEqual(Tokens.keyShadow.lightOpacity, 0.18)
         XCTAssertEqual(Tokens.keyShadow.darkOpacity, 0.60)
         XCTAssertEqual(Tokens.chromeGlass.light, Tokens.background.light)
@@ -152,12 +170,12 @@ final class DesignSystemTests: XCTestCase {
         }
         let acros = FilmSimulation.acros.dsStyle
         XCTAssertEqual([acros.fill.light, acros.fill.dark, acros.text.light, acros.text.dark],
-                       [0x121212, 0xF2F2EF, 0xFFFFFF, 0x121212])
+                       [0x000000, 0xFFFFFF, 0xFFFFFF, 0x000000])
     }
 
     /// The specification keeps every simulation color away from the signal blue, so blue always
     /// means "active". Measured against `signal` as specified; Provia's pale blue does come close
-    /// to `signalText` in dark mode (#8FB8E8 against #7D93FF), an open point in the specification.
+    /// to `signalText` in dark mode (#8FB8E8 against #8A9EFF), an open point in the specification.
     func testNoSimulationColorIsCloseToTheSignal() {
         func distance(_ a: UInt32, _ b: UInt32) -> Double {
             let channels = [16, 8, 0].map { (Double((a >> $0) & 0xFF), Double((b >> $0) & 0xFF)) }

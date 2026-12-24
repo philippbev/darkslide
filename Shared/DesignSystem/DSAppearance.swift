@@ -28,6 +28,12 @@ enum DSAppearance {
     }
 }
 
+extension View {
+    /// A navigation bar control in the text color: Close, Edit, the gear, a menu. The signal blue
+    /// stays with the bar's one primary action, which keeps the tint it inherits.
+    func dsBarItem() -> some View { tint(DSColor.textPrimary) }
+}
+
 /// A section's mono caption over its content: "WHAT CHANGES".
 struct DSSectionLabel: View {
     let text: String

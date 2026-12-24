@@ -290,7 +290,7 @@ private struct ToolTile: View {
                 .overlay {
                     Image(systemName: icon)
                         .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(DSColor.signalText)
+                        .foregroundStyle(DSColor.textPrimary)
                 }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

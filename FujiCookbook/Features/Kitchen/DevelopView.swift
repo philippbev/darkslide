@@ -98,6 +98,7 @@ struct DevelopView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Disconnect") { Task { await camera.connector.disconnect() } }
                         .disabled(isCooking)
+                        .dsBarItem()
                 }
             }
         }

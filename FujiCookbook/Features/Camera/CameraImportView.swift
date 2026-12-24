@@ -55,7 +55,7 @@ struct CameraImportView: View {
         .navigationTitle("Import from Camera")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.dsBarItem() }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Import (\(selected.count))") { performImport() }
                     .disabled(selected.isEmpty)

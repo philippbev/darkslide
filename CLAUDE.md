@@ -54,7 +54,7 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - Jede Verhaltensänderung braucht einen Test.
 
 ## Design-System
-- Spezifikation: `docs/fork/design-system.md` (v2.6: Hardware-Instrument + technisches Archiv, Signalfarbe Klein-Blau, Begriffe aus dem Fotolabor). Vor jeder UI-Arbeit lesen. Referenz-PNGs folgen in `docs/fork/design/`.
+- Spezifikation: `docs/fork/design-system.md` (v2.8: Hardware-Instrument + technisches Archiv, neutrale Grautöne ohne Farbstich, Signalfarbe Klein-Blau nur für Aktives und die Hauptaktion, Begriffe aus dem Fotolabor). Vor jeder UI-Arbeit lesen. Referenz-PNGs folgen in `docs/fork/design/`.
 - Code mit Präfix `DS`: Tokens in `Shared/DesignSystem/`, Komponenten in `FujiCookbook/DesignSystem/Components/`:
   - Tokens: `DSColor` (`DSColors.swift`), Simulationsfarben als Extension `FilmSimulation.dsStyle`/`dsCode`/`dsFill`/`dsText` (`DSSimulationColors.swift`), `DSFont` + Modifier `dsObjectNumber`/`dsFieldLabel`/`dsMetaMono`/`dsKeyLabel` (feste Größen skalieren über `@ScaledMetric`), `DSSpacing`, `DSRadius`, `DSLine`, `DSSize` (`DSMetrics.swift`), Navigationsleiste `DSAppearance` und `DSSectionLabel` (`DSAppearance.swift`).
   - Komponenten unter `Components/`: `DSHardwareKeyStyle` (`.dsPrimary`, `.dsSecondary`, `DSIconKey`, `DSTextKey`), `DSLED`, `DSSlotKey`, `DSKnob`, `DSHardwareSwitchStyle` (`.dsHardware`, `.dsHardwareSwitchOnly`), `DSDevicePanel`, `DSArchiveCard` + Teile, `DSDataFieldRow`, `DSRecipeRow`/`DSArchiveList`, `DSBarcode`, `DSContactSheetTile`/`DSContactSheetGrid`, `DSTag`, `DSFloatingActionBar`, `DSStepHeader`, `DSFlowLayout`, `DSArchiveSection`. Komponenten bekommen Daten nur als Parameter.

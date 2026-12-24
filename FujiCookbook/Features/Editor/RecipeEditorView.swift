@@ -58,7 +58,7 @@ struct RecipeEditorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) { cancel() }
+                Button("Cancel", role: .cancel) { cancel() }.dsBarItem()
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { save() }

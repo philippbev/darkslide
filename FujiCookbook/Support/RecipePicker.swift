@@ -168,11 +168,12 @@ struct RecipePickerSheet: View {
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.dsBarItem() }
         ToolbarItem(placement: .topBarTrailing) {
             RecipeFilterMenu(filter: $filter,
                              availableFilmSimulations: choices.availableFilmSimulations,
                              cameras: filterCameras)
+                .dsBarItem()
         }
         if let limit {
             ToolbarItem(placement: .principal) {

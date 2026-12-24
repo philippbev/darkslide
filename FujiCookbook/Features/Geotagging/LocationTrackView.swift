@@ -33,7 +33,7 @@ struct LocationTrackView: View {
         .navigationTitle("Location Track")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() } }
+            ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() }.dsBarItem() }
         }
         .safeAreaInset(edge: .bottom) {
             DSFloatingActionBar {

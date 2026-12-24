@@ -89,7 +89,7 @@ final class DemoPhotoSource: PhotoSource {
             context.fill(CGRect(origin: .zero, size: size))
             UIColor(dsHex: fill, alpha: 1).withBrightness(0.55).setFill()
             context.fill(CGRect(x: 0, y: size.height * 0.62, width: size.width, height: size.height * 0.38))
-            UIColor(dsHex: 0xF7F7F4).setFill()
+            UIColor(dsHex: 0xFFFFFF).setFill()
             context.cgContext.fillEllipse(in: CGRect(x: 140 + CGFloat(index) * 90, y: 150, width: 180, height: 180))
         }
         guard let cgImage = image.cgImage else { return Data() }
