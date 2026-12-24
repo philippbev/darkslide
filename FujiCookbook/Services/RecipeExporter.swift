@@ -1,8 +1,11 @@
 import Foundation
 
-/// Writes recipe JSON to temporary `.fujirecipe` files for sharing through the iOS share sheet.
+/// Writes recipe JSON to temporary `.filmcard` files for sharing through the iOS share sheet.
 /// Files round-trip exactly with the importer.
 enum RecipeExporter {
+    /// The extension `UTType.filmcardRecipe` declares.
+    static let fileExtension = "filmcard"
+
     enum ExportError: LocalizedError {
         case writeFailed(String)
         var errorDescription: String? {
@@ -49,6 +52,6 @@ enum RecipeExporter {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let base = safe.isEmpty ? "Recipe" : safe
         let day = date.formatted(Date.ISO8601FormatStyle(timeZone: timeZone).year().month().day())
-        return "\(base) \(day).fujirecipe"
+        return "\(base) \(day).\(fileExtension)"
     }
 }

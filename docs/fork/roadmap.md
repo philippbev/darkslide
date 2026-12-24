@@ -9,9 +9,14 @@ Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workf
 Philipp will die App im App Store veröffentlichen und sie vor allem im Alltag mit der X100VI nutzen. Neuer Name: **Filmcard**, Bundle-ID `cloud.bevier.filmcard`. „Darkslide“ entfiel, weil „Darkslide: Camera Import“ schon im App Store steht und Apple fremde Produktnamen verbietet (Guideline 4.1(c)).
 
 1. **Setup:** neuer Name, Bundle-ID, TestFlight-Workflow ([`testflight.md`](testflight.md)).
-2. **Alltagstauglich mit der X100VI:** zweiter Gerätetest (Location Track, Geotagging), Rolls, Darkroom-Layout.
-3. **App-Store-reif:** eigener Dokumenttyp, iCloud-Container oder Version 1 ohne Sync, Datenschutzerklärung, erreichbare Demo-Kamera für die Prüfer, klarer Unterschied zum Original.
+2. **Alltagstauglich mit der X100VI:** zweiter Gerätetest, Rolls, Darkroom-Layout.
+3. **App-Store-reif:** eigener Dokumenttyp, Datenschutzerklärung, erreichbare Demo-Kamera für die Prüfer, klarer Unterschied zum Original. Stand und Prüfhinweise: [`app-store.md`](app-store.md).
 4. **Einreichen:** Texte, Screenshots, Prüfhinweise, rechtliche Angaben.
+
+**Nicht in Version 1 (Philipp, 24.12.2026):**
+- **iCloud-Sync** – vielleicht später per Update (`FeatureFlags.iCloudSyncEnabled`).
+- **Location Track und Geotagging** – die Aufzeichnung war nicht zuverlässig, vielleicht später per Update (`FeatureFlags.locationTrackEnabled`).
+- **Read Recipe** (Rezept aus einem JPEG lesen) – entfernt. Der Leser dahinter (`PhotoRecipeReader`) bleibt, weil Light Table und Entwicklung ihn nutzen.
 
 Ältere Abschnitte unten nennen noch den Namen Darkslide.
 
@@ -95,11 +100,9 @@ Philipp will die App im App Store veröffentlichen und sie vor allem im Alltag m
 - **Name Darkslide:** Im App Store gibt es eine Skateboard-App „DarkSlide“ (andere Kategorie); `darkslide.app` nutzt ein browserbasierter Foto-Editor. Für die persönliche App unkritisch, vor einer Veröffentlichung prüfen.
 
 ## Offen
-- Rolls: Dateiendung beim Teilen (`.fujirecipe` umbenennen?)
 - Suche als eigener Tab (iOS-26-Muster)?
 - Darkroom-Screen: Layout geschrieben (24.12.2026), Freigabe durch Philipp offen
 - Rebranding im Code: Anzeigename, sichtbare Texte, App-Icon und Ladescreen erledigt (PR #10, #11); Stufe A läuft mit Phase 0b. Rest nach Checkliste `docs/fork/rebranding.md`: Dokumenttyp und CloudKit-Container (B), Beispielfotos, Bundle-ID, Projekt-/Target-Namen, Doku (C)
 - **Auf dem iPhone prüfen (Philipp):** neuer Ladescreen statt „Fuji Cookbook“ (hell und dunkel), dunkles Icon (Homescreen ▸ Customize ▸ Dark), eckige Roll-Auswahl auf dem iPad, Darkroom ohne Frame & Fit
-- Aufräumen: `AppIconLegacy.appiconset` löschen, sobald das neue Icon auf dem Gerät bestätigt ist
 - Aufräumen: Warnung `ImplicitStrongCapture` in `PhotoImportModel.swift:199` (bestand schon vor dem Darkslide-Naming)
 - Eigene Lösung für Fehlerberichte und Feedback (nach Phase 0b, Zeitpunkt offen)

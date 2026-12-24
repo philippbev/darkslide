@@ -25,9 +25,18 @@ struct FujiCookbookApp: App {
     /// the store configuration; also bound by the Settings toggle.
     static let iCloudSyncKey = "icloud.sync.enabled"
 
-    /// A silent CloudKit push launches the app with no scene (`UIBackgroundModes` in Info.plist), and
-    /// `applicationState` is `.background` from the first instruction of such a launch; a person
-    /// opening the app starts it `.inactive`.
+    /// Whether this launch opens the CloudKit store. A preference left on by a build that offered
+    /// sync does nothing while the feature is off.
+    ///
+    /// A locally signed Mac build has no App Group and no iCloud entitlement (`SharedContainer`).
+    nonisolated static func wantsCloud(preference: Bool, isAppGroup: Bool,
+                                       syncEnabled: Bool = FeatureFlags.iCloudSyncEnabled) -> Bool {
+        syncEnabled && preference && isAppGroup
+    }
+
+    /// With sync on, a silent CloudKit push launches the app with no scene, and `applicationState` is
+    /// `.background` from the first instruction of such a launch; a person opening the app starts it
+    /// `.inactive`.
     private static var launchContext: SessionTermination.LaunchContext {
         UIApplication.shared.applicationState == .background ? .background : .foreground
     }
@@ -54,8 +63,8 @@ struct FujiCookbookApp: App {
         // the schema and the configuration.
         // The store configuration is fixed when it's created here, so toggling the preference only
         // takes effect on the next launch.
-        // A locally signed Mac build has no App Group and no iCloud entitlement (`SharedContainer`).
-        let wantsCloud = UserDefaults.standard.bool(forKey: Self.iCloudSyncKey) && SharedContainer.isAppGroup
+        let wantsCloud = Self.wantsCloud(preference: UserDefaults.standard.bool(forKey: Self.iCloudSyncKey),
+                                         isAppGroup: SharedContainer.isAppGroup)
         let opened: OpenedStore<ModelContainer>
         do {
             opened = try OpenedStore.open(wantsCloud: wantsCloud) { cloudKit in
@@ -84,7 +93,7 @@ struct FujiCookbookApp: App {
                 .environment(importCoordinator)
                 .environment(ownedCameras)
                 .environment(\.cloudStoreState, cloudStoreState)
-                // Open .fujirecipe / .json files from Files, Mail, Messages, the share sheet.
+                // Open .filmcard / .fujirecipe / .json files from Files, Mail, Messages, the share sheet.
                 .onOpenURL { url in
                     importCoordinator.load(url: url)
                 }

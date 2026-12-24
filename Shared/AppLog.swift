@@ -31,7 +31,7 @@ public enum AppLog {
         case kitchen
         /// SwiftData, decoding, the recipe store.
         case data
-        /// `.fujirecipe` import/export and the file pickers.
+        /// Recipe file import/export and the file pickers.
         case importExport = "import"
 
         /// The logger built for this category in `loggers`, so a log call doesn't build one.

@@ -338,7 +338,7 @@ struct RAFPickerSection: View {
                 photosButton(title: "Choose from Photos…")
                 filesButton
             } else {
-                // One row once files are listed, as Read Recipe's Read Another does.
+                // One row once files are listed.
                 Menu {
                     photosButton(title: "Choose from Photos")
                     filesButton

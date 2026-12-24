@@ -1,12 +1,14 @@
-# Fuji Cookbook — Recipe Import/Export JSON Format
+# Recipe Import/Export JSON Format
 
 The field names below are the exact JSON keys. The models use Swift's default coding
 keys, so JSON keys are the camelCase property names exactly as shown.
 
-Exported files use the `.fujirecipe` extension and are plain, pretty-printed JSON. The
+Filmcard exports files with the `.filmcard` extension (type `cloud.bevier.filmcard.recipe`). It also
+opens `.fujirecipe`, which Fuji Cookbook, Darkslide and Filmcard builds before 24 December 2026
+write. The two differ only in name. Files are plain, pretty-printed JSON. The
 same format is used for three kinds of export — a single recipe, a combined multi-recipe
 file, and a full backup — and the importer accepts all of them. The app names each export after
-its recipe or collection and the local date, such as `Fuji Cookbook Backup 2026-10-15.fujirecipe`;
+its recipe or collection and the local date, such as `Filmcard Backup 2026-12-24.filmcard`;
 the importer ignores the file name.
 
 ## 1. File envelope
@@ -360,4 +362,4 @@ This format is defined in:
 - `Shared/Services/RecipeExportValidation.swift` — export checks
 - `Shared/Services/RecipeImporter.swift` — duplicate resolution, overwrite and chapter restore
 - `Shared/Support/PhotoProcessing.swift` — photo size and thumbnail
-- `FujiCookbook/Services/RecipeExporter.swift` — `.fujirecipe` file writing (single / combined / backup)
+- `FujiCookbook/Services/RecipeExporter.swift` — recipe file writing (single / combined / backup)

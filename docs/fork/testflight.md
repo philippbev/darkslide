@@ -28,7 +28,7 @@ Stand: 24.12.2026. Einmalig nötig, bevor der Workflow [`testflight.yml`](../../
 
 - Die Build-Nummer kommt aus der Laufnummer des Workflows.
 - Die Builds sind nur für interne Tester. Sie lassen sich nicht versehentlich zur Prüfung einreichen.
-- iCloud-Sync geht in diesen Builds nicht. Ob Version 1 Sync bekommt, entscheidet Schritt 3 der Roadmap.
+- iCloud-Sync geht in diesen Builds nicht. Version 1 kommt ohne Sync (Philipp, 24.12.2026), der Schalter ist ausgeblendet.
 
 ## 4. Umzug vom bisherigen Build
 Filmcard hat eine neue Bundle-ID und erscheint deshalb als zweite App mit leerer Bibliothek neben Darkslide.
@@ -37,4 +37,4 @@ Filmcard hat eine neue Bundle-ID und erscheint deshalb als zweite App mit leerer
 2. Filmcard über TestFlight installieren und das Backup in Recipes ▸ Import from File öffnen.
 3. Rezepte, Rolls und Fotos vergleichen. Darkslide erst danach löschen.
 
-Das Backup enthält Rezepte und Rolls, auf Wunsch mit Fotos. Location Tracks, Einstellungen, die Liste bereits importierter Fotos, im Darkroom entwickelte Bilder und Sicherungen der Kamera-Slots ziehen nicht mit um.
+Das Backup enthält Rezepte und Rolls, auf Wunsch mit Fotos. Location Tracks (in Version 1 ausgeblendet), Einstellungen, die Liste bereits importierter Fotos, im Darkroom entwickelte Bilder und Sicherungen der Kamera-Slots ziehen nicht mit um.

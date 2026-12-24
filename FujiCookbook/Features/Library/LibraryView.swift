@@ -328,7 +328,7 @@ struct LibraryView: View {
         ContentUnavailableView {
             Label("No Recipes Yet", systemImage: "tray")
         } description: {
-            Text("Create a recipe, import a .fujirecipe file, or read recipes from your camera. Or start with three recipes and a roll that holds them.")
+            Text("Create a recipe, import a recipe file, or read recipes from your camera. Or start with three recipes and a roll that holds them.")
         } actions: {
             VStack(spacing: DSSpacing.m) {
                 Button("New Recipe") { createRecipe() }

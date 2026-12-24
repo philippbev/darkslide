@@ -52,18 +52,10 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 
-	<!-- Lets iOS deliver CloudKit's silent change notifications, so a library synced on another
-	     device reaches this one while the app is in the background, and lets such a notification
-	     launch the app with no scene for the same purpose. The app shows no notifications and never
-	     asks for notification permission: these pushes carry no content, only Apple's signal that the
-	     user's own iCloud database changed. `SessionTermination` is told which kind of launch it is. -->
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>remote-notification</string>
-		<!-- Keeps a location track recording while the phone is locked during a photo walk.
-		     Only between Start and Stop in Location Track; iOS shows the location indicator. -->
-		<string>location</string>
-	</array>
+	<!-- No UIBackgroundModes: App Review rejects modes an app doesn't use. Two hidden features need one
+	     when they return: `location` for Location Track (`FeatureFlags.locationTrackEnabled`), which
+	     records with the screen locked, and `remote-notification` for iCloud sync
+	     (`FeatureFlags.iCloudSyncEnabled`), whose change notifications are silent pushes. -->
 
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
@@ -84,12 +76,14 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Filmcard connects to your Fujifilm camera over USB to read and write film simulation recipes in your camera's custom slots, and to develop your RAW (RAF) files using the camera's processor. It never modifies the photos on your camera's card.</string>
 
-	<!-- Lets the user save a JPEG developed in the Darkroom into their photo library. -->
+	<!-- Lets the user save a JPEG developed in the Darkroom, or photos imported on the Light Table, into their photo library. -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Filmcard saves the JPEGs it develops from your RAW files into your photo library when you choose to save them.</string>
+	<string>Filmcard adds photos to your photo library when you choose to: the JPEGs your camera develops from your RAW files, and the photos you import from its memory card.</string>
 
 	<!-- Records a location track while the user takes pictures, so imported photos can be placed.
-	     The track stays on the device. -->
+	     The track stays on the device. Location Track is hidden (`FeatureFlags.locationTrackEnabled`), so
+	     nothing asks for this permission; App Store Connect wants the text from any app whose code
+	     references the location API. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Filmcard records where you go while you take pictures, so the photos you import from your camera can show where each was taken. The track stays on this iPhone.</string>
 
@@ -106,16 +100,29 @@
 	<key>UIFileSharingEnabled</key>
 	<true/>
 
-	<!-- Document type registered so .fujirecipe files open in the app from Files, Mail, Messages and the share sheet. -->
+	<!-- Document types registered so recipe files open in the app from Files, Mail, Messages and the share sheet:
+	     .filmcard, and .fujirecipe from the original Fuji Cookbook, Darkslide and earlier builds. -->
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Fuji Recipe</string>
+			<string>Filmcard Recipe</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>cloud.bevier.filmcard.recipe</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Fuji Cookbook Recipe</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>xyz.grovehouse.fujicookbook.recipe</string>
@@ -141,9 +148,35 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
+			<string>cloud.bevier.filmcard.recipe</string>
+			<key>UTTypeDescription</key>
+			<string>Filmcard Recipe</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>filmcard</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/json</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<!-- The original Fuji Cookbook's type, imported because it belongs to that app: two apps on one device
+	     must not both export it. Declared so its files open here without the original installed. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
 			<string>xyz.grovehouse.fujicookbook.recipe</string>
 			<key>UTTypeDescription</key>
-			<string>Fuji Recipe</string>
+			<string>Fuji Cookbook Recipe</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.json</string>

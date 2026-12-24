@@ -19,8 +19,8 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - Tests (keine Hardware nötig), Simulator an die lokal verfügbaren anpassen:
   `xcodebuild test -scheme FujiCookbook -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never`
 - Nach jeder Änderung bauen und die betroffenen Tests laufen lassen; vor einem Merge die ganze Suite.
-- Kamera ohne Hardware: Simulator → Settings ▸ Diagnostics ▸ Show Diagnostic Tools ▸ Connect Demo Camera.
-- Mac (Mac Catalyst, ohne Apple-Team): `scripts/run-mac.sh` baut, signiert lokal mit `Config/LocalMac.entitlements` und startet. Dieser Build hat eine eigene Bibliothek (`SharedContainer`), kein iCloud und keinen USB-Kamerazugriff (`SharedContainer.isLocalMacBuild`). Location Track gibt es am Mac nicht (Tracks entstehen auf dem iPhone unterwegs). Mac-UI-Prüfung: Menüs per `osascript`/System Events, Fenster per `screencapture -l`.
+- Kamera ohne Hardware: Camera-Tab ▸ Connect Demo Camera (ohne Diagnose-Schalter, auch für Apples Prüfer; `DemoEntry`).
+- Mac (Mac Catalyst, ohne Apple-Team): `scripts/run-mac.sh` baut, signiert lokal mit `Config/LocalMac.entitlements` und startet. Dieser Build hat eine eigene Bibliothek (`SharedContainer`), kein iCloud und keinen USB-Kamerazugriff (`SharedContainer.isLocalMacBuild`). Mac-UI-Prüfung: Menüs per `osascript`/System Events, Fenster per `screencapture -l`.
 
 ## Niemals committen
 - `Config/Local.xcconfig` (git-ignored)
@@ -34,6 +34,9 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 
 ## Feature Flags (`FujiCookbook/Support/FeatureFlags.swift`)
 - `reportsEnabled = false`: Filmcard sammelt keine Berichte/kein Feedback. Ausgeblendet: Send Feedback, Teilen und Support-Adresse im Diagnose-Screen, „Report a Problem“-Hinweise in Camera/Darkroom, der Camera Test. Welche View was zeigt, steht zentral in `ReportSurfaces` – Views lesen `ReportSurfaces.current`, nicht das Flag. Der Diagnosebericht bleibt unter Settings lesbar und kopierbar. Wiedereinschalten nur zusammen mit `docs/privacy-policy.md`.
+- `iCloudSyncEnabled = false` und `locationTrackEnabled = false`: nicht in Version 1 (Philipp, 24.12.2026), kommen vielleicht per Update zurück. Ohne Location Track gibt es auch kein Geotagging. Was beim Einschalten sonst noch nötig ist (Hintergrundmodi, Entitlements, Datenschutz), steht am Flag.
+- Dateien: Export als `.filmcard` (`cloud.bevier.filmcard.recipe`), `.fujirecipe` bleibt importierbar (Umzug aus Darkslide).
+- App Store: Stand, Prüfhinweise und Unterschied zum Original in `docs/fork/app-store.md`.
 - Kontakt: `SupportContact.address` = `hello@bevier.cloud`. Datenschutzerklärung: `docs/privacy-policy.md`, in der App auf GitHub verlinkt.
 - `docs/` – Protokoll, Rezeptformat, Kameras, CloudKit, Rebranding
 

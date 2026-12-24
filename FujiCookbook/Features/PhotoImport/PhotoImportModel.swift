@@ -76,7 +76,7 @@ final class PhotoImportModel {
          destination: PhotoImportDestination = .photoLibrary,
          stagingRoot: URL = FileManager.default.temporaryDirectory.appendingPathComponent("photo-import", isDirectory: true),
          clockOffset: TimeInterval = CameraClockOffset.load(),
-         loadTrackPoints: @escaping () -> [GeoPoint] = { LocationTrackStore.standard.allPoints() },
+         loadTrackPoints: @escaping () -> [GeoPoint] = PhotoImportModel.recordedPoints,
          preferences: UserDefaults = .standard,
          makeWriter: @escaping (PhotoImportDestination) -> PhotoImportWriter = { $0.writer }) {
         self.source = source
@@ -89,6 +89,16 @@ final class PhotoImportModel {
         self.loadTrackPoints = loadTrackPoints
         self.preferences = preferences
         self.fileChoice = ImportFileChoice.load(from: preferences)
+    }
+
+    /// The recorded tracks' points, and none while Location Track is hidden: a track left from an
+    /// earlier build must not write positions into photos with no switch on screen to stop it.
+    nonisolated static func recordedPoints() -> [GeoPoint] {
+        recordedPoints(in: .standard, enabled: FeatureFlags.locationTrackEnabled)
+    }
+
+    nonisolated static func recordedPoints(in store: LocationTrackStore, enabled: Bool) -> [GeoPoint] {
+        enabled ? store.allPoints() : []
     }
 
     // MARK: What the screen shows

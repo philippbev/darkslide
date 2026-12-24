@@ -9,7 +9,7 @@ struct CameraView: View {
     @Environment(AppRouter.self) private var router
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var recipes: [Recipe]
 
-    /// Gates the Demo Camera and the property report — see `DiagnosticMode`.
+    /// Gates the property report, the connection log and the extra demo body — see `DiagnosticMode`.
     @AppStorage(DiagnosticMode.key) private var diagnosticMode = false
     /// The camera last read and its slots as read then, for the panel while nothing is connected.
     @AppStorage(CameraSlotSnapshot.storageKey) private var slotSnapshotsJSON = ""
@@ -855,7 +855,7 @@ struct CameraView: View {
             VStack(spacing: 0) {
                 if SharedContainer.isLocalMacBuild {
                     // See `SharedContainer.isLocalMacBuild`: no USB camera in this build.
-                    Text("This Mac build is signed to run locally, so it can't reach a camera over USB. Recipes, rolls and the Darkroom work; the Demo Camera and Demo Card are under the diagnostic tools.")
+                    Text("This Mac build is signed to run locally, so it can't reach a camera over USB. Recipes, rolls and the Darkroom work; the Demo Camera and Demo Card are below.")
                         .font(DSFont.subhead)
                         .foregroundStyle(DSColor.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -875,7 +875,7 @@ struct CameraView: View {
                     }
                 }
                 // Recorded on the walk, so on the phone that goes along: not on the Mac.
-                if !ProcessInfo.processInfo.isMacCatalystApp {
+                if FeatureFlags.locationTrackEnabled, !ProcessInfo.processInfo.isMacCatalystApp {
                     DSSeparator()
                     // Not yet walked on the device (phase 3 test, 2026-11-15): said so until it has.
                     connectRow(title: LocationRecorder.shared.isRecording ? "Location Track (Recording)" : "Location Track",
@@ -884,32 +884,39 @@ struct CameraView: View {
                         showingLocationTrack = true
                     }
                 }
-                if diagnosticMode {
-                    DSSeparator()
-                    connectRow(title: "Light Table (Demo Card)", systemImage: "play.circle") {
-                        photoImport = .demo
-                    }
-                    DSSeparator()
-                    connectRow(title: "Connect Demo Camera", systemImage: "play.circle") {
-                        Task { await camera.connector.connectDemo() }
-                    }
-                    DSSeparator()
-                    // The demo model converts, so the develop step's profile harvest never shows
-                    // on it. This one presents as a GFX100 — read, write, no Kitchen — which is the
-                    // only way to walk that step without owning such a body.
-                    connectRow(title: "Connect Demo as GFX100 (no Darkroom)", systemImage: "play.circle") {
-                        Task { await camera.connector.connectDemo(using: MockCameraTransport(faults: .gfx100WithoutKitchen)) }
+            }
+            .disabled(camera.connector.isConnecting)
+            .opacity(camera.connector.isConnecting ? 0.45 : 1)
+            .dsArchiveFrame()
+            Text("Connect your camera by USB in “USB RAW Conv./Backup Restore” mode — see Connection Help. Importing photos needs “USB Card Reader” mode instead.")
+                .font(DSFont.subhead)
+                .foregroundStyle(DSColor.textSecondary)
+
+            Text("Without a Camera").dsMetaMono(DSColor.textPrimary).accessibilityAddTraits(.isHeader)
+                .padding(.top, DSSpacing.m)
+            VStack(spacing: 0) {
+                let entries = DemoEntry.offered(diagnostics: diagnosticMode)
+                ForEach(entries) { entry in
+                    if entry != entries.first { DSSeparator() }
+                    connectRow(title: entry.title, subtitle: entry.subtitle, systemImage: "play.circle") {
+                        open(entry)
                     }
                 }
             }
             .disabled(camera.connector.isConnecting)
             .opacity(camera.connector.isConnecting ? 0.45 : 1)
             .dsArchiveFrame()
-            Text(diagnosticMode
-                 ? "No Fuji body handy? “Connect Demo Camera” runs the full read/import/push workflow with a simulated camera. For real hardware, connect by USB in “USB RAW Conv./Backup Restore” mode — see Connection Help. Importing photos needs “USB Card Reader” mode instead."
-                 : "Connect your camera by USB in “USB RAW Conv./Backup Restore” mode — see Connection Help. Importing photos needs “USB Card Reader” mode instead.")
-                .font(DSFont.subhead)
-                .foregroundStyle(DSColor.textSecondary)
+        }
+    }
+
+    private func open(_ entry: DemoEntry) {
+        switch entry {
+        case .camera:
+            Task { await camera.connector.connectDemo() }
+        case .card:
+            photoImport = .demo
+        case .gfx100:
+            Task { await camera.connector.connectDemo(using: MockCameraTransport(faults: .gfx100WithoutKitchen)) }
         }
     }
 

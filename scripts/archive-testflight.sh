@@ -12,7 +12,8 @@
 # Without the App Group the app stops at launch, so this signs the app ad hoc with the resolved
 # entitlements. The export replaces that signature.
 #
-# TestFlight builds use the entitlements without iCloud and push: the CloudKit container for this
+# Uses the entitlements without iCloud and push: version 1 has no sync
+# (FeatureFlags.iCloudSyncEnabled), and the CloudKit container for this
 # bundle id has no production schema yet (docs/cloudkit-schema.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."

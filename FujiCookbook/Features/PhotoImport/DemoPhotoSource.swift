@@ -5,8 +5,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// A card with a handful of generated JPEGs over two days, so the import screen and both
-/// destinations can be walked without a camera. Shown beside the Demo Camera while the diagnostic
-/// tools are on.
+/// destinations can be walked without a camera. Shown beside the Demo Camera; see `DemoEntry`.
 @MainActor
 final class DemoPhotoSource: PhotoSource {
     let displayName = "Demo Card"

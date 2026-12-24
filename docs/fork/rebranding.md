@@ -1,6 +1,6 @@
 # Rebranding-Liste
 
-**24.12.2026:** Die App heißt jetzt **Filmcard** (Anzeigename, Berechtigungsdialoge, sichtbare Texte, Dateinamen). Offen bleiben der Dokumenttyp, die Asset-Namen `DarkslideLaunch…` (nur intern) und der Repo-Name.
+**24.12.2026:** Die App heißt jetzt **Filmcard** (Anzeigename, Berechtigungsdialoge, sichtbare Texte, Dateinamen). Offen bleiben die Asset-Namen `DarkslideLaunch…` (nur intern) und der Repo-Name.
 
 Stand: 15.11.2026 (Abhaken nach PR #10/#11 und Stufe A mit PR #13) · Erstfassung 13.11.2026 · Quelle: [`docs/rebranding-a-fork.md`](../rebranding-a-fork.md) und [`TRADEMARKS.md`](../../TRADEMARKS.md), gegen den Stand `923d86e` geprüft.
 
@@ -28,12 +28,10 @@ Tests, die mitziehen müssen: `SupportMailTests`, `ReportSharingTests`.
 
 | Erledigt | Was | Wo | Bedingung |
 |---|---|---|---|
-| ☐ | Exportierter Dokumenttyp `xyz.grovehouse.fujicookbook.recipe` | `FujiCookbook/Info.plist:109` und `:132`, `FujiCookbook/Support/UIKitBridges.swift:14` | Original-App auf demselben Gerät: zwei Apps dürfen denselben Typ nicht beide exportieren |
+| ✅ | Eigener Dokumenttyp `cloud.bevier.filmcard.recipe` mit Endung `.filmcard`; der Typ des Originals ist nur noch importiert, `.fujirecipe` öffnet weiter | `FujiCookbook/Info.plist:109` und `:132`, `FujiCookbook/Support/UIKitBridges.swift:14` | Original-App auf demselben Gerät: zwei Apps dürfen denselben Typ nicht beide exportieren |
 | ✅ | CloudKit-Container, jetzt `iCloud.cloud.bevier.filmcard` (bei Apple noch nicht angelegt) | `FujiCookbook/Support/CloudKitSchemaInitializer.swift:25` | Nur wenn der Fork über iCloud synchronisiert. Laut Roadmap bleibt Sync in Dev-Builds aus; dann entfällt der Punkt. Der Code läuft ohnehin nur in Debug mit `--initialize-cloudkit-schema` |
 
 Test, der mitzieht: `RecipeUTITests`.
-
-Offen dabei: Soll der Fork `.fujirecipe`-Dateien des Originals weiter öffnen können? Dann den Typ des Originals zusätzlich als *importierten* Typ deklarieren, statt ihn nur zu ersetzen.
 
 ## Stufe C – vor einer Verteilung
 
@@ -58,6 +56,6 @@ Tests, die mitziehen müssen: `StarterLibraryTests` (prüft die drei gebündelte
 
 ## Hängt an offenen Entscheidungen
 
-- ~~**Name des Forks**~~ – entschieden: **Darkslide** (15.11.2026). Offen bleibt die neue Dokumenttyp-Kennung in Stufe B.
+- ~~**Name des Forks**~~ – entschieden: **Darkslide** (15.11.2026).
 - ~~**Support-Adresse und Datenschutz-URL**~~ – entschieden: `hello@bevier.cloud`, Berichte vorerst ausgeblendet, eigene Datenschutzerklärung (PR #13).
 - **Repo-Doku** (README, CONTRIBUTING, SECURITY, `.github`) aus Stufe C ist mit PR #13 erledigt; Repo heißt `philippbev/darkslide`.

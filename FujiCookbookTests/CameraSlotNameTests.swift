@@ -98,7 +98,7 @@ final class CameraSlotNameTests: XCTestCase {
     }
 
     func testAnEmDashIsStrippedWithoutLeavingADoubleSpace() {
-        // Exactly what `ReadRecipeView.suggestedName` produces for a RAF import. The em dash goes,
+        // A name saved from a photo by the Read Recipe screen of earlier builds. The em dash goes,
         // the space it sat between does not double up, and the result is one character over the cap
         // — so this also pins that the year gets cut rather than a stray space surviving.
         XCTAssertEqual(CameraSlotName.sanitize("Classic Chrome — Jan 3, 2026"),

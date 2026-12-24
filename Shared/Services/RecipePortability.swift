@@ -73,7 +73,7 @@ enum RecipePortability {
         try makeEncoder().encode(file)
     }
 
-    /// A single recipe as a complete `.fujirecipe` file's bytes.
+    /// A single recipe as a complete recipe file's bytes.
     /// Pass `includePhotos: true` to embed the recipe's sample photos (larger file).
     /// Each export throws `RecipeExportError` rather than write a file import would refuse.
     static func encodeSingle(_ recipe: Recipe, includePhotos: Bool = false,
