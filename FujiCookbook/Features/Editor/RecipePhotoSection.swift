@@ -144,7 +144,7 @@ struct RecipePhotoSection: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             } else {
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(.quaternary)
+                    .fill(DSColor.panel)
                     .frame(width: rowThumbnailSize, height: rowThumbnailSize)
                     .overlay(Image(systemName: "photo").foregroundStyle(DSColor.textSecondary))
             }

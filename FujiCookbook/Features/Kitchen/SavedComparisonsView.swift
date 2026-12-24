@@ -108,7 +108,7 @@ struct SavedComparisonsView: View {
             if let version, let image = ThumbnailCache.thumbnail(uuid: version.uuid, data: version.thumbnailData) {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                RoundedRectangle(cornerRadius: 8).fill(.quaternary)
+                RoundedRectangle(cornerRadius: 8).fill(DSColor.panel)
                     .overlay { Image(systemName: "photo").foregroundStyle(DSColor.textSecondary) }
             }
         }
