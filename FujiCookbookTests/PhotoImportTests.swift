@@ -552,6 +552,32 @@ final class PhotoImportTests: XCTestCase {
         XCTAssertNotNil(thumbnail)
     }
 
+    /// A tile's code names the look of the picture under it, so the two must agree on the demo card.
+    func testDemoPicturesShowTheColorOfTheSimulationTheyAreLabelledWith() async throws {
+        let source = DemoPhotoSource(now: noon)
+        let files = try await source.open(progress: { _ in }, partial: { _ in })
+        for file in files {
+            let named = await source.filmSimulation(for: file)
+            let loaded = await source.thumbnail(for: file)
+            let simulation = try XCTUnwrap(named)
+            let picture = try XCTUnwrap(loaded)
+            // The top left corner is sky, which is drawn in the simulation's color.
+            let corner = try XCTUnwrap(picture.cropping(to: CGRect(x: 0, y: 0, width: 4, height: 4)))
+            var pixel = [UInt8](repeating: 0, count: 4)
+            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                                  space: CGColorSpaceCreateDeviceRGB(),
+                                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.draw(corner, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            context.flush()
+            let fill = simulation.dsStyle.fill.light
+            for (index, shift) in [16, 8, 0].enumerated() {
+                XCTAssertEqual(Int(pixel[index]), Int((fill >> UInt32(shift)) & 0xFF), accuracy: 12,
+                               "\(file.name) \(simulation.dsCode)")
+            }
+            XCTAssertGreaterThan(pixel[..<3].max() ?? 0, 60, "\(file.name) looks like it didn't load")
+        }
+    }
+
     func testDayHeadingsAndSummaryUseSpacesNotDots() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .current

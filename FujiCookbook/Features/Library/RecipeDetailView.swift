@@ -195,6 +195,8 @@ struct RecipeDetailView: View {
                                         }
                                     }
                                     .clipped()
+                                    // The photo outgrows its frame; taps must not (`DSContactSheetTile`).
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(DSPlainPressStyle())
                             .accessibilityLabel("Sample photo \(index + 1)")

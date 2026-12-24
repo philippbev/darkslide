@@ -117,6 +117,8 @@ struct SavedComparisonsView: View {
         }
         .frame(width: size, height: size)
         .clipped()
+        // The photo outgrows its frame; taps must not (`DSContactSheetTile`).
+        .contentShape(Rectangle())
     }
 
     // MARK: Grouping (history mode)

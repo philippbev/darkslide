@@ -19,6 +19,9 @@ struct DSContactSheetTile: View {
                 if let image { image.resizable().scaledToFill() }
             }
             .clipped()
+            // Clipping cuts only what is drawn: without this, a landscape photo also takes the taps
+            // meant for the frames beside it.
+            .contentShape(Rectangle())
             // Dims the photo and the placeholder under it as one. Without the group each is dimmed on
             // its own, and the light placeholder shows through the photo in light mode.
             .compositingGroup()
