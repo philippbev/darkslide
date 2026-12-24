@@ -191,7 +191,10 @@ struct ChosenRecipeRow: View {
             if let badge { BadgeTag(text: badge) }
             if let onRemove {
                 Button(action: onRemove) {
-                    Image(systemName: "minus.circle.fill").foregroundStyle(DSColor.textSecondary)
+                    Image(systemName: "minus.circle.fill")
+                        .foregroundStyle(DSColor.textSecondary)
+                        .frame(width: DSSize.touchTarget, height: DSSize.touchTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove \(name)")
