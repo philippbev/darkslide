@@ -69,13 +69,14 @@ struct ComparisonViewer: View {
 
             captionBar
         }
-        .background(Color.black.ignoresSafeArea())
         .navigationTitle(filename)
         .navigationBarTitleDisplayMode(.inline)
         // A full-screen comparison shouldn't give up its bottom inches to the tab bar, which
         // otherwise sits on top of the caption and clips the last tile.
         .toolbar(.hidden, for: .tabBar)
         .toolbar { toolbarContent }
+        // Inside the sheets below, which keep the system's light or dark mode.
+        .dsPhotoStage()
         .task(id: photo.uuid) { await prepare() }
         .sheet(isPresented: $showDiagnostics) { diagnosticsSheet }
         .photoExportPresentation(share: $shareItem, message: $saveMessage)

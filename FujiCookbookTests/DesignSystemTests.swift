@@ -273,15 +273,33 @@ final class DesignSystemTests: XCTestCase {
                     .environment(\.colorScheme, scheme))
             let tile = try XCTUnwrap(renderer.cgImage)
             // The center carries no label or checkbox, so it shows the photo alone.
-            let center = try XCTUnwrap(tile.cropping(to: CGRect(x: tile.width / 2, y: tile.height / 2,
-                                                                width: 1, height: 1)))
-            var pixel = [UInt8](repeating: 255, count: 4)
-            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8,
-                                                  bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
-                                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-            context.draw(center, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-            XCTAssertLessThan(pixel[0], 5, "\(scheme)")
+            XCTAssertLessThan(try centerRed(of: tile), 5, "\(scheme)")
         }
+    }
+
+    /// The comparison viewer is black in both modes, so its text must be the light one in both.
+    @MainActor
+    func testTextOnThePhotoStageStaysLightInLightMode() throws {
+        for scheme in schemes {
+            let renderer = ImageRenderer(content:
+                DSColor.textPrimary
+                    .frame(width: 20, height: 20)
+                    .dsPhotoStage()
+                    .environment(\.colorScheme, scheme))
+            XCTAssertGreaterThan(try centerRed(of: XCTUnwrap(renderer.cgImage)), 200, "\(scheme)")
+        }
+    }
+
+    /// The red value, 0 to 255, of an image's center pixel. Enough to tell light from dark in a gray.
+    private func centerRed(of image: CGImage) throws -> UInt8 {
+        let center = try XCTUnwrap(image.cropping(to: CGRect(x: image.width / 2, y: image.height / 2,
+                                                             width: 1, height: 1)))
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8,
+                                              bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.draw(center, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return pixel[0]
     }
 
     func testRadiiAndLinesMatchTheSpecification() {

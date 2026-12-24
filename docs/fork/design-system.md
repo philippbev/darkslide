@@ -137,7 +137,7 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 5. **Rolls** – Liste: je Roll eine Archivkarte mit Name und Zähler (3/7), sieben kleinen Plätzen mit LED und den Rezeptnamen. Detail: Large Title + Zähler, SlotKey-Raster C1–C7, Archivkarte des gewählten Platzes mit den Text-Tasten „Replace…“, „Swap…“, „Remove“, FloatingActionBar „Load Roll onto Camera“ + Teilen. Ein Tipp auf einen leeren Platz öffnet die Rezeptauswahl.
 6. **Darkroom** – Large Title, DataFieldRow (CAMERA mit LED | RESULTS n), darunter zwei Archivrahmen mit Zeilen wie RecipeRow: Symbolspalte 52 pt auf `panel`, Name, eine Zeile Zweck. „Develop“ (Develop, Test Strips, Recent Results) und „No Camera Needed“ (Read Recipe); nebeneinander, sobald zwei Rahmen à 320 pt passen (iPad, iPhone Duo aufgeklappt, iPhone quer).
    - **Develop** und **Test Strips** – nummerierte Schritte 1 „RAW Files“ und 2 „Recipe(s)“, gewählte Rezepte mit Kürzel-Fläche, Hinweise unter „Good to Know“. Entwickelt wird über die FloatingActionBar: Die Statuszeile nennt den nächsten Schritt oder den Auftrag („X100VI   2 files   Full size“), ohne Kamera wird die Taste zu „Connect Camera“.
-   - **Recent Results** – je Lauf ein Abschnitt, die Vorschaubilder als Filmstreifen auf `filmEdge`.
+   - **Recent Results** – je Lauf ein Abschnitt, die Vorschaubilder als Filmstreifen auf `filmEdge`. Der Bildvergleich dahinter steht in Hell und Dunkel auf Schwarz (`dsPhotoStage()`), Text und Leiste immer in der dunklen Variante.
    - **Read Recipe** – gelesenes Rezept als Archivkarte mit Foto und Simulationsfläche, Treffer im Archivrahmen.
 
 ## App-Icon (v2.7, fertig)
