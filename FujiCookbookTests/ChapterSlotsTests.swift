@@ -105,6 +105,31 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertEqual(simAfter, simBefore)
     }
 
+    // MARK: Editing a stored roll
+
+    func testAnEditThatChangesNothingDoesNotCountAsOne() {
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
+        chapter.updatedAt = .distantPast
+        chapter.editSlots { $0[2] = self.a }
+        chapter.rename(to: "  Gaps ")
+        chapter.rename(to: "   ")
+        XCTAssertEqual(chapter.name, "Gaps")
+        XCTAssertEqual(chapter.updatedAt, .distantPast)
+    }
+
+    func testEditsReachTheRollAndItsDate() {
+        let chapter = Chapter(name: "Gaps", slots: ChapterSlots([2: a]))
+        chapter.updatedAt = .distantPast
+        chapter.editSlots { $0[5] = self.b }
+        XCTAssertEqual(chapter.slots, ChapterSlots([2: a, 5: b]))
+        XCTAssertGreaterThan(chapter.updatedAt, .distantPast)
+
+        chapter.updatedAt = .distantPast
+        chapter.rename(to: " Winter ")
+        XCTAssertEqual(chapter.name, "Winter")
+        XCTAssertGreaterThan(chapter.updatedAt, .distantPast)
+    }
+
     // MARK: What the screens say
 
     func testSummaryCountsAndNamesInSlotOrder() {

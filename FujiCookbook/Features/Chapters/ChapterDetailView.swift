@@ -8,19 +8,14 @@ import SwiftData
 /// Loading reuses the standard safe-write flow (`PushView`) with the chapter's places pre-filled.
 struct ChapterDetailView: View {
     @Bindable var chapter: Chapter
+    /// Presented by the Rolls screen (`rollDetailPresentations`), so a fold doesn't end it.
+    @Binding var state: RollDetailState
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(CameraServices.self) private var camera
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var allRecipes: [Recipe]
 
-    /// The place the card shows; nil until the user picks one (`RollSummary.selection`).
-    @State private var chosenSlot: Int?
-    /// The place the open recipe picker fills.
-    @State private var pickerTarget: Identified<Int>?
-    @State private var showingRename = false
-    @State private var newName = ""
-    @State private var showingPush = false
     @State private var showingDeleteConfirm = false
     @State private var showingShareOptions = false
     @State private var shareItem: ShareItem?
@@ -32,18 +27,12 @@ struct ChapterDetailView: View {
 
     private func recipe(for id: UUID) -> Recipe? { allRecipes.first { $0.uuid == id } }
 
-    private var selectedSlot: Int { RollSummary.selection(chosenSlot, in: chapter.slots) }
+    private var selectedSlot: Int { RollSummary.selection(state.chosenSlot, in: chapter.slots) }
 
     private var canPush: Bool { camera.slotWriter.canPush }
 
     /// The recipes a push writes and a shared file carries: the places that still have a recipe.
     private var loadableRecipes: [Recipe] { chapter.slots.recipeUUIDs.compactMap(recipe(for:)) }
-
-    /// Recipes not already in this roll, offered by the picker.
-    private var availableRecipes: [Recipe] {
-        let used = Set(chapter.recipeUUIDs)
-        return allRecipes.filter { !used.contains($0.uuid) }
-    }
 
     /// The camera this chapter's slots are measured against: the connected one when it can be pushed
     /// to, else the last one that could. Nil when there is no such camera, or while a connected body
@@ -95,8 +84,8 @@ struct ChapterDetailView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button {
-                        newName = chapter.name
-                        showingRename = true
+                        state.newName = chapter.name
+                        state.showingRename = true
                     } label: { Label("Rename…", systemImage: "pencil") }
                     Divider()
                     Button(role: .destructive) { showingDeleteConfirm = true } label: {
@@ -107,27 +96,7 @@ struct ChapterDetailView: View {
                 }
             }
         }
-        .sheet(item: $pickerTarget) { target in
-            RecipePickerSheet(title: "Recipe for C\(target.value)",
-                              choices: availableRecipes.map(RecipeChoice.init),
-                              mode: .single,
-                              emptyMessage: allRecipes.isEmpty ? "Your library has no recipes yet."
-                                                               : "Every recipe is already in this roll.") { picked in
-                guard case .library(let uuid)? = picked.first else { return }
-                edit { $0[target.value] = uuid }
-            }
-        }
-        .sheet(isPresented: $showingPush) {
-            NavigationStack {
-                PushView(preselectedRecipe: nil, preassignedSlots: chapter.slotAssignments)
-            }
-        }
         .sheet(item: $shareItem) { ShareSheet(items: $0.urls) }
-        .alert("Rename Roll", isPresented: $showingRename) {
-            TextField("Roll Name", text: $newName)
-            Button("Cancel", role: .cancel) {}
-            Button("Rename") { rename() }
-        }
         .confirmationDialog("Share Roll", isPresented: $showingShareOptions, titleVisibility: .visible) {
             Button("Include Sample Photos") { share(includePhotos: true) }
             Button("Recipes Only") { share(includePhotos: false) }
@@ -173,8 +142,8 @@ struct ChapterDetailView: View {
                           name: slots[slot].map { recipe(for: $0)?.name ?? RollSummary.missingRecipe },
                           isOccupied: slots[slot] != nil,
                           isSelected: slot == selectedSlot) {
-                    chosenSlot = slot
-                    if slots[slot] == nil { pickerTarget = Identified(value: slot) }
+                    state.chosenSlot = slot
+                    if slots[slot] == nil { state.pickerTarget = Identified(value: slot) }
                 }
             }
         }
@@ -211,16 +180,16 @@ struct ChapterDetailView: View {
 
     private func slotActions(_ slot: Int, isFilled: Bool) -> some View {
         DSFlowLayout {
-            Button(isFilled ? "Replace…" : "Choose Recipe…") { pickerTarget = Identified(value: slot) }
+            Button(isFilled ? "Replace…" : "Choose Recipe…") { state.pickerTarget = Identified(value: slot) }
                 .buttonStyle(.dsTextKey())
                 .frame(minHeight: DSSize.touchTarget)
             if isFilled {
                 Menu {
                     ForEach(ChapterSlots.range.filter { $0 != slot }, id: \.self) { other in
                         Button(swapLabel(other)) {
-                            edit { $0.swap(slot, other) }
+                            chapter.editSlots { $0.swap(slot, other) }
                             // The card follows the recipe to its new place.
-                            chosenSlot = other
+                            state.chosenSlot = other
                         }
                     }
                 } label: {
@@ -232,8 +201,8 @@ struct ChapterDetailView: View {
                 .accessibilityLabel("Swap C\(slot) with another slot")
                 // The role alone colors it: the recipe stays in the library, so it doesn't ask.
                 Button("Remove", role: .destructive) {
-                    edit { $0[slot] = nil }
-                    chosenSlot = slot
+                    chapter.editSlots { $0[slot] = nil }
+                    state.chosenSlot = slot
                 }
                 .buttonStyle(.dsTextKey())
                 .frame(minHeight: DSSize.touchTarget)
@@ -248,21 +217,6 @@ struct ChapterDetailView: View {
         return "C\(slot)   \(name ?? "Empty")"
     }
 
-    private func edit(_ change: (inout ChapterSlots) -> Void) {
-        var slots = chapter.slots
-        change(&slots)
-        guard slots != chapter.slots else { return }
-        chapter.slots = slots
-        chapter.touch()
-    }
-
-    private func rename() {
-        let name = newName.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty, name != chapter.name else { return }
-        chapter.name = name
-        chapter.touch()
-    }
-
     // MARK: Actions
 
     private var actionBar: some View {
@@ -270,7 +224,7 @@ struct ChapterDetailView: View {
                       emptyNote: loadableRecipes.isEmpty ? "Tap a slot to add a recipe" : nil,
                       canShare: !loadableRecipes.isEmpty,
                       onShare: initiateShare,
-                      onLoad: { showingPush = true })
+                      onLoad: { state.showingLoad = true })
     }
 
     /// Ask whether to embed photos when a recipe in the chapter has any; otherwise export straight

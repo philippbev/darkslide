@@ -13,6 +13,7 @@ struct ChaptersListView: View {
     @State private var newRollName = ""
     @State private var selection: PersistentIdentifier?
     @State private var compactColumn: NavigationSplitViewColumn = .sidebar
+    @State private var detailState = RollDetailState()
 
     /// Whether the list and the detail are side by side, so the list marks the open roll.
     private var isSplit: Bool { horizontalSizeClass == .regular }
@@ -28,6 +29,7 @@ struct ChaptersListView: View {
         } detail: {
             detailColumn
         }
+        .rollDetailPresentations(for: selectedChapter, state: $detailState)
     }
 
     private var selectedChapter: Chapter? {
@@ -35,6 +37,8 @@ struct ChaptersListView: View {
     }
 
     private func open(_ chapter: Chapter) {
+        // Per roll, so the place chosen in one roll isn't the one shown in the next.
+        if selection != chapter.persistentModelID { detailState = RollDetailState() }
         selection = chapter.persistentModelID
         compactColumn = .detail
     }
@@ -42,8 +46,7 @@ struct ChaptersListView: View {
     @ViewBuilder
     private var detailColumn: some View {
         if let chapter = selectedChapter {
-            // Per roll, so the place chosen in one roll isn't the one shown in the next.
-            NavigationStack { ChapterDetailView(chapter: chapter) }
+            NavigationStack { ChapterDetailView(chapter: chapter, state: $detailState) }
                 .id(chapter.persistentModelID)
         } else {
             ContentUnavailableView {
@@ -99,6 +102,8 @@ struct ChaptersListView: View {
                         Button(role: .destructive) { modelContext.delete(chapter) } label: {
                             Label("Delete", systemImage: "trash")
                         }
+                        // The split view's signal tint would otherwise win over the role's red.
+                        .tint(.red)
                     }
             }
         }

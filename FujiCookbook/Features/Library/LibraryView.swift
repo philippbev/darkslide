@@ -38,6 +38,7 @@ struct LibraryView: View {
     @FocusState private var searchFocused: Bool
 
     @State private var editTarget: Identified<Recipe>?
+    @State private var detailSheets = RecipeDetailSheets()
     @State private var showingImporter = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
@@ -85,7 +86,7 @@ struct LibraryView: View {
     @ViewBuilder
     private var detailColumn: some View {
         if let recipe = selectedRecipe {
-            NavigationStack { RecipeDetailView(recipe: recipe) }
+            NavigationStack { RecipeDetailView(recipe: recipe, sheets: $detailSheets) }
         } else {
             ContentUnavailableView {
                 Label("Select a Recipe", systemImage: "book.pages")
@@ -124,6 +125,7 @@ struct LibraryView: View {
                 RecipeEditorView(recipe: target.value, isNew: true)
             }
         }
+        .recipeDetailSheets($detailSheets)
         .sheet(isPresented: $showingImporter) {
             DocumentPicker { urls in
                 for url in urls { importCoordinator.load(url: url) }

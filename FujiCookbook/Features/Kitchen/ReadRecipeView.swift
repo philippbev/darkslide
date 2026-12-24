@@ -33,6 +33,7 @@ struct ReadRecipeView: View {
     @State private var showFilePicker = false
     @State private var pickerSelection: [PhotosPickerItem] = []
     @State private var editTarget: Identified<Recipe>?
+    @State private var detailSheets = RecipeDetailSheets()
     @State private var pickError: String?
 
     var body: some View {
@@ -83,6 +84,7 @@ struct ReadRecipeView: View {
         .sheet(item: $editTarget) { target in
             NavigationStack { RecipeEditorView(recipe: target.value, isNew: true) }
         }
+        .recipeDetailSheets($detailSheets)
         .alert("Couldn't Open Photo", isPresented: Binding(isPresent: $pickError)) {
             Button("OK", role: .cancel) {}
         } message: { Text(pickError ?? "") }
@@ -401,7 +403,7 @@ struct ReadRecipeView: View {
             // as the label adds iOS's own disclosure chevron alongside the one drawn above — see
             // the same trick in `LibraryView.recipeCard`.
             .overlay {
-                NavigationLink { RecipeDetailView(recipe: best.recipe) } label: { EmptyView() }
+                NavigationLink { RecipeDetailView(recipe: best.recipe, sheets: $detailSheets) } label: { EmptyView() }
                     .opacity(0)
             }
 

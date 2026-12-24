@@ -58,6 +58,23 @@ extension Chapter {
         }
     }
 
+    /// Applies `change` to the places, and counts as an edit only when one of them differs after it.
+    func editSlots(_ change: (inout ChapterSlots) -> Void) {
+        var edited = slots
+        change(&edited)
+        guard edited != slots else { return }
+        slots = edited
+        touch()
+    }
+
+    /// Takes the name as typed into a field; blank keeps the old one.
+    func rename(to typed: String) {
+        let trimmed = typed.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty, trimmed != name else { return }
+        name = trimmed
+        touch()
+    }
+
     /// slot index (1-based) → recipe uuid, for handing straight to the push flow. Empty places
     /// aren't in it, so a push leaves those slots alone.
     var slotAssignments: [Int: UUID] { slots.assignments }

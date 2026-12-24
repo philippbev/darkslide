@@ -6,16 +6,16 @@ import UIKit
 /// slot name, which cameras run it — with its actions in a floating bar.
 struct RecipeDetailView: View {
     @Bindable var recipe: Recipe
+    /// The editor and the load, presented by the screen around this one (`RecipeDetailSheets`).
+    @Binding var sheets: RecipeDetailSheets
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(CameraServices.self) private var camera
 
-    @State private var showingEditor = false
     @State private var showingDeleteConfirm = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
     @State private var exportRunner = RecipeExportRunner()
-    @State private var showingPush = false
     @State private var viewerIndex: Int?
     @State private var showingExportOptions = false
     @State private var showingCompare = false
@@ -68,7 +68,7 @@ struct RecipeDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button { showingEditor = true } label: { Label("Edit", systemImage: "pencil") }
+                    Button { sheets.editing = Identified(value: recipe) } label: { Label("Edit", systemImage: "pencil") }
                     Button { duplicate() } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
                     // "Compare Settings", not "Compare": the Kitchen already offers to compare
                     // recipes, and means the developed images. This is the parameters.
@@ -88,13 +88,7 @@ struct RecipeDetailView: View {
         .navigationDestination(isPresented: $showingCompare) {
             RecipeCompareView(recipeA: recipe)
         }
-        .sheet(isPresented: $showingEditor) {
-            NavigationStack { RecipeEditorView(recipe: recipe, isNew: false) }
-        }
         .sheet(item: $shareItem) { ShareSheet(items: $0.urls) }
-        .sheet(isPresented: $showingPush) {
-            NavigationStack { PushView(preselectedRecipe: recipe) }
-        }
         .fullScreenCover(isPresented: Binding(isPresent: $viewerIndex)) {
             PhotoViewerView(photos: recipe.sortedPhotos, selection: viewerIndex ?? 0)
         }
@@ -224,7 +218,8 @@ struct RecipeDetailView: View {
 
     /// The screen's primary action, always shown (`LoadActionBar`).
     private var actionBar: some View {
-        LoadActionBar(title: "Load onto Camera", onShare: initiateShare, onLoad: { showingPush = true })
+        LoadActionBar(title: "Load onto Camera", onShare: initiateShare,
+                      onLoad: { sheets.loading = Identified(value: recipe) })
     }
 
     private func duplicate() {
