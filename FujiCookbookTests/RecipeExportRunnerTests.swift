@@ -66,10 +66,10 @@ final class RecipeExportRunnerTests: XCTestCase {
     func testTheFileNameEndsWithTheLocalDate() throws {
         let noon = try XCTUnwrap(Calendar.current.date(from: DateComponents(year: 2026, month: 10, day: 5, hour: 12)))
         XCTAssertEqual(RecipeExporter.fileName(for: "Filmcard Backup", on: noon),
-                       "Filmcard Backup 2026-10-05.fujirecipe")
+                       "Filmcard Backup 2026-10-05.filmcard")
         XCTAssertEqual(RecipeExporter.fileName(for: "Harbour: Light/2", on: noon),
-                       "Harbour- Light-2 2026-10-05.fujirecipe", "unsafe characters still become dashes")
-        XCTAssertEqual(RecipeExporter.fileName(for: "  ", on: noon), "Recipe 2026-10-05.fujirecipe")
+                       "Harbour- Light-2 2026-10-05.filmcard", "unsafe characters still become dashes")
+        XCTAssertEqual(RecipeExporter.fileName(for: "  ", on: noon), "Recipe 2026-10-05.filmcard")
     }
 
     func testTheDateIsTheDayWhereTheUserIsNotUTC() throws {
@@ -82,7 +82,7 @@ final class RecipeExportRunnerTests: XCTestCase {
         XCTAssertEqual(lateEvening.formatted(Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day()),
                        "2026-10-06", "precondition: in UTC it is already the next day")
         XCTAssertTrue(RecipeExporter.fileName(for: "Backup", on: lateEvening, in: losAngeles)
-            .hasSuffix("2026-10-05.fujirecipe"))
+            .hasSuffix("2026-10-05.filmcard"))
     }
 
     // MARK: The runner
@@ -102,7 +102,7 @@ final class RecipeExportRunnerTests: XCTestCase {
         XCTAssertNil(runner.progress)
         let url = try XCTUnwrap(outcome).get()
         XCTAssertTrue(url.lastPathComponent.hasPrefix("Runner Test 20"), url.lastPathComponent)
-        XCTAssertTrue(url.lastPathComponent.hasSuffix(".fujirecipe"), url.lastPathComponent)
+        XCTAssertTrue(url.lastPathComponent.hasSuffix(".filmcard"), url.lastPathComponent)
         let prepared = try RecipeImportPreparation.prepare(.file(url))
         XCTAssertEqual(prepared.recipes.map(\.recipe.name), exported.map(\.name))
         XCTAssertEqual(prepared.recipes.map { $0.photos?.count }, [1, 1])

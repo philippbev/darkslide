@@ -13,7 +13,7 @@ struct DesignSystemGallery: View {
 
     private let chapters = ["All", "Street", "Portrait", "Travel", "Black & White"]
     private let slots: [(slot: String, name: String?)] = [
-        ("C1", "Kodachrome"), ("C2", "Tri-X"), ("C3", "Lua de Mel"), ("C4", nil),
+        ("C1", "Kodachrome"), ("C2", "Tri-X"), ("C3", "Late Light"), ("C4", nil),
         ("C5", "Portra 400"), ("C6", nil), ("C7", "Velvia 50")
     ]
 
@@ -261,7 +261,7 @@ struct DesignSystemGallery: View {
                                              DSDataField(label: "Roll", value: "Street"),
                                              DSDataField(label: "Created", value: "2026-11-14")])
                     DSRule()
-                    DSArchiveTitle(title: "Lua de Mel", description: "Warm and soft, for late light.")
+                    DSArchiveTitle(title: "Late Light", description: "Warm and soft, for late light.")
                     DSSimulationBand(simulation: .classicNeg)
                     DSDataSheet(fields: [DSDataField(label: "Dynamic Range", value: "DR400"),
                                          DSDataField(label: "Grain", value: "Weak Small"),
@@ -360,7 +360,7 @@ struct DesignSystemGallery: View {
     private static let sampleRecipes = [
         SampleRecipe(number: "034", name: "Kodachrome 64", simulation: .classicChrome,
                      meta: "Classic Chrome   Grain Weak", slot: "C1"),
-        SampleRecipe(number: "035", name: "Lua de Mel", simulation: .classicNeg,
+        SampleRecipe(number: "035", name: "Late Light", simulation: .classicNeg,
                      meta: "Classic Neg.   DR400", slot: "C3"),
         SampleRecipe(number: "036", name: "Tri-X 400 with a deliberately long name", simulation: .acrosYe,
                      meta: "ACROS + Ye Filter   Grain Strong", slot: "C4"),

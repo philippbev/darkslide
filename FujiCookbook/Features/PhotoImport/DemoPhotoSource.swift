@@ -5,8 +5,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// A card with a handful of generated JPEGs over two days, so the import screen and both
-/// destinations can be walked without a camera. Shown beside the Demo Camera while the diagnostic
-/// tools are on.
+/// destinations can be walked without a camera. Shown beside the Demo Camera; see `DemoEntry`.
 @MainActor
 final class DemoPhotoSource: PhotoSource {
     let displayName = "Demo Card"
@@ -29,7 +28,7 @@ final class DemoPhotoSource: PhotoSource {
             // Six frames yesterday afternoon, three this morning.
             let day = index < 6 ? calendar.date(byAdding: .day, value: -1, to: today) ?? today : today
             let date = day.addingTimeInterval(TimeInterval((index < 6 ? 15 : 9) * 3600 + index * 420))
-            let name = String(format: "DSCF%04d.JPG", 1284 + index)
+            let name = String(format: "DSCF%04d.JPG", Self.firstNumber + index)
             let data = Self.jpeg(index: index, date: date)
             guard let file = ImportFile(id: name, name: name, folder: "DCIM/100_FUJI",
                                         byteSize: Int64(data.count), captureDate: date) else { continue }
@@ -47,13 +46,17 @@ final class DemoPhotoSource: PhotoSource {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
-    /// The demo's JPEGs carry no MakerNote, so the demo names a simulation by frame: enough to
-    /// see the tiles' codes without a camera.
+    /// The simulation each frame is drawn in and labelled with. No black and white one: its fill is
+    /// plain black, which looks like a picture that didn't load.
+    private static let simulations: [FilmSimulation] = [.classicChrome, .velvia, .astia, .classicNeg, .eterna,
+                                                        .realaAce, .nostalgicNeg, .provia, .proNegHi]
+    private static let firstNumber = 1284
+
+    /// The demo's JPEGs carry no MakerNote, so the demo names the simulation it drew the frame in.
     func filmSimulation(for file: ImportFile) async -> FilmSimulation? {
         guard pictures[file.id] != nil else { return nil }
-        let stems = [FilmSimulation.classicChrome, .acros, .velvia, .classicNeg, .eterna, .provia]
-        let number = Int(file.name.filter(\.isNumber)) ?? 0
-        return stems[number % stems.count]
+        guard let number = Int(file.name.filter(\.isNumber)), number >= Self.firstNumber else { return nil }
+        return Self.simulations[(number - Self.firstNumber) % Self.simulations.count]
     }
 
     func download(_ file: ImportFile, to directory: URL) async throws -> URL {
@@ -76,8 +79,6 @@ final class DemoPhotoSource: PhotoSource {
     /// A plain picture, different for each frame, with a capture date in its EXIF so the photo
     /// library files it on the day the card says.
     private static func jpeg(index: Int, date: Date) -> Data {
-        let simulations: [FilmSimulation] = [.classicChrome, .velvia, .astia, .classicNeg, .eterna,
-                                             .realaAce, .nostalgicNeg, .provia, .acros]
         // The simulation's color as the sky, a darker ground under it and a pale sun, so the frames
         // differ at a glance.
         let fill = simulations[index % simulations.count].dsStyle.fill.light

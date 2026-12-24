@@ -15,8 +15,6 @@ struct PushView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var recipes: [Recipe]
 
-    /// Gates the Demo Camera shortcut in the empty state — see `DiagnosticMode`.
-    @AppStorage(DiagnosticMode.key) private var diagnosticMode = false
 
     /// slot index → assigned recipe uuid (nil = leave slot unchanged).
     @State private var assignments: [Int: UUID] = [:]
@@ -86,14 +84,10 @@ struct PushView: View {
         ContentUnavailableView {
             Label("No Camera Connected", systemImage: "cable.connector.slash")
         } description: {
-            Text(diagnosticMode
-                 ? "Connect a camera on the Camera tab to push recipes. You can try the Demo Camera with no hardware."
-                 : "Connect a camera on the Camera tab to push recipes.")
+            Text("Connect a camera on the Camera tab to push recipes, or try it on the Demo Camera with no hardware.")
         } actions: {
-            if diagnosticMode {
-                Button("Connect Demo Camera") { Task { await camera.connector.connectDemo() } }
-                    .dsProminent()
-            }
+            Button("Connect Demo Camera") { Task { await camera.connector.connectDemo() } }
+                .dsProminent()
         }
     }
 

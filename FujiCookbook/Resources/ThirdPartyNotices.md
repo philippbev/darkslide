@@ -1,17 +1,16 @@
 # Acknowledgments
 
-Fuji Cookbook is created and maintained by Zachary Grimshaw and is open source. Its source code,
-documentation and sample recipe data are licensed under the Apache License, Version 2.0, reproduced
-below with the project's notice. The source is at
+Filmcard is based on Fuji Cookbook, created by Zachary Grimshaw and open source under the Apache
+License, Version 2.0, reproduced below with the project's notice. The original source is at
 <https://github.com/zgrimz/fuji-cookbook>.
 
-The App Store version is published by Grove House Studio LLC, which builds it from that source under
-the same license and is responsible for the published app's privacy policy and support.
+Filmcard is a modified version, made and published by Philipp Bevier, who is responsible for its
+privacy policy and support. The authors of Fuji Cookbook and Grove House Studio LLC, which publishes
+the original on the App Store, have no part in it and don't endorse it. The source of Filmcard, with
+the history of every change, is at <https://github.com/philippbev/filmcard>.
 
-The Fuji Cookbook name, the app's icon and artwork, and the sample photos in the Lua de Mel recipe
-are not covered by that license. They belong to Zachary Grimshaw; Grove House Studio uses the name,
-icon, artwork and photos on the App Store with permission. Their terms are at
-<https://github.com/zgrimz/fuji-cookbook/blob/main/TRADEMARKS.md>.
+The Fuji Cookbook name, icon, artwork and sample photos belong to Zachary Grimshaw and are not used
+in Filmcard.
 
 Your use of the app from the App Store is governed by Apple's standard Licensed Application End User
 License Agreement, linked from Settings ▸ About.
@@ -20,7 +19,7 @@ License Agreement, linked from Settings ▸ About.
 
 ## Built on the Fujifilm PTP reference
 
-Fujifilm doesn't document how its cameras talk to a computer over USB. Everything Fuji Cookbook does
+Fujifilm doesn't document how its cameras talk to a computer over USB. Everything Filmcard does
 with a camera, from reading and writing custom-setting banks to converting RAW files in the camera,
 is built on the Fujifilm PTP reference: an open record of that protocol, in which every detailed
 claim says where it came from. So is reading the recipe a photo was taken with, which the reference
@@ -270,6 +269,6 @@ Apache License; see TRADEMARKS.md.
 
 ---
 
-Fuji Cookbook is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. FUJIFILM
+Filmcard is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. FUJIFILM
 and the camera model names referenced in this software are trademarks of their respective owners,
 used only to identify the hardware the software interoperates with.

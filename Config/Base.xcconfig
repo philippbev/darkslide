@@ -11,7 +11,7 @@
 DEVELOPMENT_TEAM =
 
 // The version the app ships with, kept here rather than in per-target settings.
-MARKETING_VERSION = 1.1
+MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 17
 APP_IDENTIFIER_BASE = cloud.bevier.filmcard
 APP_GROUP_IDENTIFIER = group.$(APP_IDENTIFIER_BASE)

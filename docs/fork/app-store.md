@@ -1,0 +1,58 @@
+# Filmcard im App Store
+
+Stand: 24.12.2026. Was Apple prüft, was dafür erledigt ist und was noch fehlt. Regeln: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).
+
+## Stand
+
+| Erledigt | Punkt | Apples Regel |
+|---|---|---|
+| ✅ | Eigener Name, eigenes Icon, eigene Bundle-ID; das alte Icon des Originals ist aus dem Projekt gelöscht | 4.1(c) |
+| ✅ | Eigener Dokumenttyp `.filmcard`; `.fujirecipe` lässt sich weiter öffnen | – |
+| ✅ | Demo-Kamera und Demo-Karte stehen offen auf dem Camera-Tab | 2.1(a) |
+| ✅ | Keine Hintergrundmodi, keine Standortabfrage, kein Sync-Schalter ohne Funktion | 2.5.4 |
+| ✅ | Datenschutzerklärung 1.3, in der App verlinkt; Privacy Manifest „keine Daten erhoben“ | 5.1.1(i) |
+| ✅ | Danksagungen sprechen für Filmcard und nennen das Original | Apache 2.0 |
+| ☐ | Gerätetest mit der X100VI ohne Abstürze | 2.1(a) |
+| ✅ | Markensuche durch Philipp (24.12.2026): beim EUIPO kein Treffer, beim DPMA keine aktive Marke „Filmcard“ | 5.2.1 |
+| ☐ | Beschreibung, Screenshots, Support-URL (Schritt 4) | 2.3 |
+| ☐ | Beispieldateien und Kameravideo für die Prüfer (siehe unten) | 2.1(a) |
+
+## Unterschied zum Original
+
+Das Original „The Fuji Cookbook“ (Grove House Studio) steht kostenlos im App Store. Regel 4.1(a) lehnt Apps ab, die eine andere nur leicht verändern, Regel 4.3(b) Apps, die sich von vorhandenen nicht unterscheiden. **Das ist das größte Risiko bei der Prüfung.** Die Beschreibung stellt deshalb voran, was nur Filmcard hat, und die Screenshots zeigen genau das:
+
+1. **Light Table:** Fotos von der Speicherkarte über USB importieren, nach Tagen, mit Filmsimulation je Bild, nur neue Bilder, RAF oder JPEG, in Fotos oder einen Ordner.
+2. **Rolls:** sieben feste Plätze C1–C7, leere erlaubt, als Ganzes auf die Kamera ladbar.
+3. **Eigene Gestaltung:** Archivkarten mit fortlaufender Nummer, Camera-Tab als Instrument, Darkroom.
+4. **iPhone Duo:** ein Layout, das das Klappen übersteht.
+
+Location Track und Geotagging wären der deutlichste Unterschied gewesen und fehlen in Version 1. Umso wichtiger ist der Light Table.
+
+Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifilm“ und Kameranamen stehen nur in der Beschreibung, um die Kompatibilität zu nennen, mit dem Hinweis, dass keine Verbindung zu Fujifilm besteht.
+
+## Prüfhinweise für App Review (Entwurf, Englisch)
+
+> Filmcard works with Fujifilm X and GFX cameras over USB-C. No account is needed, and you can review it without a camera:
+>
+> 1. **Recipes tab:** a new library offers three starter recipes and a roll.
+> 2. **Camera tab ▸ Connect Demo Camera:** a simulated camera inside the app. It runs the same reading, writing and read-back code as a real one. Pick a slot (C1–C7), load a recipe into it, then use Undo Last Push.
+> 3. **Rolls tab:** open a roll and load it onto the Demo Camera. All its slots are written in one go.
+> 4. **Darkroom tab ▸ Develop**, with the Demo Camera connected: choose the attached RAF file and a recipe. A real camera develops the photo with its own processor. The Demo Camera returns a drawn placeholder image labelled with the settings.
+> 5. **Disconnect, then Camera tab ▸ Light Table (Demo Card):** sample pictures from a simulated memory card. Select some and import them to Photos or a folder.
+>
+> The attached video shows the same steps with a real X100VI.
+>
+> **Permissions.** Camera: iOS requires it for cameras connected over USB; the app never uses the device's own camera. Add to Photos: only to save developed and imported photos.
+>
+> **Relation to Fuji Cookbook.** Filmcard is based on the open-source project Fuji Cookbook (Apache License 2.0), which is credited in Settings ▸ About ▸ Acknowledgments. It has its own name, icon and design, and adds features the original doesn't have: importing photos from the camera's memory card (Light Table) and rolls with seven fixed slots.
+>
+> Filmcard is not affiliated with FUJIFILM Corporation.
+
+## Was die Prüfer zusätzlich brauchen
+
+- **Eine RAF-Datei**, ein eigenes Foto von Philipp. Ohne sie lässt sich „Develop“ nicht ausprobieren. Anhang in App Store Connect.
+- **Ein kurzes Video** mit der echten X100VI: verbinden, Rezept laden, entwickeln, Fotos importieren.
+
+## Angaben zum Datenschutz in App Store Connect
+
+„Data Not Collected“, passend zu `PrivacyInfo.xcprivacy`. URL der Erklärung: `https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md`. Wird das Repo umbenannt, ändern sich die URL hier, in `SettingsView.privacyPolicyURL` und in App Store Connect.

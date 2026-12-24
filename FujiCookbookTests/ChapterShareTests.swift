@@ -218,6 +218,6 @@ final class ChapterShareTests: XCTestCase {
     func testSharedFileIsNamedAfterTheChapter() {
         let date = Date(timeIntervalSince1970: 1_794_571_200) // 2026-11-13 12:00 UTC
         XCTAssertEqual(RecipeExporter.fileName(for: "Street / Night", on: date, in: TimeZone(identifier: "UTC")!),
-                       "Street - Night 2026-11-13.fujirecipe")
+                       "Street - Night 2026-11-13.filmcard")
     }
 }

@@ -4,12 +4,8 @@ import SwiftData
 /// The **Darkroom** hub (`KitchenView` keeps its old type name): a launcher that states its own
 /// structure.
 ///
-/// Develop is the main pathway; Test Strips is a variant of it and Recent Results is its output;
-/// Read Recipe has nothing to do with RAW or the camera at all.
-///
-/// So: two zones. **Develop** holds the pathway with its variant and its results nested beneath it,
-/// and **No camera needed** holds the on-device tool, said once as a promise about the zone
-/// instead of as a caveat on the card.
+/// Develop is the main pathway; Test Strips is a variant of it and Recent Results is its output. One
+/// zone, **Develop**, holds the three together.
 ///
 /// The hub carries no camera *controls* — connecting, the not-connected banner and connection help
 /// live in `DevelopView` and `TestKitchenView`, which are the only pathways that need a camera. It
@@ -44,7 +40,7 @@ struct KitchenView: View {
     @State private var path: [Destination] = []
 
     private enum Destination: Hashable {
-        case develop, testKitchen, recentResults, readRecipe
+        case develop, testKitchen, recentResults
     }
 
     var body: some View {
@@ -60,12 +56,7 @@ struct KitchenView: View {
                             .font(DSFont.subhead)
                             .foregroundStyle(DSColor.textSecondary)
                     }
-                    // Side by side where two fit: an iPad, an open iPhone Duo, a phone on its side.
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: DSSpacing.block, alignment: .top)],
-                              alignment: .leading, spacing: DSSpacing.block) {
-                        zone("Develop") { developRows }
-                        zone("No Camera Needed") { toolRows }
-                    }
+                    zone("Develop") { developRows }
                 }
                 .padding(DSSpacing.screenMargin)
             }
@@ -85,7 +76,6 @@ struct KitchenView: View {
                 case .develop: DevelopView()
                 case .testKitchen: TestKitchenView()
                 case .recentResults: SavedComparisonsView()
-                case .readRecipe: ReadRecipeView()
                 }
             }
             .onAppear {
@@ -124,11 +114,6 @@ struct KitchenView: View {
         row(.recentResults, icon: "photo.stack", title: "Recent Results",
             subtitle: cookedCount == 0 ? "Photos you develop land here."
                                        : "Photos you've developed, newest first.")
-    }
-
-    private var toolRows: some View {
-        row(.readRecipe, icon: "doc.text.magnifyingglass", title: "Read Recipe",
-            subtitle: "The settings inside a JPEG.")
     }
 
     private func row(_ destination: Destination, icon: String, title: String, subtitle: String) -> some View {

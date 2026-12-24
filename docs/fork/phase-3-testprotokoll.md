@@ -1,5 +1,7 @@
 # Phase 3 – Testprotokoll (USB-Import + Geotagging Stufe A)
 
+> **24.12.2026:** Location Track und Geotagging sind nicht in Version 1. Die Abschnitte dazu gelten erst wieder, wenn das Feature zurückkommt.
+
 Gerätetest mit iPhone und X100VI. Ergebnis je Punkt eintragen: ✅ / ❌ / ⚠️ + Notiz. Bei ❌: Settings ▸ Diagnostics ▸ Bericht kopieren und mit dem Punkt-Nr. ablegen.
 
 | | |

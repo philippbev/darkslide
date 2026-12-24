@@ -157,7 +157,7 @@ struct PhotoImportView: View {
                         .padding(.horizontal, DSSpacing.screenMargin)
                 }
                 // Tracks are recorded on the phone and stay there, so the Mac has none to use.
-                if !ProcessInfo.processInfo.isMacCatalystApp {
+                if FeatureFlags.locationTrackEnabled, !ProcessInfo.processInfo.isMacCatalystApp {
                     locationCard
                         .padding(.horizontal, DSSpacing.screenMargin)
                 }

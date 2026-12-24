@@ -1,7 +1,7 @@
 # Filmcard
 
-[![CI](https://github.com/philippbev/darkslide/actions/workflows/ci.yml/badge.svg)](https://github.com/philippbev/darkslide/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/philippbev/darkslide)](LICENSE)
+[![CI](https://github.com/philippbev/filmcard/actions/workflows/ci.yml/badge.svg)](https://github.com/philippbev/filmcard/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/philippbev/filmcard)](LICENSE)
 
 A personal app for a Fujifilm workflow built around the X100VI: film-simulation recipes, the
 camera's custom slots, and importing photos from the memory card, on iPhone and iPad. The Mac
@@ -28,8 +28,8 @@ frames them.
 ## Features
 
 - **Recipes.** Collect film-simulation recipes: type one in, import a
-  [`.fujirecipe`](docs/recipe-json-format.md) file, read one out of a SOOC JPEG, or pull what's
-  already in the camera's custom slots.
+  [recipe file](docs/recipe-json-format.md) (`.filmcard`, or `.fujirecipe` from Fuji Cookbook), or
+  pull what's already in the camera's custom slots.
 - **Rolls.** Sets of recipes for the camera's custom slots, C1–C7: push a roll and each recipe
   goes to its matching slot.
 - **Darkroom with Test Strips.** Pick up to three recipes and your own RAF files. The camera does
@@ -37,8 +37,8 @@ frames them.
   slider.
 - **Camera.** Push a recipe to the custom slots you choose. Nothing changes on the camera until you
   confirm, every write is read back, and **Undo Last Push** puts back what was there.
-- **Light Table.** Import photos from the camera's memory card over USB, and geotag them from a
-  location track the iPhone recorded while you were shooting.
+- **Light Table.** Import photos from the camera's memory card over USB, to your photo library or a
+  folder.
 
 ## Before you connect a camera
 
@@ -61,15 +61,15 @@ reporting or tracking. The details are in the [privacy policy](docs/privacy-poli
 ### Steps
 
 ```sh
-git clone https://github.com/philippbev/darkslide.git
-cd darkslide
+git clone https://github.com/philippbev/filmcard.git
+cd filmcard
 cp Config/Local.example.xcconfig Config/Local.xcconfig
 open FujiCookbook.xcodeproj
 ```
 
 The Xcode project, scheme and folders still carry the original name `FujiCookbook`. Run the
-**FujiCookbook** scheme on any iOS Simulator. For a camera there, turn on **Settings ▸ Diagnostics
-▸ Show Diagnostic Tools** and use **Connect Demo Camera**, which runs the real encoding and
+**FujiCookbook** scheme on any iOS Simulator. For a camera there, use
+**Connect Demo Camera** on the Camera tab, which runs the real encoding and
 safe-write code in memory.
 
 ### Configuration

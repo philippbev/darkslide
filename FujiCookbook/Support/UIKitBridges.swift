@@ -3,16 +3,26 @@ import UIKit
 import UniformTypeIdentifiers
 import Photos
 
-/// The app's exported recipe UTI (mirrors Info.plist `UTExportedTypeDeclarations`).
+/// The recipe file types (mirrors `UTExportedTypeDeclarations` and `UTImportedTypeDeclarations` in
+/// Info.plist).
 ///
-/// `exportedAs:` traps if this string and the Info.plist declaration disagree, so the two move
-/// together or not at all — see `RecipeUTITests`. `.fujirecipe` files exported under an older
-/// identifier still open, because Launch Services matches them on the filename extension in
-/// `UTTypeTagSpecification`, not on the identifier itself.
+/// `exportedAs:` and `importedAs:` expect their identifiers in Info.plist, so the strings and the
+/// declarations move together or not at all; see `RecipeUTITests`.
 extension UTType {
-    static var fujiRecipe: UTType {
-        UTType(exportedAs: "xyz.grovehouse.fujicookbook.recipe", conformingTo: .json)
+    /// Filmcard's own type, which every export is written as.
+    static var filmcardRecipe: UTType {
+        UTType(exportedAs: "cloud.bevier.filmcard.recipe", conformingTo: .json)
     }
+
+    /// `.fujirecipe`, the type of the original Fuji Cookbook, which Darkslide and earlier Filmcard
+    /// builds also wrote. Imported rather than exported: the type is the original app's, and both
+    /// apps can be on one device. The JSON inside is the same, so those files keep opening.
+    static var fujiRecipe: UTType {
+        UTType(importedAs: "xyz.grovehouse.fujicookbook.recipe", conformingTo: .json)
+    }
+
+    /// Everything the recipe importer reads.
+    static let importableRecipes: [UTType] = [.filmcardRecipe, .fujiRecipe, .json]
 }
 
 /// The files a share sheet offers, for use with `.sheet(item:)`. Several at once for a tiled export,
@@ -122,7 +132,7 @@ struct DocumentPicker: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.fujiRecipe, .json])
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: UTType.importableRecipes)
         picker.allowsMultipleSelection = true
         picker.delegate = context.coordinator
         picker.useSignalFill()

@@ -23,7 +23,7 @@ Die Abschnitte 1.4, 2 und 3 unten beschreiben den Weg über GitHub, falls Xcode 
 5. In App Store Connect ▸ Filmcard ▸ TestFlight eine interne Testgruppe mit dir selbst anlegen.
 
 ## 2. GitHub
-1. Unter [Settings ▸ Environments](https://github.com/philippbev/darkslide/settings/environments) die Umgebung `testflight` anlegen. „Deployment branches“ auf `main` beschränken und dich als „Required reviewer“ eintragen, damit kein Upload ohne deine Freigabe läuft.
+1. Unter [Settings ▸ Environments](https://github.com/philippbev/filmcard/settings/environments) die Umgebung `testflight` anlegen. „Deployment branches“ auf `main` beschränken und dich als „Required reviewer“ eintragen, damit kein Upload ohne deine Freigabe läuft.
 2. In dieser Umgebung drei **Secrets** anlegen:
 
    | Name | Inhalt |
@@ -32,14 +32,14 @@ Die Abschnitte 1.4, 2 und 3 unten beschreiben den Weg über GitHub, falls Xcode 
    | `ASC_ISSUER_ID` | Issuer ID (steht über der Schlüsselliste) |
    | `ASC_PRIVATE_KEY` | gesamter Text der `.p8`-Datei, samt BEGIN- und END-Zeile |
 
-3. Unter [Settings ▸ Actions ▸ Variables](https://github.com/philippbev/darkslide/settings/variables/actions) die **Repository-Variable** `APPLE_TEAM_ID` mit der zehnstelligen Team-ID anlegen (developer.apple.com ▸ Account ▸ Membership). Sie ist nicht geheim.
+3. Unter [Settings ▸ Actions ▸ Variables](https://github.com/philippbev/filmcard/settings/variables/actions) die **Repository-Variable** `APPLE_TEAM_ID` mit der zehnstelligen Team-ID anlegen (developer.apple.com ▸ Account ▸ Membership). Sie ist nicht geheim.
 
 ## 3. Hochladen
-[Actions ▸ TestFlight](https://github.com/philippbev/darkslide/actions/workflows/testflight.yml) ▸ Run workflow auf `main`, dann den Upload freigeben. Danach verarbeitet Apple den Build, und er erscheint in der TestFlight-App.
+[Actions ▸ TestFlight](https://github.com/philippbev/filmcard/actions/workflows/testflight.yml) ▸ Run workflow auf `main`, dann den Upload freigeben. Danach verarbeitet Apple den Build, und er erscheint in der TestFlight-App.
 
 - Die Build-Nummer kommt aus der Laufnummer des Workflows.
 - Die Builds sind nur für interne Tester. Sie lassen sich nicht versehentlich zur Prüfung einreichen.
-- iCloud-Sync geht in diesen Builds nicht. Ob Version 1 Sync bekommt, entscheidet Schritt 3 der Roadmap.
+- iCloud-Sync geht in diesen Builds nicht. Version 1 kommt ohne Sync (Philipp, 24.12.2026), der Schalter ist ausgeblendet.
 
 ## 4. Umzug vom bisherigen Build
 Filmcard hat eine neue Bundle-ID und erscheint deshalb als zweite App mit leerer Bibliothek neben Darkslide.
@@ -48,4 +48,4 @@ Filmcard hat eine neue Bundle-ID und erscheint deshalb als zweite App mit leerer
 2. Filmcard über TestFlight installieren und das Backup in Recipes ▸ Import from File öffnen.
 3. Rezepte, Rolls und Fotos vergleichen. Darkslide erst danach löschen.
 
-Das Backup enthält Rezepte und Rolls, auf Wunsch mit Fotos. Location Tracks, Einstellungen, die Liste bereits importierter Fotos, im Darkroom entwickelte Bilder und Sicherungen der Kamera-Slots ziehen nicht mit um.
+Das Backup enthält Rezepte und Rolls, auf Wunsch mit Fotos. Location Tracks (in Version 1 ausgeblendet), Einstellungen, die Liste bereits importierter Fotos, im Darkroom entwickelte Bilder und Sicherungen der Kamera-Slots ziehen nicht mit um.

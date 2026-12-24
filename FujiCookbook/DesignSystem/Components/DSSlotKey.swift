@@ -105,7 +105,7 @@ struct DSSlotGrid<Content: View>: View {
     DSSlotGrid {
         DSSlotKey(slot: "C1", name: "Kodachrome", isOccupied: true, isSelected: false) {}
         DSSlotKey(slot: "C2", name: "Tri-X", isOccupied: true, isSelected: false) {}
-        DSSlotKey(slot: "C3", name: "Lua de Mel", isOccupied: true, isSelected: true) {}
+        DSSlotKey(slot: "C3", name: "Late Light", isOccupied: true, isSelected: true) {}
         DSSlotKey(slot: "C4", name: nil, isOccupied: false, isSelected: false) {}
         DSSlotKey(slot: "C5", name: "Portra", isOccupied: true, isSelected: false) {}
         DSSlotKey(slot: "C6", name: nil, isOccupied: false, isSelected: false) {}

@@ -5,7 +5,7 @@
 // On a device: your Team ID (Xcode > Settings > Accounts), and a bundle id prefix you own. The
 // team must be able to provision the iCloud and App Groups capabilities.
 DEVELOPMENT_TEAM =
-APP_IDENTIFIER_BASE = com.example.fujicookbook
+APP_IDENTIFIER_BASE = com.example.filmcard
 
 // On your own iPhone with a free Apple ID (a personal team, no paid membership): your team ID,
 // which Xcode > Settings > Accounts shows, and the entitlements a personal team can sign. That

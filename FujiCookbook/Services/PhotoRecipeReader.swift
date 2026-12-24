@@ -178,7 +178,7 @@ enum PhotoRecipeReader {
             rawTags: rawTags,
             preservedMetadata: preservedMetadata,
             recordedWBShifts: recordedWBShifts,
-            // 1600 px on the long edge is enough for the Read Recipe preview.
+            // 1600 px on the long edge is enough for a preview.
             proxy: ImageDownsampler.downsample(data, maxLongEdge: 1600)
         )
     }

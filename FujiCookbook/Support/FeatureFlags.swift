@@ -20,4 +20,25 @@ enum FeatureFlags {
     /// Flipping this back on is a privacy change: the privacy policy (`docs/privacy-policy.md`)
     /// says reports aren't collected, so it needs updating in the same change.
     static let reportsEnabled = false
+
+    /// **iCloud sync** — the switch in Settings and the CloudKit store behind it. Off for version 1
+    /// (Philipp, 2026-12-24): the container has no production schema yet, and sync has never been
+    /// tested in Filmcard. Fields in a production schema can't be removed or renamed, so it waits
+    /// until the model has settled.
+    ///
+    /// Flipping this on also needs `remote-notification` back in `UIBackgroundModes` (Info.plist),
+    /// the iCloud entitlements in `scripts/archive-testflight.sh`, a deployed schema
+    /// (`docs/cloudkit-schema.md`) and Section 8 of `docs/privacy-policy.md`.
+    static let iCloudSyncEnabled = false
+
+    /// **Location Track** — recording the way on the phone, and placing imported photos by it on the
+    /// Light Table. Hidden: recording proved unreliable in use (Philipp, 2026-12-24).
+    ///
+    /// Positions come only from recorded tracks, so geotagging goes with it. Tracks an earlier build
+    /// saved stay on the device, unread. While this is off nothing asks for the location permission.
+    ///
+    /// Flipping this on also needs `location` back in `UIBackgroundModes` (Info.plist): without it,
+    /// `LocationRecorder` stops the app when it asks to go on in the background. The privacy policy
+    /// (`docs/privacy-policy.md`) needs its section on tracks back (version 1.2 has it).
+    static let locationTrackEnabled = false
 }

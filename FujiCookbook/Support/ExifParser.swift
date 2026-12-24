@@ -311,7 +311,7 @@ enum ExifError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .notAJPEG(let kind):
-            return "This is a \(kind.displayName), and Read Recipe can only open JPEGs."
+            return "This is a \(kind.displayName), not a JPEG."
         case .unreadable:
             return "This file couldn't be opened."
         case .malformedJPEG:

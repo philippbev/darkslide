@@ -11,7 +11,8 @@
 		<string>CloudKit</string>
 	</array>
 	<!-- APNs delivers CloudKit's silent change notifications only to an app with this entitlement
-	     (`UIBackgroundModes` in Info.plist is the other half). "development" here; Xcode's App Store
+	     (`remote-notification` under UIBackgroundModes in Info.plist is the
+	     other half, left out while FeatureFlags.iCloudSyncEnabled is off). "development" here; Xcode's App Store
 	     export sets "production" from the distribution profile. No notification is ever shown and the
 	     app never asks for notification permission. -->
 	<key>aps-environment</key>

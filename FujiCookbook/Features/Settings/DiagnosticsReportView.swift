@@ -457,7 +457,8 @@ struct DiagnosticsReportView: View {
     }
 
     private var syncDescription: String {
-        Self.syncDescription(syncEnabled: iCloudSyncEnabled, cloudStoreState: cloudStoreState)
+        Self.syncDescription(syncEnabled: iCloudSyncEnabled && FeatureFlags.iCloudSyncEnabled,
+                             cloudStoreState: cloudStoreState)
     }
 
     /// The report's Sync value, from the sync preference and how the store came up at launch. A

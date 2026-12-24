@@ -85,10 +85,9 @@ struct SettingsView: View {
     /// installed from the App Store.
     private static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
-    /// `docs/privacy-policy.md` as GitHub renders it. Filmcard isn't on the App Store, so this link
-    /// is the only place the policy is published; if it moves (to bevier.cloud, say), only this
+    /// `docs/privacy-policy.md` as GitHub renders it. App Store Connect names the same address; if it moves (to bevier.cloud, say), only this
     /// URL changes.
-    static let privacyPolicyURL = URL(string: "https://github.com/philippbev/darkslide/blob/main/docs/privacy-policy.md")!
+    static let privacyPolicyURL = URL(string: "https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md")!
 
     private var privacyPolicyRow: some View {
         Link(destination: Self.privacyPolicyURL) {
@@ -254,7 +253,7 @@ struct SettingsView: View {
             Toggle("Show Diagnostic Tools", isOn: $diagnosticMode)
                 .dsSwitchTint()
             if diagnosticMode {
-                Label("Diagnostic tools are on the Camera and Darkroom tabs. Turning this off disconnects the Demo Camera.",
+                Label("Diagnostic tools are on the Camera and Darkroom tabs.",
                       systemImage: "wrench.and.screwdriver")
                     .font(.footnote)
                     .foregroundStyle(DSColor.textSecondary)
@@ -267,7 +266,7 @@ struct SettingsView: View {
         } header: {
             Text("Diagnostics")
         } footer: {
-            Text("Show the Demo Camera, camera reports, write tests and photo profile details.")
+            Text("Show camera reports, write tests and photo profile details.")
         }
     }
 
@@ -288,7 +287,7 @@ struct SettingsView: View {
 
                 myCamerasSection
 
-                iCloudSection
+                if FeatureFlags.iCloudSyncEnabled { iCloudSection }
 
                 backupSection
 
@@ -320,12 +319,6 @@ struct SettingsView: View {
             // pending change). Flipping back to the current state won't nag.
             .onChange(of: iCloudSyncEnabled) { _, newValue in
                 showingRestartPrompt = (newValue != cloudStoreState.isCloudKit)
-            }
-            // Turning diagnostics off while the Demo Camera is connected would leave a session the
-            // user can no longer reach the entry point for — drop it so the Camera tab reads clean.
-            .onChange(of: diagnosticMode) { _, newValue in
-                guard !newValue, camera.session.connected?.isDemo == true else { return }
-                Task { await camera.connector.disconnect() }
             }
     }
 
