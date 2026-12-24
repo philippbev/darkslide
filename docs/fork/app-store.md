@@ -13,7 +13,7 @@ Stand: 24.12.2026. Was Apple prüft, was dafür erledigt ist und was noch fehlt.
 | ✅ | Datenschutzerklärung 1.3, in der App verlinkt; Privacy Manifest „keine Daten erhoben“ | 5.1.1(i) |
 | ✅ | Danksagungen sprechen für Filmcard und nennen das Original | Apache 2.0 |
 | ☐ | Gerätetest mit der X100VI ohne Abstürze | 2.1(a) |
-| ☐ | Markensuche nach „Filmcard“ beim EUIPO (Philipp) | 5.2.1 |
+| ✅ | Markensuche durch Philipp (24.12.2026): beim EUIPO kein Treffer, beim DPMA keine aktive Marke „Filmcard“ | 5.2.1 |
 | ☐ | Beschreibung, Screenshots, Support-URL (Schritt 4) | 2.3 |
 | ☐ | Beispieldateien und Kameravideo für die Prüfer (siehe unten) | 2.1(a) |
 
