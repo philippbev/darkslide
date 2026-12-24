@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import UniformTypeIdentifiers
 @testable import FujiCookbook
 
 /// Guards what the design system promises and no screen can check by eye in both modes at once:
