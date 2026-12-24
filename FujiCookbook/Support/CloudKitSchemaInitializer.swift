@@ -22,7 +22,7 @@ enum CloudKitSchemaInitializer {
     }
 
     private static func initialize() throws {
-        let identifier = "iCloud.xyz.grovehouse.fujicookbookapp"
+        let identifier = "iCloud.cloud.bevier.filmcard"
         guard CKContainer.default().containerIdentifier == identifier else {
             throw NSError(domain: "CloudKitSchemaInitializer", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "Unexpected CloudKit container"])

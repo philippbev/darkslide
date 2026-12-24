@@ -70,8 +70,8 @@ struct RootView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DSColor.textPrimary)
                 Text(ReportSurfaces.current.reportsEnabled
-                     ? "Darkslide closed on its own while you were using it. Its log was kept, and a report is the only way this gets fixed."
-                     : "Darkslide closed on its own while you were using it. Its log was kept in the diagnostics report.")
+                     ? "Filmcard closed on its own while you were using it. Its log was kept, and a report is the only way this gets fixed."
+                     : "Filmcard closed on its own while you were using it. Its log was kept in the diagnostics report.")
                     .font(.caption)
                     .foregroundStyle(DSColor.textSecondary)
                 HStack(spacing: 16) {

@@ -189,7 +189,7 @@ struct DiagnosticsReportSnapshot: Codable, Equatable {
                 ? reportText.replacingOccurrences(of: oldRendering, with: technicalCamera.textRendering)
                 : technicalCamera.textRendering
         }
-        var lines = ["Darkslide — camera test results", "",
+        var lines = ["Filmcard — camera test results", "",
                      "Report captured: \(ISO8601DateFormatter().string(from: capturedAt))", "",
                      "— Test summary —"]
         lines += summary.isEmpty ? ["No check summary is available. See the recorded evidence below; missing checks are not passing checks."] : summary
@@ -443,7 +443,7 @@ struct DiagnosticsReportView: View {
 
     /// Versions, settings and counts — the part every form of the report starts with.
     private var headerLines: [String] {
-        var lines: [String] = [isGuided ? "Darkslide — camera test diagnostics" : "Darkslide — problem report", ""]
+        var lines: [String] = [isGuided ? "Filmcard — camera test diagnostics" : "Filmcard — problem report", ""]
         lines += AppIdentity.reportLines
         lines.append("")
         lines.append("Sync         \(syncDescription)")

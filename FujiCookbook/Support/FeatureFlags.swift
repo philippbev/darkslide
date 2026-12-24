@@ -9,7 +9,7 @@ enum FeatureFlags {
     /// **Reports and feedback** — every way a report, test result or feedback message leaves the
     /// app for `SupportContact.address`. Hidden.
     ///
-    /// Darkslide doesn't collect reports yet: the address and the sending flow came from the
+    /// Filmcard doesn't collect reports yet: the address and the sending flow came from the
     /// original app, and a report should reach someone who has said they'll read it. What the flag
     /// hides is listed once, in `ReportSurfaces`, which every gated view reads instead of this flag:
     /// Send Feedback, the Share button and support address on the diagnostics screen, the "Report a

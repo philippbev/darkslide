@@ -45,14 +45,14 @@ struct ShareableReport {
     var subject: String { (fileName as NSString).deletingPathExtension }
 
     static func body(for address: String) -> String {
-        "To: \(address). Darkslide report attached; add what went wrong below."
+        "To: \(address). Filmcard report attached; add what went wrong below."
     }
 
     /// The feedback variant. The trailing "add what went wrong below" is dropped on purpose: for
     /// feedback the note is already written, and it is in the file rather than the body precisely
     /// because Gmail flattens a multi-line body and would run the paragraphs together.
     static func feedbackBody(for address: String) -> String {
-        "To: \(address). Darkslide feedback attached."
+        "To: \(address). Filmcard feedback attached."
     }
 }
 
@@ -72,7 +72,7 @@ enum SupportMail {
         let extras = cameraReport.map { [($0.suggestedFilename, $0.json)] } ?? []
         return ShareableReport(kind: .problem, address: SupportContact.address,
                                body: ShareableReport.body(for: SupportContact.address),
-                               fileName: "darkslide-problem-report-\(subject.isEmpty ? "app" : subject)-\(stamp).txt",
+                               fileName: "filmcard-problem-report-\(subject.isEmpty ? "app" : subject)-\(stamp).txt",
                                data: Data(text.utf8), mimeType: "text/plain",
                                extraFiles: extras)
     }
@@ -82,7 +82,7 @@ enum SupportMail {
     static func testResults(text: String, cameraReport: CameraCompatibilityReport?) -> ShareableReport {
         let source = problemReport(text: text, cameraReport: cameraReport)
         return ShareableReport(kind: .test, address: source.address,
-                               body: "To: \(source.address). Darkslide camera test results attached.",
+                               body: "To: \(source.address). Filmcard camera test results attached.",
                                fileName: source.fileName.replacingOccurrences(of: "problem-report", with: "test-results"),
                                data: source.data, mimeType: source.mimeType, extraFiles: source.extraFiles)
     }
@@ -93,7 +93,7 @@ enum SupportMail {
     static func feedback(text: String) -> ShareableReport {
         ShareableReport(kind: .feedback, address: SupportContact.address,
                         body: ShareableReport.feedbackBody(for: SupportContact.address),
-                        fileName: "darkslide-feedback-\(stamp).txt",
+                        fileName: "filmcard-feedback-\(stamp).txt",
                         data: Data(text.utf8), mimeType: "text/plain")
     }
 }

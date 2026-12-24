@@ -171,7 +171,7 @@ struct GuidedIntroStep: View {
     }
 
     var body: some View {
-        GuidedStepLayout(title: "How your camera talks to Darkslide",
+        GuidedStepLayout(title: "How your camera talks to Filmcard",
                          subtitle: "Every Fujifilm model and firmware handles recipes a little differently. This guided test checks yours, and your results help improve support for everyone who owns one.") {
             if !previousRecoveries.isEmpty {
                 GuidedNoticeCard(title: "Settings from an earlier test", systemImage: "arrow.uturn.backward",

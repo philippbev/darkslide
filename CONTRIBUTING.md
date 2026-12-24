@@ -1,6 +1,6 @@
-# Contributing to Darkslide
+# Contributing to Filmcard
 
-Darkslide is a personal project. Issues are welcome, using the issue templates. Please open an
+Filmcard is a personal project. Issues are welcome, using the issue templates. Please open an
 issue or email hello@bevier.cloud before you start a pull request, so we can agree on it first.
 
 ## Setting up

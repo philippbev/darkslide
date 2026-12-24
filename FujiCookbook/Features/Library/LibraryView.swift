@@ -447,7 +447,7 @@ struct LibraryView: View {
     }
 
     private func exportAll() {
-        startExport(recipes, fileName: "Darkslide Library")
+        startExport(recipes, fileName: "Filmcard Library")
     }
 
     /// Begin an export: if any recipe carries sample photos, ask whether to embed them; otherwise

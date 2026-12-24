@@ -1,9 +1,11 @@
-# Darkslide – Design-System v2.7
+# Filmcard – Design-System v2.7
 
 Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum Rollout der Rezepte-Liste; v2.3: App-Icon; v2.4: Name „Darkslide“, Leitmetapher Fotolabor, vier Tabs, Rolls statt Chapters, Dumpling-Icon verworfen; v2.5: neues App-Icon „Rezeptkarte im Entwicklertank“; v2.6: App-Icon in Icon Composer fertig, acht Ebenen; **v2.7: neues App-Icon „Rezeptkarte schwebt im Bad“ mit Lichtnetz, sieben Ebenen**). Quelle: Canvas „Fuji Cookbook – Design-Richtung“ (claude.ai), Artboards „Grundlagen v2“, „Rezepte“, „Rezept als Archivkarte“, „Kamera als Instrument“, „Import“; App-Icon: Design-Fläche „Darkslide – App-Icon Skizzen“ (Artboard „K1 – Lichtnetz“) und `AppIcon.icon`. Ablage im Repo: `docs/fork/design-system.md`. Ersetzt v1 vollständig.
 
 ## Name, Leitmetapher und Struktur (v2.4)
-**App-Name: Darkslide.** Der Darkslide ist der Schieber vor der Filmkassette – erst wenn er gezogen ist, kann belichtet werden. Der Name spielt bewusst auf die Dunkelkammer an. Kein „Fuji“ im Namen (Marke von Fujifilm). Fujifilm höchstens beschreibend im App-Store-Untertitel (z. B. „Film recipes for your X camera“). Oberflächensprache: **Englisch**.
+**App-Name: Filmcard** (seit 24.12.2026): die Rezeptkarte im Filmarchiv, passend zum App-Icon. Kein „Fuji“ im Namen. Der frühere Name Darkslide entfiel, weil im App Store schon „Darkslide: Camera Import“ steht.
+
+**Früherer Name: Darkslide.** Der Darkslide ist der Schieber vor der Filmkassette – erst wenn er gezogen ist, kann belichtet werden. Der Name spielt bewusst auf die Dunkelkammer an. Kein „Fuji“ im Namen (Marke von Fujifilm). Fujifilm höchstens beschreibend im App-Store-Untertitel (z. B. „Film recipes for your X camera“). Oberflächensprache: **Englisch**.
 
 **Leitmetapher: Fotolabor.** Jeder Begriff in der App muss in diese Welt passen. Die visuelle Sprache bleibt technisches Archiv + Hardware-Instrument; die Begriffe kommen aus dem Labor. Keine Koch- oder Buch-Begriffe mehr („Kitchen“, „Chapter“, „Cookbook“).
 

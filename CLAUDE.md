@@ -1,6 +1,6 @@
-# Darkslide
+# Filmcard
 
-Persönlicher Fork von zgrimz/fuji-cookbook für Philipp (Fujifilm X100VI), Name **Darkslide**. Repo: https://github.com/philippbev/darkslide (bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen noch `FujiCookbook` (Umbenennung in Stufe C, eigener Branch). Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
+Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/darkslide (bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen noch `FujiCookbook` (Umbenennung in Stufe C, eigener Branch). Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
 
 ## Mobile first (verbindlich)
 - iPhone und iPad haben Vorrang. macOS ist on hold.
@@ -13,7 +13,8 @@ Persönlicher Fork von zgrimz/fuji-cookbook für Philipp (Fujifilm X100VI), Name
 
 ## Build & Test
 - Xcode 26+, iOS-SDK 26 hinter Availability-Checks, Deployment Target iOS 17, Swift 5, keine Drittanbieter-Abhängigkeiten.
-- Einmalig: `cp Config/Local.example.xcconfig Config/Local.xcconfig`, dort `DEVELOPMENT_TEAM` (Personal Team fürs eigene iPhone) und `APP_IDENTIFIER_BASE = cloud.bevier.fujicookbook` setzen.
+- Einmalig: `cp Config/Local.example.xcconfig Config/Local.xcconfig`, dort `DEVELOPMENT_TEAM` (Personal Team fürs eigene iPhone) und `APP_IDENTIFIER_BASE` setzen. Die ausgelieferte Bundle-ID ist `cloud.bevier.filmcard` (`Config/Base.xcconfig`); sie bleibt nach dem ersten Upload fest. Philipps bisherige Installation nutzt `cloud.bevier.fujicookbook`: eine andere ID öffnet eine leere Bibliothek, also vorher Backup exportieren.
+- TestFlight: Workflow `.github/workflows/testflight.yml`, von Hand auf `main` gestartet; Einrichtung in `docs/fork/testflight.md`.
 - Tests (keine Hardware nötig), Simulator an die lokal verfügbaren anpassen:
   `xcodebuild test -scheme FujiCookbook -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never`
 - Nach jeder Änderung bauen und die betroffenen Tests laufen lassen; vor einem Merge die ganze Suite.
@@ -31,7 +32,7 @@ Persönlicher Fork von zgrimz/fuji-cookbook für Philipp (Fujifilm X100VI), Name
 - `FujiCookbook/Support/` – EXIF/MakerNote, RAF-Header, Rendering, Feature Flags
 
 ## Feature Flags (`FujiCookbook/Support/FeatureFlags.swift`)
-- `reportsEnabled = false`: Darkslide sammelt keine Berichte/kein Feedback. Ausgeblendet: Send Feedback, Teilen und Support-Adresse im Diagnose-Screen, „Report a Problem“-Hinweise in Camera/Darkroom, der Camera Test. Welche View was zeigt, steht zentral in `ReportSurfaces` – Views lesen `ReportSurfaces.current`, nicht das Flag. Der Diagnosebericht bleibt unter Settings lesbar und kopierbar. Wiedereinschalten nur zusammen mit `docs/privacy-policy.md`.
+- `reportsEnabled = false`: Filmcard sammelt keine Berichte/kein Feedback. Ausgeblendet: Send Feedback, Teilen und Support-Adresse im Diagnose-Screen, „Report a Problem“-Hinweise in Camera/Darkroom, der Camera Test. Welche View was zeigt, steht zentral in `ReportSurfaces` – Views lesen `ReportSurfaces.current`, nicht das Flag. Der Diagnosebericht bleibt unter Settings lesbar und kopierbar. Wiedereinschalten nur zusammen mit `docs/privacy-policy.md`.
 - Kontakt: `SupportContact.address` = `hello@bevier.cloud`. Datenschutzerklärung: `docs/privacy-policy.md`, in der App auf GitHub verlinkt.
 - `docs/` – Protokoll, Rezeptformat, Kameras, CloudKit, Rebranding
 

@@ -1,9 +1,19 @@
-# Darkslide (Fuji Cookbook Fork) – Roadmap
+# Filmcard (Fuji Cookbook Fork, früher Darkslide) – Roadmap
 
-Stand: 15.11.2026 · Basis: [zgrimz/fuji-cookbook](https://github.com/zgrimz/fuji-cookbook) @ `923d86e` · Kamera: Fujifilm X100VI
+Stand: 24.12.2026 · Basis: [zgrimz/fuji-cookbook](https://github.com/zgrimz/fuji-cookbook) @ `923d86e` · Kamera: Fujifilm X100VI
 
 ## Ziel
 Ein persönlicher Fork, der Fuji Cookbook zur All-in-One-App für den Fuji-Workflow ausbaut: Rezepte, Import, Geotagging, Teilen und KI-Anbindung – mit eigenem Design-System. **Neuer Name: Darkslide** (Leitmetapher Fotolabor, siehe Design-System v2.6).
+
+## Neues Ziel seit 24.12.2026: App Store
+Philipp will die App im App Store veröffentlichen und sie vor allem im Alltag mit der X100VI nutzen. Neuer Name: **Filmcard**, Bundle-ID `cloud.bevier.filmcard`. „Darkslide“ entfiel, weil „Darkslide: Camera Import“ schon im App Store steht und Apple fremde Produktnamen verbietet (Guideline 4.1(c)).
+
+1. **Setup:** neuer Name, Bundle-ID, TestFlight-Workflow ([`testflight.md`](testflight.md)).
+2. **Alltagstauglich mit der X100VI:** zweiter Gerätetest (Location Track, Geotagging), Rolls, Darkroom-Layout.
+3. **App-Store-reif:** eigener Dokumenttyp, iCloud-Container oder Version 1 ohne Sync, Datenschutzerklärung, erreichbare Demo-Kamera für die Prüfer, klarer Unterschied zum Original.
+4. **Einreichen:** Texte, Screenshots, Prüfhinweise, rechtliche Angaben.
+
+Ältere Abschnitte unten nennen noch den Namen Darkslide.
 
 ## Leitlinie: Mobile first
 **iPhone (und iPad) haben Vorrang.** Der Mac ist vorerst **on hold**: Die bestehende Catalyst-Basis bleibt im Code und darf nicht kaputtgehen, wird aber nicht weiterentwickelt (keine Mac-spezifischen Anpassungen, keine Mac-only-Features). Neue Features werden auf dem iPhone gebaut und getestet.

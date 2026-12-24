@@ -133,7 +133,7 @@ struct ChapterDetailView: View {
             Button("Recipes Only") { share(includePhotos: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The file holds this roll and its recipes. Opening it in Darkslide restores both.")
+            Text("The file holds this roll and its recipes. Opening it in Filmcard restores both.")
         }
         .alert("Export Failed", isPresented: Binding(isPresent: $exportError)) {
             Button("OK", role: .cancel) {}
