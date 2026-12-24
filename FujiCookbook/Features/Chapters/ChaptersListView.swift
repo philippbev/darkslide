@@ -73,6 +73,7 @@ struct ChaptersListView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { askForName() } label: { Label("New Roll", systemImage: "plus") }
+                    .dsProminent()
             }
         }
         // Two devices that each seeded a new library meet with two starter rolls once they sync.
@@ -138,11 +139,11 @@ struct ChaptersListView: View {
             Text("A Roll holds a recipe for each of the camera's custom slots C1–C\(Chapter.maxSlots) and loads them all at once. Slots can stay empty.")
         } actions: {
             Button("New Roll") { askForName() }
-                .buttonStyle(.borderedProminent)
+                .dsProminent()
                 .disabled(recipes.isEmpty)
             if recipes.isEmpty {
                 Text("Create some recipes in the Library first.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(DSColor.textSecondary)
             }
         }
     }
@@ -197,7 +198,7 @@ private struct ChapterRow: View {
                     .foregroundStyle(DSColor.textPrimary)
                     .lineLimit(1)
                 Spacer(minLength: 0)
-                Text(RollSummary.count(slots)).dsMetaMono(DSColor.signalText)
+                Text(RollSummary.count(slots)).dsMetaMono(DSColor.textPrimary)
             }
             .padding(DSSpacing.m)
             DSRule()

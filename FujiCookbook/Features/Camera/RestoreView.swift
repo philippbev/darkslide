@@ -83,7 +83,7 @@ struct RestoreView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { recordCancellation(); dismiss() }.disabled(isWriting)
+                    Button("Cancel") { recordCancellation(); dismiss() }.disabled(isWriting).dsBarItem()
                 }
             }
             // Dismissing the results ends the restore, so the setter closes this screen too.

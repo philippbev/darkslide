@@ -91,7 +91,7 @@ struct RecipePhotoSection: View {
             if isProcessingPhotos {
                 HStack(spacing: 8) {
                     ProgressView()
-                    Text("Processing…").foregroundStyle(.secondary)
+                    Text("Processing…").foregroundStyle(DSColor.textSecondary)
                 }
             }
         } header: {
@@ -108,7 +108,7 @@ struct RecipePhotoSection: View {
     private var addPhotosRow: some View {
         if remainingPhotoSlots == 0 {
             Text("All \(Recipe.maxPhotos) photos are used. Swipe one away to make room.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DSColor.textSecondary)
         } else {
             PhotosPicker(selection: $pickerSelection,
                          maxSelectionCount: remainingPhotoSlots,
@@ -127,7 +127,7 @@ struct RecipePhotoSection: View {
             thumbnail(draft)
             Text(index == 0 ? "Cover" : "Photo \(index + 1)")
                 .font(.subheadline)
-                .foregroundStyle(index == 0 ? .primary : .secondary)
+                .foregroundStyle(index == 0 ? DSColor.textPrimary : DSColor.textSecondary)
             Spacer(minLength: 0)
         }
         .padding(.vertical, 4)
@@ -144,9 +144,9 @@ struct RecipePhotoSection: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             } else {
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(.quaternary)
+                    .fill(DSColor.panel)
                     .frame(width: rowThumbnailSize, height: rowThumbnailSize)
-                    .overlay(Image(systemName: "photo").foregroundStyle(.secondary))
+                    .overlay(Image(systemName: "photo").foregroundStyle(DSColor.textSecondary))
             }
         }
     }

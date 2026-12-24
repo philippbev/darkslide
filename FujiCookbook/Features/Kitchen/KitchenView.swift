@@ -94,7 +94,7 @@ struct KitchenView: View {
         VStack(spacing: 0) {
             NavigationLink(value: Destination.develop) {
                 PathwayRow(icon: "wand.and.stars",
-                           tint: DSColor.signal,
+                           tint: DSColor.textPrimary,
                            tintSoft: DSColor.panel,
                            title: "Develop",
                            subtitle: "RAW files, developed on the camera itself.",
@@ -106,7 +106,7 @@ struct KitchenView: View {
 
             NavigationLink(value: Destination.testKitchen) {
                 PathwayRow(icon: "square.grid.2x2",
-                           tint: DSColor.signal,
+                           tint: DSColor.textPrimary,
                            tintSoft: DSColor.panel,
                            title: "Test Strips",
                            subtitle: "Compare up to 3 recipes, side by side.",
@@ -120,7 +120,7 @@ struct KitchenView: View {
                 // Shown even with nothing developed, so the one place developed photos are kept can
                 // be found before the first develop.
                 PathwayRow(icon: "photo.stack",
-                           tint: DSColor.textSecondary,
+                           tint: DSColor.textPrimary,
                            tintSoft: DSColor.panel,
                            title: "Recent Results",
                            subtitle: cookedCount == 0 ? "Photos you develop land here."
@@ -147,7 +147,7 @@ struct KitchenView: View {
                                  tint: DSColor.textSecondary, text: "Connecting…")
         case .working:
             return PathwayStatus(symbol: .icon("wand.and.stars"),
-                                 tint: DSColor.signal, text: "Developing…")
+                                 tint: DSColor.signalText, text: "Developing…")
         case .connected, .failed, .disconnected:
             // A failed connection attempt leaves nothing connected, so it reads as "no camera"
             // rather than as an error the hub can do anything about — the reason and the retry both
@@ -160,10 +160,10 @@ struct KitchenView: View {
                 ?? camera.session.connected?.productName ?? "Camera"
             guard camera.session.canConvert else {
                 return PathwayStatus(symbol: .icon("lock.fill"),
-                                     tint: DSColor.signal,
+                                     tint: DSColor.textSecondary,
                                      text: "RAW conversion isn't available for \(name)")
             }
-            return PathwayStatus(symbol: .dot, tint: DSColor.signal, text: "\(name) · Ready")
+            return PathwayStatus(symbol: .dot, tint: DSColor.signalText, text: "\(name) · Ready")
         }
     }
 
@@ -290,7 +290,7 @@ private struct ToolTile: View {
                 .overlay {
                     Image(systemName: icon)
                         .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(DSColor.signalText)
+                        .foregroundStyle(DSColor.textPrimary)
                 }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

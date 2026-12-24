@@ -42,6 +42,7 @@ struct CameraImportView: View {
 
                 Section {
                     Toggle("Also save as a Roll", isOn: $saveAsChapter)
+                        .dsSwitchTint()
                     if saveAsChapter {
                         TextField(defaultChapterName, text: $chapterName)
                     }
@@ -52,12 +53,14 @@ struct CameraImportView: View {
                 }
             }
         }
+        .paperBackground()
         .navigationTitle("Import from Camera")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.dsBarItem() }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Import (\(selected.count))") { performImport() }
+                    .dsProminent()
                     .disabled(selected.isEmpty)
             }
         }
@@ -75,7 +78,7 @@ struct CameraImportView: View {
             Button { toggle(slot.index) } label: {
                 HStack {
                     Image(systemName: selected.contains(slot.index) ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(selected.contains(slot.index) ? DSColor.signalText : .secondary)
+                        .foregroundStyle(selected.contains(slot.index) ? DSColor.signalText : DSColor.textSecondary)
                     SlotRow(slot: slot)
                 }
             }

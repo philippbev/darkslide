@@ -10,7 +10,7 @@ struct SlotRow: View {
             Text(slot.label)
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(slot.isOccupied ? DSColor.signalText : DSColor.textSecondary)
+                .foregroundStyle(slot.isOccupied ? DSColor.textPrimary : DSColor.textSecondary)
                 .frame(width: 38, height: 38)
                 .background(slot.isOccupied ? DSColor.panel : DSColor.panel,
                             in: RoundedRectangle(cornerRadius: 8, style: .continuous))

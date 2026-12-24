@@ -109,6 +109,12 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
 
+extension UIDocumentPickerViewController {
+    /// The picker fills its "Open" button with its tint under white text. The tint it would inherit is
+    /// the lighter blue made for text, which leaves that button hard to read in dark mode.
+    func useSignalFill() { view.tintColor = DSColor.Tokens.signal.uiColor }
+}
+
 /// Wraps `UIDocumentPickerViewController` for importing recipe files from within the app.
 struct DocumentPicker: UIViewControllerRepresentable {
     var onPick: ([URL]) -> Void
@@ -119,6 +125,7 @@ struct DocumentPicker: UIViewControllerRepresentable {
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.fujiRecipe, .json])
         picker.allowsMultipleSelection = true
         picker.delegate = context.coordinator
+        picker.useSignalFill()
         return picker
     }
 
@@ -288,6 +295,7 @@ struct ContentPicker: UIViewControllerRepresentable {
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: contentTypes, asCopy: true)
         picker.allowsMultipleSelection = allowsMultiple
         picker.delegate = context.coordinator
+        picker.useSignalFill()
         return picker
     }
 

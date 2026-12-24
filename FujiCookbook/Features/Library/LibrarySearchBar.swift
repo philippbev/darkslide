@@ -106,7 +106,8 @@ private struct LibrarySearchField: View {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(DSColor.textSecondary)
                 .accessibilityHidden(true)
-            TextField("Search recipes", text: $searchText)
+            TextField("Search recipes", text: $searchText,
+                      prompt: Text("Search recipes").foregroundStyle(DSColor.textSecondary))
                 .focused($isFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

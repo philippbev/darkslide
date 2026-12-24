@@ -35,12 +35,12 @@ struct PhotoImportView: View {
     var body: some View {
         content
             .background(DSColor.background.ignoresSafeArea())
-            .tint(DSColor.signal)
+            .tint(DSColor.signalText)
             .navigationTitle("Light Table")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Close") { dismiss() }
+                    Button("Close") { dismiss() }.dsBarItem()
                 }
                 // All or none of what is shown: the filters above narrow it to a day or two first.
                 if model.phase == .ready, !model.visibleFrames.isEmpty {
@@ -48,9 +48,11 @@ struct PhotoImportView: View {
                         if PhotoImportHeader.selectsAll(selected: model.selectedFrames.count, shown: model.visibleFrames.count) {
                             Button("All") { model.selectAll() }
                                 .accessibilityLabel("Select All Shown")
+                                .dsBarItem()
                         } else {
                             Button("None") { model.selectNone() }
                                 .accessibilityLabel("Select None")
+                                .dsBarItem()
                         }
                     }
                 }
@@ -297,15 +299,17 @@ struct PhotoImportView: View {
                 DatePicker("To", selection: $dayRange.to, in: min(bounds.lowerBound, dayRange.from)...max(bounds.upperBound, .now),
                            displayedComponents: .date)
             }
+            .paperBackground()
             .navigationTitle("Choose Days")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosingDays = false } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosingDays = false }.dsBarItem() }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Show") {
                         model.setPeriod(.days(from: dayRange.from, to: dayRange.to))
                         choosingDays = false
                     }
+                    .dsProminent()
                 }
             }
         }

@@ -42,23 +42,26 @@ struct DSColorToken: Identifiable, Equatable {
 }
 
 /// The semantic palette. Views name a role, never a hex value.
+///
+/// Every gray is neutral, red, green and blue equal: the ground sits around photos and film colors,
+/// and a tint in it would shift how they read.
 enum DSColor {
     enum Tokens {
-        static let background = DSColorToken(name: "background", light: 0xE8E7E3, dark: 0x0F0F0F)
-        static let surface = DSColorToken(name: "surface", light: 0xF7F7F4, dark: 0x1A1A19)
-        static let panel = DSColorToken(name: "panel", light: 0xDAD9D4, dark: 0x232322)
-        static let key = DSColorToken(name: "key", light: 0xF7F7F4, dark: 0x2A2A29)
+        static let background = DSColorToken(name: "background", light: 0xEBEBEB, dark: 0x000000)
+        static let surface = DSColorToken(name: "surface", light: 0xFFFFFF, dark: 0x1A1A1A)
+        static let panel = DSColorToken(name: "panel", light: 0xDBDBDB, dark: 0x262626)
+        static let key = DSColorToken(name: "key", light: 0xFFFFFF, dark: 0x2E2E2E)
         static let keyShadow = DSColorToken(name: "keyShadow", light: 0x000000, dark: 0x000000,
                                             lightOpacity: 0.18, darkOpacity: 0.60)
-        static let separator = DSColorToken(name: "separator", light: 0xC6C5BF, dark: 0x363634)
-        static let textPrimary = DSColorToken(name: "textPrimary", light: 0x121212, dark: 0xF2F2EF)
-        static let textSecondary = DSColorToken(name: "textSecondary", light: 0x5A5954, dark: 0x9E9D98)
+        static let separator = DSColorToken(name: "separator", light: 0xCCCCCC, dark: 0x3D3D3D)
+        static let textPrimary = DSColorToken(name: "textPrimary", light: 0x000000, dark: 0xFFFFFF)
+        static let textSecondary = DSColorToken(name: "textSecondary", light: 0x565656, dark: 0xA3A3A3)
         static let signal = DSColorToken(name: "signal", light: 0x1F3BD6, dark: 0x3350F0)
         static let onSignal = DSColorToken(name: "onSignal", both: 0xFFFFFF)
-        static let signalText = DSColorToken(name: "signalText", light: 0x1F3BD6, dark: 0x7D93FF)
-        static let knob = DSColorToken(name: "knob", light: 0x1E1E1E, dark: 0xE8E7E3)
-        static let knobMark = DSColorToken(name: "knobMark", light: 0x7D93FF, dark: 0x1F3BD6)
-        static let ledOff = DSColorToken(name: "ledOff", light: 0xBDBCB6, dark: 0x4A4A47)
+        static let signalText = DSColorToken(name: "signalText", light: 0x1F3BD6, dark: 0x8A9EFF)
+        static let knob = DSColorToken(name: "knob", light: 0x000000, dark: 0xFFFFFF)
+        static let knobMark = DSColorToken(name: "knobMark", light: 0xFFFFFF, dark: 0x000000)
+        static let ledOff = DSColorToken(name: "ledOff", light: 0xB8B8B8, dark: 0x5C5C5C)
         static let ledOK = DSColorToken(name: "ledOK", both: 0x3FD07A)
         /// The system red (`UIColor.systemRed`) as iOS 26 draws it, for the gallery's readout.
         /// `DSColor.danger` is the system color itself, so it follows any later retuning.
@@ -70,7 +73,7 @@ enum DSColor {
         static let cautionSoft = DSColorToken(name: "cautionSoft", light: 0x9A5200, dark: 0xE08C34,
                                               lightOpacity: 0.12, darkOpacity: 0.16)
         /// The ground at 88 % over a material, for floating bars before iOS 26.
-        static let chromeGlass = DSColorToken(name: "chromeGlass", light: 0xE8E7E3, dark: 0x0F0F0F,
+        static let chromeGlass = DSColorToken(name: "chromeGlass", light: 0xEBEBEB, dark: 0x000000,
                                               lightOpacity: 0.88, darkOpacity: 0.88)
 
         /// Two values the specification gives inline rather than as tokens: the shadow pressed into
@@ -106,10 +109,11 @@ enum DSColor {
     /// Field labels and meta lines.
     static let textSecondary = Tokens.textSecondary.color
     /// Klein blue, the one signal color: an active key, the primary key, a switch that is on, an LED.
+    /// Never on something that only informs, such as an archive number.
     static let signal = Tokens.signal.color
     /// Text and icons on `signal`.
     static let onSignal = Tokens.onSignal.color
-    /// The signal as text: object numbers, counters, the active tab.
+    /// The signal as text: a text button, a selected mark, the active tab.
     static let signalText = Tokens.signalText.color
     /// A dial's body.
     static let knob = Tokens.knob.color

@@ -28,6 +28,19 @@ enum DSAppearance {
     }
 }
 
+extension View {
+    /// A navigation bar control in the text color: Close, Edit, the gear, a menu. The signal blue
+    /// stays with the bar's one primary action, `dsProminent()`.
+    func dsBarItem() -> some View { tint(DSColor.textPrimary) }
+
+    /// The one primary action of a bar or an empty state, such as Save: white on the signal blue. The
+    /// fill is named here because the tint the screens inherit is the lighter blue made for text.
+    func dsProminent() -> some View { buttonStyle(.borderedProminent).tint(DSColor.signal) }
+
+    /// A system switch that is on fills with the signal blue, for the same reason as `dsProminent()`.
+    func dsSwitchTint() -> some View { tint(DSColor.signal) }
+}
+
 /// A section's mono caption over its content: "WHAT CHANGES".
 struct DSSectionLabel: View {
     let text: String

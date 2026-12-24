@@ -192,10 +192,10 @@ struct ComparisonViewer: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Copy") { UIPasteboard.general.string = diagnosticsText }
+                    Button("Copy") { UIPasteboard.general.string = diagnosticsText }.dsBarItem()
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { showDiagnostics = false }
+                    Button("Done") { showDiagnostics = false }.dsBarItem()
                 }
             }
         }

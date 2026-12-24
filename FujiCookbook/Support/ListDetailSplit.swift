@@ -37,6 +37,6 @@ struct ListDetailSplit<Column: View, Detail: View>: View {
             if !exists { compactColumn = .sidebar }
         }
         // On the container, so the toolbar and the swipe actions pick it up.
-        .tint(DSColor.signal)
+        .tint(DSColor.signalText)
     }
 }

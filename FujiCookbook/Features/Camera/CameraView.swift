@@ -161,7 +161,7 @@ struct CameraView: View {
             }
             .background(DSColor.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { if showsSlots { actionBar } }
-            .tint(DSColor.signal)
+            .tint(DSColor.signalText)
             .navigationBarTitleDisplayMode(.inline)
             .settingsToolbarItem()
             .toolbar {
@@ -172,7 +172,7 @@ struct CameraView: View {
                 }
                 if camera.session.isConnected {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("Disconnect") { Task { await camera.connector.disconnect() } }
+                        Button("Disconnect") { Task { await camera.connector.disconnect() } }.dsBarItem()
                     }
                 }
             }
@@ -674,7 +674,7 @@ struct CameraView: View {
         .navigationTitle("Restore Which Slot?")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { pendingBackup = nil } }
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { pendingBackup = nil }.dsBarItem() }
         }
     }
 
@@ -781,7 +781,7 @@ struct CameraView: View {
             HStack(spacing: DSSpacing.m) {
                 Image(systemName: systemImage)
                     .font(DSFont.headline)
-                    .foregroundStyle(DSColor.signalText)
+                    .foregroundStyle(DSColor.textPrimary)
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
@@ -918,7 +918,7 @@ struct CameraView: View {
         Button(action: action) {
             HStack(spacing: DSSpacing.m) {
                 Image(systemName: systemImage)
-                    .foregroundStyle(DSColor.signalText)
+                    .foregroundStyle(DSColor.textPrimary)
                     .frame(width: 24)
                 VStack(alignment: .leading, spacing: DSSpacing.xs) {
                     Text(title)

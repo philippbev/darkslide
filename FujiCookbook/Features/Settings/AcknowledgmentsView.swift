@@ -66,7 +66,7 @@ struct AcknowledgmentsView: View {
         case .paragraph(let text):
             Text(NoticeMarkdown.inline(text))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DSColor.textSecondary)
 
         case .code(let text):
             // License blocks are reproduced verbatim, so this is monospaced and never reflowed —

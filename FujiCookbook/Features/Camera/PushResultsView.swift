@@ -23,21 +23,21 @@ struct PushResultsView: View {
 
                         if result.nameOutcome == .written, let name = result.nameApplied {
                             Label("Named “\(name)”", systemImage: "textformat")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         } else if let nameOutcome = result.nameOutcome {
                             Label("Slot name: \(describe(nameOutcome))", systemImage: "textformat")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         }
                         // The value, not just the status: a passthrough writes the slot's own D192
                         // back and verifies against itself, so "Written and verified" alone could
                         // sit over a film simulation the recipe never asked for.
                         if let sim = result.filmSimulationReadBack {
                             Label("Film simulation now: \(sim.displayName)", systemImage: "camera.filters")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         }
                         if let dr = result.dynamicRangeReadBack {
                             Label("Dynamic range now: \(dr.displayName)", systemImage: "circle.lefthalf.filled")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         }
                         ForEach(result.advisories, id: \.self) { advisory in
                             Label(advisory, systemImage: "exclamationmark.triangle")
@@ -47,16 +47,16 @@ struct PushResultsView: View {
                         // because nothing went wrong. See `SlotWriteResult.imageSizeFixedByBank`.
                         ForEach(result.notes, id: \.self) { note in
                             Label(note, systemImage: "info.circle")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         }
                         if !result.clampedFields.isEmpty {
                             Label("Clamped: \(result.clampedFields.joined(separator: ", "))",
                                   systemImage: "arrow.down.right.and.arrow.up.left")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(DSColor.textSecondary)
                         }
                         if !result.unsupportedOnModel.isEmpty {
                             outcomeLabel("Not supported on this model", result.unsupportedOnModel,
-                                         "minus.circle", Color.secondary)
+                                         "minus.circle", DSColor.textSecondary)
                         }
 
                         // Each failure kind gets its own line: one shared label would tell a tester
@@ -76,13 +76,13 @@ struct PushResultsView: View {
                                      result.toningZeroRefusalHint].compactMap { $0 }, id: \.self) { hint in
                                 Text(hint)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(DSColor.textSecondary)
                                     .padding(.leading, 20)
                             }
                         }
                         if !result.notAttempted.isEmpty {
                             outcomeLabel("Never attempted", result.notAttempted,
-                                         "circle.dashed", Color.secondary)
+                                         "circle.dashed", DSColor.textSecondary)
                         }
                         let uncertain = result.fields.filter { $0.outcome == .outcomeUnknown || $0.outcome == .unverified }
                         if !uncertain.isEmpty {
@@ -98,12 +98,13 @@ struct PushResultsView: View {
                         // camera clamp the value because of some other setting?).
                         ForEach(result.mismatches, id: \.code) { mismatch in
                             Label(mismatch.detail, systemImage: "curlybraces")
-                                .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                                .font(.caption2.monospaced()).foregroundStyle(DSColor.textSecondary)
                                 .textSelection(.enabled)
                         }
                     }
                 }
             }
+            .paperBackground()
             .navigationTitle("Push Results")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -116,11 +117,13 @@ struct PushResultsView: View {
                     } label: {
                         Label(didCopy ? "Copied" : "Copy", systemImage: didCopy ? "checkmark" : "doc.on.doc")
                     }
+                    .dsBarItem()
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     ShareLink(item: report) { Label("Share", systemImage: "square.and.arrow.up") }
+                        .dsBarItem()
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() }
             }
         }
     }

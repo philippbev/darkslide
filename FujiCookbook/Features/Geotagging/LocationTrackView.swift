@@ -29,11 +29,11 @@ struct LocationTrackView: View {
             .padding(DSSpacing.screenMargin)
         }
         .background(DSColor.background.ignoresSafeArea())
-        .tint(DSColor.signal)
+        .tint(DSColor.signalText)
         .navigationTitle("Location Track")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() } }
+            ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() }.dsBarItem() }
         }
         .safeAreaInset(edge: .bottom) {
             DSFloatingActionBar {
@@ -172,9 +172,10 @@ struct CameraClockOffsetView: View {
                 Button("Reset to In Sync") { offset = 0 }.disabled(offset == 0)
             }
         }
+        .paperBackground()
         .navigationTitle("Camera Clock")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() } }
     }
 }
 

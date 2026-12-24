@@ -51,14 +51,15 @@ struct ImportReviewView: View {
                     }
                 }
             }
+            .paperBackground()
             .navigationTitle("Import Recipes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") { dismiss() }.dsBarItem()
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Import") { performImport() }
+                    Button("Import") { performImport() }.dsProminent()
                 }
             }
             .alert("Couldn't Import Recipes", isPresented: Binding(isPresent: $importFailure)) {
@@ -84,7 +85,7 @@ struct ImportReviewView: View {
                       systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             } else {
-                Text(RecipeSettingsFormatter.summary(for: portable.settings)).font(.subheadline).foregroundStyle(.secondary)
+                Text(RecipeSettingsFormatter.summary(for: portable.settings)).font(.subheadline).foregroundStyle(DSColor.textSecondary)
             }
             if let match,
                let warning = Self.overwriteWarning(incoming: portable.settings, existing: match.existing.settings,

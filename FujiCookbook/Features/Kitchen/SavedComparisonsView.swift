@@ -77,7 +77,7 @@ struct SavedComparisonsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(photo.sourceFilename).font(.headline).lineLimit(1).truncationMode(.middle)
                 Text("\(versions.count) version\(versions.count == 1 ? "" : "s")")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(DSColor.textSecondary)
                 // Comparison runs develop downscaled — say so, so a preview isn't mistaken for the
                 // full-resolution file a Develop run produces.
                 if versions.contains(where: \.isComparisonPreview) {
@@ -108,8 +108,8 @@ struct SavedComparisonsView: View {
             if let version, let image = ThumbnailCache.thumbnail(uuid: version.uuid, data: version.thumbnailData) {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                RoundedRectangle(cornerRadius: 8).fill(.quaternary)
-                    .overlay { Image(systemName: "photo").foregroundStyle(.secondary) }
+                RoundedRectangle(cornerRadius: 8).fill(DSColor.panel)
+                    .overlay { Image(systemName: "photo").foregroundStyle(DSColor.textSecondary) }
             }
         }
         .frame(width: size, height: size)

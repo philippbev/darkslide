@@ -46,7 +46,7 @@ struct DesignSystemGallery: View {
                 }
             }
         }
-        .tint(DSColor.signal)
+        .tint(DSColor.signalText)
         .navigationTitle("Design System")
         .navigationBarTitleDisplayMode(.inline)
     }

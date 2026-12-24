@@ -98,6 +98,7 @@ struct DevelopView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Disconnect") { Task { await camera.connector.disconnect() } }
                         .disabled(isCooking)
+                        .dsBarItem()
                 }
             }
         }
@@ -207,7 +208,7 @@ struct DevelopView: View {
         // A note in place of the button, because a disabled tinted row still reads as tappable.
         if let reason = probeBlockedReason {
             Text(reason)
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(DSColor.textSecondary)
         } else {
             Button {
                 probeDynamicRange()

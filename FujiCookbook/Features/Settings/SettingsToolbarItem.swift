@@ -33,6 +33,7 @@ private struct SettingsToolbarItem: ViewModifier {
                         Image(systemName: "gearshape")
                     }
                     .accessibilityLabel("Settings")
+                    .dsBarItem()
                 }
             }
             .sheet(isPresented: $isPresented) { SettingsView() }

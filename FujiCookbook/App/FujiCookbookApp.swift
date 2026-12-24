@@ -72,7 +72,7 @@ struct FujiCookbookApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .tint(DSColor.signal)
+                .tint(DSColor.signalText)
                 // On the windows rather than through `.preferredColorScheme`: going back to System
                 // through that modifier leaves an open sheet — Settings itself — in the old style.
                 .onChange(of: appearance, initial: true) { _, choice in

@@ -77,7 +77,7 @@ struct CameraPropertyReportView: View {
         .navigationTitle("Property Report")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() }
         }
         .onAppear {
             // Default to a slot that has something in it — an empty slot's descriptors say little.

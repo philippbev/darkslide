@@ -58,10 +58,11 @@ struct RecipeEditorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) { cancel() }
+                Button("Cancel", role: .cancel) { cancel() }.dsBarItem()
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { save() }
+                    .dsProminent()
                     .disabled(!draft.canSave)
             }
         }
@@ -85,6 +86,7 @@ struct RecipeEditorView: View {
             TextField("Author (optional)", text: $draft.credit)
                 .textInputAutocapitalization(.words)
             Toggle(isOn: $draft.isFavorite) { Label("Favorite", systemImage: "star") }
+                .dsSwitchTint()
         } footer: {
             Text("Who the recipe is by — a photographer, a blog, a YouTube channel. Shown on the recipe and in exported files. Leave blank for your own recipes.")
         }

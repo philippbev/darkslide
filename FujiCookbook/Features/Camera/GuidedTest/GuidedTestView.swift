@@ -225,6 +225,7 @@ struct GuidedTestView: View {
             }
             .disabled(isRunning)
             .accessibilityLabel("Test options")
+            .dsBarItem()
         }
     }
 

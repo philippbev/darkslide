@@ -13,9 +13,11 @@ struct OwnedCamerasView: View {
                     Section(generation.settingsTitle) {
                         ForEach(bodies) { row($0) }
                     }
+                    .listRowBackground(DSColor.surface)
                 }
             }
         }
+        .paperBackground()
         .navigationTitle("My Cameras")
         .navigationBarTitleDisplayMode(.inline)
     }

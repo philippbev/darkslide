@@ -1,6 +1,6 @@
-# Filmcard – Design-System v2.7
+# Filmcard – Design-System v2.8
 
-Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum Rollout der Rezepte-Liste; v2.3: App-Icon; v2.4: Name „Darkslide“, Leitmetapher Fotolabor, vier Tabs, Rolls statt Chapters, Dumpling-Icon verworfen; v2.5: neues App-Icon „Rezeptkarte im Entwicklertank“; v2.6: App-Icon in Icon Composer fertig, acht Ebenen; **v2.7: neues App-Icon „Rezeptkarte schwebt im Bad“ mit Lichtnetz, sieben Ebenen**). Quelle: Canvas „Fuji Cookbook – Design-Richtung“ (claude.ai), Artboards „Grundlagen v2“, „Rezepte“, „Rezept als Archivkarte“, „Kamera als Instrument“, „Import“; App-Icon: Design-Fläche „Darkslide – App-Icon Skizzen“ (Artboard „K1 – Lichtnetz“) und `AppIcon.icon`. Ablage im Repo: `docs/fork/design-system.md`. Ersetzt v1 vollständig.
+Stand: 15.11.2026 (v2.1: Rückfragen aus Claude Code; v2.2: Entscheidungen zum Rollout der Rezepte-Liste; v2.3: App-Icon; v2.4: Name „Darkslide“, Leitmetapher Fotolabor, vier Tabs, Rolls statt Chapters, Dumpling-Icon verworfen; v2.5: neues App-Icon „Rezeptkarte im Entwicklertank“; v2.6: App-Icon in Icon Composer fertig, acht Ebenen; **v2.7: neues App-Icon „Rezeptkarte schwebt im Bad“ mit Lichtnetz, sieben Ebenen**; **v2.8, 24.12.2026: neutrale Palette ohne Farbstich, Blau nur noch für Aktives und die Hauptaktion**). Quelle: Canvas „Fuji Cookbook – Design-Richtung“ (claude.ai), Artboards „Grundlagen v2“, „Rezepte“, „Rezept als Archivkarte“, „Kamera als Instrument“, „Import“; App-Icon: Design-Fläche „Darkslide – App-Icon Skizzen“ (Artboard „K1 – Lichtnetz“) und `AppIcon.icon`. Ablage im Repo: `docs/fork/design-system.md`. Ersetzt v1 vollständig.
 
 ## Name, Leitmetapher und Struktur (v2.4)
 **App-Name: Filmcard** (seit 24.12.2026): die Rezeptkarte im Filmarchiv, passend zum App-Icon. Kein „Fuji“ im Namen. Der frühere Name Darkslide entfiel, weil im App Store schon „Darkslide: Camera Import“ steht.
@@ -30,35 +30,37 @@ Der Tab „Ideen“ aus früheren Fassungen existiert nicht. Offen: Suche als ei
 - **iOS bleibt Basis:** NavigationStack, Sheets, Listen-Scrolling, Suche, System-Tab-Bar (ab iOS 26 Liquid Glass hinter Availability-Check, darunter Standard-TabView), Systemdialoge. Keine Nachbauten von Systemkomponenten.
 - **Technisches Archiv:** Rezepte sind Archivobjekte mit Objektnummer (z. B. „034“), Datenblatt in Rasterfeldern, eckige Karten mit 1.5-pt-Linie in Textfarbe, Mono-Feldbeschriftungen in Versalien, Strichcode als Dekor.
 - **Hardware-Instrument:** Kamera-Funktionen sind Bedienelemente: Tasten mit Radius 14 und Schlagschatten, Status-LEDs, Drehregler mit Skala, eckige Schalter, ein Geräte-Panel.
-- **Signalfarbe Klein-Blau** – die einzige Akzentfarbe. Farbe sonst nur für Filmsimulationen.
+- **Signalfarbe Klein-Blau** – die einzige Akzentfarbe, nur für Aktives, Antippbares im Text und die Hauptaktion. Farbe sonst nur für Filmsimulationen.
 - Hell und dunkel gleichwertig, folgt dem System.
 
 Regeln: Werte nur durch Abstand trennen, **kein „·“ als Trenner**. Keine Verläufe, Texturen oder dekorative Unschärfe. **Ausnahmen:** Systemmaterial bzw. Liquid Glass für schwebende Leisten (Tab-Bar, FloatingActionBar) und das App-Icon (Icon Composer) ist erlaubt, sonst nirgends; das Lichtnetz im App-Icon ist die einzige Textur. **Keine Anspielungen auf Leica** (Skalen, Typo, Rot). Touch-Ziele ≥ 44 pt, Kontrast Text ≥ 4.5:1 (große Zahlen ≥ 3:1).
 
 ## Farben (semantische Tokens)
 
+**Palette „Neutral mit Blau“ (Entscheidung 24.12.2026):** Alle Grautöne sind reines Grau (R = G = B), dazu Weiß und Schwarz. Kein Beige und kein Creme, auch keine kühl getönten Grautöne: Die Fläche um Fotos und Filmfarben soll neutral sein. Blau trägt nur, was aktiv oder ausgewählt ist, die Hauptaktion und Text-Buttons. Was nur informiert (Archivnummern, Zähler, Werte, Symbole in Zeilen), ist `textPrimary`. In der Navigationsleiste sind Knöpfe `textPrimary` (`dsBarItem()`); nur ihre eine Hauptaktion („+“, Save, Import …) ist blau gefüllt mit weißer Schrift (`dsProminent()`); ein „Done“, das nur schließt, ist keine Hauptaktion. Der geerbte Tint und `AccentColor` sind `signalText`, weil das System damit Text und Symbole zeichnet; blaue Flächen nennen `signal` ausdrücklich. `testGraysAreNeutral` prüft die Grautöne. Nebentext nutzt `textSecondary` statt `.secondary`: Das Systemgrau ist bläulich und auf dem Grund zu schwach. Ausnahme sind Ansichten über Fotos.
+
 | Token | Hell | Dunkel | Verwendung |
 |---|---|---|---|
-| `background` (Gehäuse) | `#E8E7E3` | `#0F0F0F` | Screen-Grund |
-| `surface` (Karte) | `#F7F7F4` | `#1A1A19` | Archivkarten, Listen |
-| `panel` | `#DAD9D4` | `#232322` | Geräte-Panel, Suchfeld, aktiver Tab-Hintergrund |
-| `key` (Taste) | `#F7F7F4` | `#2A2A29` | Fläche inaktiver Tasten |
+| `background` (Gehäuse) | `#EBEBEB` | `#000000` | Screen-Grund |
+| `surface` (Karte) | `#FFFFFF` | `#1A1A1A` | Archivkarten, Listen |
+| `panel` | `#DBDBDB` | `#262626` | Geräte-Panel, Suchfeld, aktiver Tab-Hintergrund |
+| `key` (Taste) | `#FFFFFF` | `#2E2E2E` | Fläche inaktiver Tasten |
 | `keyShadow` | `#000` @ 18 % | `#000` @ 60 % | Schlagschatten unter Tasten (y 2–3, kein Blur) |
-| `separator` | `#C6C5BF` | `#363634` | feine Linien in Datenblättern (1 pt) |
+| `separator` | `#CCCCCC` | `#3D3D3D` | feine Linien in Datenblättern (1 pt) |
 | `rule` | = `textPrimary` | = `textPrimary` | Archiv-Rahmen und Tabellenlinien (1.5 pt) |
-| `textPrimary` | `#121212` | `#F2F2EF` | Text |
-| `textSecondary` | `#5A5954` | `#9E9D98` | Feldlabels, Metazeilen |
+| `textPrimary` | `#000000` | `#FFFFFF` | Text |
+| `textSecondary` | `#565656` | `#A3A3A3` | Feldlabels, Metazeilen |
 | `signal` | `#1F3BD6` | `#3350F0` | aktive Taste, Primär-Button, Schalter an, LED |
 | `onSignal` | `#FFFFFF` | `#FFFFFF` | Text/Icons auf `signal` |
-| `signalText` | `#1F3BD6` | `#7D93FF` | Signal als Text: Objektnummern, Zähler, aktiver Tab |
-| `knob` | `#1E1E1E` | `#E8E7E3` | Drehregler-Körper |
-| `knobMark` | `#7D93FF` | `#1F3BD6` | Zeiger auf dem Regler |
-| `ledOff` | `#BDBCB6` | `#4A4A47` | LED aus |
+| `signalText` | `#1F3BD6` | `#8A9EFF` | Signal als Text: Text-Buttons, Auswahl, aktiver Tab |
+| `knob` | `#000000` | `#FFFFFF` | Drehregler-Körper |
+| `knobMark` | `#FFFFFF` | `#000000` | Zeiger auf dem Regler |
+| `ledOff` | `#B8B8B8` | `#5C5C5C` | LED aus |
 | `ledOK` | `#3FD07A` | `#3FD07A` | Verbindung steht |
 | `danger` | Systemrot | Systemrot | nur zerstörende Aktionen (Löschen), über `role: .destructive`; nie als Deko |
 | `chromeGlass` | `background` @ 88 % + Material | dito | schwebende Leisten < iOS 26 |
 
-`AccentColor` im Asset-Katalog wird **erst in Phase 5** auf `signal` gesetzt (sonst färbt es sofort alle alten Views um). Umsetzung als Color Sets (Any/Dark) oder Helper `Color(light:dark:)` über `UIColor { traits in … }`.
+`AccentColor` im Asset-Katalog steht auf `signalText`. Umsetzung als Color Sets (Any/Dark) oder Helper `Color(light:dark:)` über `UIColor { traits in … }`.
 
 ## Farben der Filmsimulationen
 Jede Simulation hat eine feste Farbe mit Kürzel. Verwendung: Farbfläche/Spalte an Rezepten, Kürzel-Badge im Import. Text darauf in der angegebenen Farbe.
@@ -76,7 +78,7 @@ Jede Simulation hat eine feste Farbe mit Kürzel. Verwendung: Farbfläche/Spalte
 | Pro Neg Std | PNS | `#B9B3A6` | `#121212` |
 | Pro Neg Hi | PNH | `#C98F84` | `#121212` |
 | Eterna Bleach Bypass | EBB | `#8E9A92` | `#121212` |
-| Acros (inkl. Ye/R/G-Filter) | ACR | hell `#121212`, dunkel `#F2F2EF` | hell `#FFFFFF`, dunkel `#121212` |
+| Acros (inkl. Ye/R/G-Filter) | ACR | hell `#000000`, dunkel `#FFFFFF` | hell `#FFFFFF`, dunkel `#000000` |
 | Monochrom (inkl. Ye/R/G-Filter) | MON | wie ACR | wie ACR |
 | Sepia | SEP | `#8A5A3C` | `#FFFFFF` |
 
@@ -89,7 +91,7 @@ SF Pro und SF Mono über Dynamic Type.
 
 | Token | SwiftUI | Default |
 |---|---|---|
-| `objectNumber` | `.system(size: 64, weight: .heavy)` + `.monospacedDigit()`, Tracking −0.04 em, `signalText` | 64 Heavy (Liste 26, Kopfzeile 52) |
+| `objectNumber` | `.system(size: 64, weight: .heavy)` + `.monospacedDigit()`, Tracking −0.04 em, `textPrimary` | 64 Heavy (Liste 26, Kopfzeile 52) |
 | `largeTitle` | `.largeTitle.weight(.heavy)`, Tracking −0.03 em | 34 Heavy |
 | `title` | `.title.weight(.heavy)` | 28–30 Heavy |
 | `headline` | `.headline.weight(.bold)` | 17 Bold |
@@ -121,14 +123,14 @@ Alle Komponenten und Dateien tragen das Präfix **DS** (z. B. `DSHardwareKey`, `
 **DataFieldRow** – Reihe gleich breiter Felder mit `fieldLabel` über `valueMono`, getrennt durch 1.5-pt-Linien (z. B. ARCHIV 024 | KAMERA 5/7; QUELLE | MODUS | AUSWAHL).
 **RecipeRow** – Grid: Simulationsspalte 52 pt (Kürzel oben, Nummer unten) | Name (`headline`, 1 Zeile) + `metaMono` | Slot-Badge (kleine HardwareKey-Optik mit LED + „C1“). Zeilen getrennt durch 1.5 pt, gesamte Liste in einem Archivrahmen.
 **Barcode** – rein dekorativ, aus der Rezept-ID deterministisch erzeugte Strichbreiten 1–3 pt, Höhe 24–28, `accessibilityHidden(true)`.
-**ContactSheet** (Import) – 3 Spalten, Abstand 3 auf `textPrimary`-Grund im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
+**ContactSheet** (Import) – 3 Spalten, Abstand 3 auf schwarzem Grund (`filmEdge`, in beiden Modi) im Archivrahmen. Kachel: Bildnummer unten links (Mono 10 auf Schwarz), Simulations-Kürzel oben links (Farbe der Simulation), Auswahlkästchen oben rechts (20 pt, Radius 5, weißer Rand, an = `signal` mit weißem Haken). Abgewählt = 40 % Deckkraft. Tageskopf `metaMono` mit Bildbereich rechts („0142–0150“).
 **Tag** – eckig, Rahmen 1.5, `metaMono` 11 Bold (z. B. Roll STREET).
 **FloatingActionBar** – unten, Material/Glass, Trennlinie oben, Mono-Statuszeile (z. B. „ZIEL C3   SCHREIBEN  ZURÜCKLESEN  PRÜFEN“) + Primär-Taste. Eine Statuszeile und eine Tastenreihe, mehr nicht: Ohne Kamera wird die Primär-Taste zu „Connect Camera“, statt gesperrt über einem Link zu stehen. So bleibt die Leiste auf den kurzen Displays des iPhone Duo flach.
 
 **Liste + Detail** – `ListDetailSplit`: eine einzige `NavigationSplitView` für jede Breite. Nie zwei Layouts je nach Größenklasse austauschen, sonst gehen beim Auf- und Zuklappen des iPhone Duo offene Ansichten und Eingaben verloren. Aus demselben Grund hängen Sheets mit Eingaben (Editor, Laden, Umbenennen) außen an der `ListDetailSplit`, nicht in der Detail-Ansicht.
 
 ## Screens (Referenz-PNGs folgen in `docs/fork/design/`; bis dahin gilt der Text)
-1. **Recipes** – Toolbar mit Systemknöpfen (unter iOS 26 Glas, „+“ darf Glas-Knopf mit blauem Symbol sein), Large Title + DataFieldRow (ARCHIV | KAMERA), eine horizontal scrollende Reihe Text-Tasten mit LED: zuerst die Filter (Alle, Favoriten, Kameras, Filmsimulationen), dann nach einem Trenner die Rolls; genau eine Taste aktiv. RecipeRow-Liste. **Suche bleibt unten** (Daumenbereich, iOS-26-Muster). System-Tab-Bar mit den vier Tabs aus v2.4.
+1. **Recipes** – Toolbar mit Systemknöpfen (unter iOS 26 Glas, „+“ ist als Hauptaktion blau gefüllt, die übrigen Knöpfe sind `textPrimary`), Large Title + DataFieldRow (ARCHIV | KAMERA), eine horizontal scrollende Reihe Text-Tasten mit LED: zuerst die Filter (Alle, Favoriten, Kameras, Filmsimulationen), dann nach einem Trenner die Rolls; genau eine Taste aktiv. RecipeRow-Liste. **Suche bleibt unten** (Daumenbereich, iOS-26-Muster). System-Tab-Bar mit den vier Tabs aus v2.4.
 2. **Rezept-Detail** – ArchiveCard wie oben, Tags, FloatingActionBar „Auf Kamera laden“ + Teilen.
 3. **Camera** – Large Title, DevicePanel, SlotKey-Raster C1–C7 + Import-Kachel, Archivkarte des gewählten Slots mit drei Knobs (FARBE, KORN, DYNAMIK), FloatingActionBar „Rezept in C3 laden“ + „Rückgängig“.
 4. **Light Table (Import)** – DataFieldRow (QUELLE | MODUS | AUSWAHL n/m), Panel „Standort aus Aufzeichnung“ mit HardwareSwitch, ContactSheet nach Tagen, FloatingActionBar mit Ziel + „N Bilder importieren“, oben „ALLE/KEINE“.

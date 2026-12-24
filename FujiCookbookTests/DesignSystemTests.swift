@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import UniformTypeIdentifiers
 @testable import FujiCookbook
 
 /// Guards what the design system promises and no screen can check by eye in both modes at once:
@@ -27,6 +28,7 @@ final class DesignSystemTests: XCTestCase {
         (Tokens.caution, Tokens.background),
         (Tokens.caution, Tokens.surface),
         (Tokens.signalText, Tokens.surface),
+        (Tokens.signalText, Tokens.panel),
         (Tokens.filmEdgeText, Tokens.filmEdge)
     ]
 
@@ -70,10 +72,27 @@ final class DesignSystemTests: XCTestCase {
         }
     }
 
+    /// The ground, the surfaces and the text carry no tint, warm or cool: red, green and blue are
+    /// equal in each. Only the signal, the LED, danger and caution have a hue.
+    func testGraysAreNeutral() {
+        let hued: Set<String> = ["signal", "signalText", "ledOK", "danger", "caution", "cautionSoft"]
+        for token in Tokens.all where !hued.contains(token.name) {
+            for scheme in schemes {
+                let hex = token.hex(for: scheme)
+                XCTAssertTrue((hex >> 16) & 0xFF == (hex >> 8) & 0xFF && (hex >> 8) & 0xFF == hex & 0xFF,
+                              "\(token.name) in \(scheme) is #\(String(format: "%06X", hex))")
+            }
+        }
+    }
+
     func testTokensMatchTheSpecification() {
+        XCTAssertEqual(Tokens.background.light, 0xEBEBEB)
+        XCTAssertEqual(Tokens.background.dark, 0x000000)
+        XCTAssertEqual(Tokens.surface.light, 0xFFFFFF)
+        XCTAssertEqual(Tokens.surface.dark, 0x1A1A1A)
         XCTAssertEqual(Tokens.signal.light, 0x1F3BD6)
         XCTAssertEqual(Tokens.signal.dark, 0x3350F0)
-        XCTAssertEqual(Tokens.signalText.dark, 0x7D93FF)
+        XCTAssertEqual(Tokens.signalText.dark, 0x8A9EFF)
         XCTAssertEqual(Tokens.keyShadow.lightOpacity, 0.18)
         XCTAssertEqual(Tokens.keyShadow.darkOpacity, 0.60)
         XCTAssertEqual(Tokens.chromeGlass.light, Tokens.background.light)
@@ -81,6 +100,24 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(Tokens.chromeGlass.lightOpacity, 0.88)
         XCTAssertEqual(Tokens.caution.light, 0x9A5200)
         XCTAssertEqual(Tokens.caution.dark, 0xE08C34)
+    }
+
+    /// The system draws text and symbols in the accent color, so it is the signal as text: the fill's
+    /// darker blue falls below 4.5:1 on the dark ground.
+    func testAccentColorIsTheSignalAsText() throws {
+        let accent = try XCTUnwrap(UIColor(named: "AccentColor"))
+        for (style, scheme) in [(UIUserInterfaceStyle.light, ColorScheme.light), (.dark, .dark)] {
+            let resolved = accent.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
+            XCTAssertEqual(hex(of: resolved), Tokens.signalText.hex(for: scheme), "\(scheme)")
+        }
+    }
+
+    @MainActor
+    func testTheFilePickerFillsWithTheSignalBlue() {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json])
+        picker.useSignalFill()
+        let dark = picker.view.tintColor.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        XCTAssertEqual(hex(of: dark), Tokens.signal.hex(for: .dark))
     }
 
     /// `danger` is the system red itself, which iOS may retune between versions, so this reads the
@@ -152,12 +189,12 @@ final class DesignSystemTests: XCTestCase {
         }
         let acros = FilmSimulation.acros.dsStyle
         XCTAssertEqual([acros.fill.light, acros.fill.dark, acros.text.light, acros.text.dark],
-                       [0x121212, 0xF2F2EF, 0xFFFFFF, 0x121212])
+                       [0x000000, 0xFFFFFF, 0xFFFFFF, 0x000000])
     }
 
     /// The specification keeps every simulation color away from the signal blue, so blue always
     /// means "active". Measured against `signal` as specified; Provia's pale blue does come close
-    /// to `signalText` in dark mode (#8FB8E8 against #7D93FF), an open point in the specification.
+    /// to `signalText` in dark mode (#8FB8E8 against #8A9EFF), an open point in the specification.
     func testNoSimulationColorIsCloseToTheSignal() {
         func distance(_ a: UInt32, _ b: UInt32) -> Double {
             let channels = [16, 8, 0].map { (Double((a >> $0) & 0xFF), Double((b >> $0) & 0xFF)) }
@@ -216,6 +253,35 @@ final class DesignSystemTests: XCTestCase {
             XCTAssertEqual(step.value.truncatingRemainder(dividingBy: 4), 0, step.name)
         }
         XCTAssertEqual(DSSpacing.scale.map(\.value), DSSpacing.scale.map(\.value).sorted())
+    }
+
+    /// The placeholder behind a photo is light in light mode. A photo that isn't selected must dim
+    /// toward the black sheet and not let that placeholder through.
+    @MainActor
+    func testAnUnselectedFrameDoesNotShowThePlaceholderThroughThePhoto() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let black = UIGraphicsImageRenderer(size: CGSize(width: 90, height: 90), format: format).image {
+            UIColor.black.setFill()
+            $0.fill(CGRect(x: 0, y: 0, width: 90, height: 90))
+        }
+        for scheme in schemes {
+            let renderer = ImageRenderer(content:
+                DSContactSheetTile(image: Image(uiImage: black), frameNumber: "0142", isSelected: false)
+                    .frame(width: 90, height: 90)
+                    .background(DSColor.filmEdge)
+                    .environment(\.colorScheme, scheme))
+            let tile = try XCTUnwrap(renderer.cgImage)
+            // The center carries no label or checkbox, so it shows the photo alone.
+            let center = try XCTUnwrap(tile.cropping(to: CGRect(x: tile.width / 2, y: tile.height / 2,
+                                                                width: 1, height: 1)))
+            var pixel = [UInt8](repeating: 255, count: 4)
+            let context = try XCTUnwrap(CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8,
+                                                  bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.draw(center, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            XCTAssertLessThan(pixel[0], 5, "\(scheme)")
+        }
     }
 
     func testRadiiAndLinesMatchTheSpecification() {

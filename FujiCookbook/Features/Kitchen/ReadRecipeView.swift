@@ -60,6 +60,7 @@ struct ReadRecipeView: View {
                         Button { showPhotoPicker = true } label: { Label("Choose a Photo", systemImage: "photo") }
                         Button { showFilePicker = true } label: { Label("Browse Files…", systemImage: "folder") }
                     }
+                    .dsBarItem()
                 }
             }
         }
@@ -167,7 +168,7 @@ struct ReadRecipeView: View {
                 showPhotoPicker = source == .photos
                 showFilePicker = source == .files
             }
-            .buttonStyle(.borderedProminent)
+            .dsProminent()
         }
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
@@ -447,7 +448,7 @@ struct ReadRecipeView: View {
 
     private func tierStyle(_ tier: RecipeMatchResult.Tier) -> (fill: Color, tint: Color, icon: String) {
         switch tier {
-        case .exact: return (DSColor.panel, DSColor.signal, "checkmark.seal.fill")
+        case .exact: return (DSColor.panel, DSColor.signalText, "checkmark.seal.fill")
         case .close: return (DSColor.cautionSoft, DSColor.caution, "checkmark.seal")
         case .closest, .none: return (DSColor.panel, DSColor.textSecondary, "questionmark.circle")
         }
@@ -489,7 +490,7 @@ struct ReadRecipeView: View {
             return DSColor.textSecondary.opacity(0.3)
         }
         switch row.verdict {
-        case .same: return DSColor.signal
+        case .same: return DSColor.signalText
         case .different, .missingInRecipe: return DSColor.caution
         case .missingInPhoto, .notCompared: return DSColor.textSecondary.opacity(0.3)
         }

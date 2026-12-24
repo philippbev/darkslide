@@ -57,7 +57,7 @@ struct SettingsView: View {
 
     private var syncStatus: (text: String, icon: String, color: Color) {
         if !cloudStoreState.isCloudKit {
-            return ("Local only", "icloud.slash", .secondary)
+            return ("Local only", "icloud.slash", DSColor.textSecondary)
         } else if !signedInToICloud {
             return ("Not signed in to iCloud", "exclamationmark.icloud", DSColor.caution)
         } else {
@@ -71,11 +71,11 @@ struct SettingsView: View {
             LabeledContent("Signed in to iCloud", value: signedInToICloud ? "Yes" : "No")
             Text("To delete existing iCloud data, open iOS Settings → your name → iCloud → Manage Account Storage.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DSColor.textSecondary)
             if case .fellBack(let failure) = cloudStoreState {
                 Text(failure.deviceOnlyDescription)
                     .font(.footnote.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                     .textSelection(.enabled)
             }
         }
@@ -129,6 +129,7 @@ struct SettingsView: View {
     private var iCloudSection: some View {
         Section {
             Toggle("Sync with iCloud", isOn: $iCloudSyncEnabled)
+                .dsSwitchTint()
             LabeledContent("Status") {
                 Label(syncStatus.text, systemImage: syncStatus.icon)
                     .foregroundStyle(syncStatus.color)
@@ -180,15 +181,21 @@ struct SettingsView: View {
 
         // Headerless on purpose: a continuation of the section above, and a header here would sit
         // two rows from the "Diagnostics" header on `diagnosticModeSection` and read as its twin.
+        let clearDisabled = diagnosticsCleared || camera.session.status.isBusy
         Section {
             Button(role: .destructive) {
                 recoveryBackups = GuidedRecoveryStore.allRecords()
                 showingDiagnosticsClearConfirm = true
             } label: {
-                Label(diagnosticsCleared ? "Diagnostics Cleared" : "Clear Diagnostics",
-                      systemImage: diagnosticsCleared ? "checkmark" : "trash")
+                Label {
+                    Text(diagnosticsCleared ? "Diagnostics Cleared" : "Clear Diagnostics")
+                } icon: {
+                    // A list row draws its icon in the inherited tint, not in the destructive red.
+                    Image(systemName: diagnosticsCleared ? "checkmark" : "trash")
+                        .foregroundStyle(clearDisabled ? DSColor.textSecondary : DSColor.danger)
+                }
             }
-            .disabled(diagnosticsCleared || camera.session.status.isBusy)
+            .disabled(clearDisabled)
             if let recoveryExportStatus {
                 Text(recoveryExportStatus).font(.caption).foregroundStyle(DSColor.textSecondary)
             }
@@ -245,11 +252,12 @@ struct SettingsView: View {
     private var diagnosticModeSection: some View {
         Section {
             Toggle("Show Diagnostic Tools", isOn: $diagnosticMode)
+                .dsSwitchTint()
             if diagnosticMode {
                 Label("Diagnostic tools are on the Camera and Darkroom tabs. Turning this off disconnects the Demo Camera.",
                       systemImage: "wrench.and.screwdriver")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                 NavigationLink {
                     DesignSystemGallery()
                 } label: {
@@ -274,25 +282,30 @@ struct SettingsView: View {
 
     private var form: some View {
         Form {
-            displaySection
+            // The rows name their ground too: the system's grouped gray has a blue cast.
+            Group {
+                displaySection
 
-            myCamerasSection
+                myCamerasSection
 
-            iCloudSection
+                iCloudSection
 
-            backupSection
+                backupSection
 
-            helpSection
+                helpSection
 
-            diagnosticModeSection
+                diagnosticModeSection
 
-            aboutSection
+                aboutSection
+            }
+            .listRowBackground(DSColor.surface)
         }
+        .paperBackground()
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Done") { dismiss() }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Done") { dismiss() }.dsBarItem()
             }
         }
     }
@@ -418,7 +431,7 @@ struct SettingsView: View {
         Section {
             // A note in place of the button, because a disabled tinted row still reads as tappable.
             if recipeCount == 0 {
-                Text("Your library has no recipes to export yet.").foregroundStyle(.secondary)
+                Text("Your library has no recipes to export yet.").foregroundStyle(DSColor.textSecondary)
             } else {
                 Button { startBackup() } label: {
                     Label("Export Recipes and Rolls…", systemImage: "square.and.arrow.up.on.square")

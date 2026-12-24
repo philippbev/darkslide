@@ -16,7 +16,7 @@ private struct SliderRow: View {
                 Text(format(value))
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
-                    .foregroundStyle(DSColor.signalText)
+                    .foregroundStyle(DSColor.textPrimary)
             }
             Slider(value: $value,
                    in: range.min...range.max,
@@ -63,11 +63,11 @@ private struct OptionalSliderRow: View {
                     Text(format(current))
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
-                        .foregroundStyle(DSColor.signalText)
+                        .foregroundStyle(DSColor.textPrimary)
                     Button { value = nil } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(DSColor.textSecondary)
                     }
                     .buttonStyle(.borderless)
                     .accessibilityLabel("Clear \(title)")
@@ -85,7 +85,7 @@ private struct OptionalSliderRow: View {
                 Spacer(minLength: 12)
                 Text("Not set")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                 Button("Set") { value = defaultValue }
                     .buttonStyle(.borderless)
                     .font(.subheadline.weight(.medium))

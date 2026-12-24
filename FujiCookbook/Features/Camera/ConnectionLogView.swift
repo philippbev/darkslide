@@ -40,8 +40,9 @@ struct ConnectionLogView: View {
                 // untouched, so clearing here cannot strip a connect sequence out of a report.
                 Button("Clear") { AppLog.clear(.camera) }
                     .disabled(entries.isEmpty)
+                    .dsBarItem()
             }
-            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+            ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.dsBarItem() }
         }
     }
 

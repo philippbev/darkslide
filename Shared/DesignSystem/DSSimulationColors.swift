@@ -33,8 +33,8 @@ extension FilmSimulation {
         // Black and white flip with the mode: ink on paper, paper on ink.
         func monochrome(_ code: String) -> DSSimulationStyle {
             DSSimulationStyle(code: code,
-                              fill: DSColorToken(name: code, light: 0x121212, dark: 0xF2F2EF),
-                              text: DSColorToken(name: "\(code) text", light: 0xFFFFFF, dark: 0x121212))
+                              fill: DSColorToken(name: code, light: 0x000000, dark: 0xFFFFFF),
+                              text: DSColorToken(name: "\(code) text", light: 0xFFFFFF, dark: 0x000000))
         }
         switch self {
         case .provia: return solid("PRV", 0x8FB8E8, 0x121212)

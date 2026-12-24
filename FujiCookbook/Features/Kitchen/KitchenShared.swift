@@ -240,7 +240,7 @@ struct CookStatusSection: View {
         case .connecting:
             Section {
                 Label("Connecting…", systemImage: "antenna.radiowaves.left.and.right")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
             }
         case .working(let message):
             Section { CookingProgressRows(message: message, progress: camera.conversion.conversionProgress) }
@@ -260,7 +260,7 @@ struct CookStatusSection: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("No camera connected").font(.headline)
                             Text(notConnectedMessage)
-                                .font(.subheadline).foregroundStyle(.secondary)
+                                .font(.subheadline).foregroundStyle(DSColor.textSecondary)
                         }
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(DSColor.caution)
