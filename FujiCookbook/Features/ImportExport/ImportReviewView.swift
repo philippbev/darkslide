@@ -84,7 +84,7 @@ struct ImportReviewView: View {
                       systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(DSColor.caution)
             } else {
-                Text(RecipeSettingsFormatter.summary(for: portable.settings)).font(.subheadline).foregroundStyle(.secondary)
+                Text(RecipeSettingsFormatter.summary(for: portable.settings)).font(.subheadline).foregroundStyle(DSColor.textSecondary)
             }
             if let match,
                let warning = Self.overwriteWarning(incoming: portable.settings, existing: match.existing.settings,

@@ -14,7 +14,7 @@ struct CancellableProgressOverlay: View {
             VStack(spacing: 14) {
                 ProgressView(title)
                 if let detail {
-                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                    Text(detail).font(.caption).foregroundStyle(DSColor.textSecondary)
                 }
                 Button("Cancel", action: onCancel)
             }

@@ -67,7 +67,7 @@ private struct OptionalSliderRow: View {
                     Button { value = nil } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(DSColor.textSecondary)
                     }
                     .buttonStyle(.borderless)
                     .accessibilityLabel("Clear \(title)")
@@ -85,7 +85,7 @@ private struct OptionalSliderRow: View {
                 Spacer(minLength: 12)
                 Text("Not set")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                 Button("Set") { value = defaultValue }
                     .buttonStyle(.borderless)
                     .font(.subheadline.weight(.medium))

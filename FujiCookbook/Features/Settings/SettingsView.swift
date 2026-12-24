@@ -57,7 +57,7 @@ struct SettingsView: View {
 
     private var syncStatus: (text: String, icon: String, color: Color) {
         if !cloudStoreState.isCloudKit {
-            return ("Local only", "icloud.slash", .secondary)
+            return ("Local only", "icloud.slash", DSColor.textSecondary)
         } else if !signedInToICloud {
             return ("Not signed in to iCloud", "exclamationmark.icloud", DSColor.caution)
         } else {
@@ -71,11 +71,11 @@ struct SettingsView: View {
             LabeledContent("Signed in to iCloud", value: signedInToICloud ? "Yes" : "No")
             Text("To delete existing iCloud data, open iOS Settings → your name → iCloud → Manage Account Storage.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DSColor.textSecondary)
             if case .fellBack(let failure) = cloudStoreState {
                 Text(failure.deviceOnlyDescription)
                     .font(.footnote.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                     .textSelection(.enabled)
             }
         }
@@ -249,7 +249,7 @@ struct SettingsView: View {
                 Label("Diagnostic tools are on the Camera and Darkroom tabs. Turning this off disconnects the Demo Camera.",
                       systemImage: "wrench.and.screwdriver")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
                 NavigationLink {
                     DesignSystemGallery()
                 } label: {
@@ -418,7 +418,7 @@ struct SettingsView: View {
         Section {
             // A note in place of the button, because a disabled tinted row still reads as tappable.
             if recipeCount == 0 {
-                Text("Your library has no recipes to export yet.").foregroundStyle(.secondary)
+                Text("Your library has no recipes to export yet.").foregroundStyle(DSColor.textSecondary)
             } else {
                 Button { startBackup() } label: {
                     Label("Export Recipes and Rolls…", systemImage: "square.and.arrow.up.on.square")

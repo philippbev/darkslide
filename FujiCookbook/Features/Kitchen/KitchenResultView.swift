@@ -59,13 +59,13 @@ struct KitchenResultView: View {
                             Label("Adjusted before developing: \(result.clampedFields.joined(separator: ", "))",
                                   systemImage: "slider.horizontal.below.rectangle")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(DSColor.textSecondary)
                         }
 
                         ForEach(result.notes, id: \.self) { note in
                             Label(note, systemImage: "info.circle")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(DSColor.textSecondary)
                         }
 
                         ForEach(result.warnings, id: \.self) { warning in
@@ -116,7 +116,7 @@ struct KitchenResultView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(resultLabels[result.id].map { "\($0) · \(result.sourceFilename)" } ?? result.sourceFilename).font(.headline)
                             Text(result.errorMessage ?? "Unknown error")
-                                .font(.subheadline).foregroundStyle(.secondary)
+                                .font(.subheadline).foregroundStyle(DSColor.textSecondary)
                             diagnosticsView(result.diagnostics)
                         }
                     }

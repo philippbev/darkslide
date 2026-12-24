@@ -41,7 +41,7 @@ struct ConnectionGuideView: View {
                             Text("Another Fujifilm").tag("other")
                         }
                         Text("This only changes the instructions below. The app detects your camera when it connects.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(DSColor.textSecondary)
                     }
                     guideRow("Set the right mode",
                              CameraTestSetup.usbInstructions(modelID: setupModelID),
@@ -66,7 +66,7 @@ struct ConnectionGuideView: View {
                     Section {
                         Label("Camera Test backs up your settings before checking grain or writing a recipe. You choose the slot for the test recipe.",
                               systemImage: "checkmark.shield")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(DSColor.textSecondary)
                             .font(.footnote)
                     }
                 }
@@ -81,7 +81,7 @@ struct ConnectionGuideView: View {
         Label {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+                Text(detail).font(.subheadline).foregroundStyle(DSColor.textSecondary)
             }
         } icon: {
             Image(systemName: icon).foregroundStyle(.tint)
@@ -91,7 +91,7 @@ struct ConnectionGuideView: View {
     private func troubleshootRow(_ title: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.headline)
-            Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            Text(detail).font(.subheadline).foregroundStyle(DSColor.textSecondary)
         }
     }
 }

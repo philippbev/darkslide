@@ -37,7 +37,7 @@ Regeln: Werte nur durch Abstand trennen, **kein „·“ als Trenner**. Keine Ve
 
 ## Farben (semantische Tokens)
 
-**Palette „Neutral mit Blau“ (Entscheidung 24.12.2026):** Alle Grautöne sind reines Grau (R = G = B), dazu Weiß und Schwarz. Kein Beige und kein Creme, auch keine kühl getönten Grautöne: Die Fläche um Fotos und Filmfarben soll neutral sein. Blau trägt nur, was aktiv oder ausgewählt ist, die Hauptaktion und Text-Buttons. Was nur informiert (Archivnummern, Zähler, Werte, Symbole in Zeilen), ist `textPrimary`. In der Navigationsleiste sind Knöpfe `textPrimary` (`dsBarItem()`); nur ihre eine Hauptaktion bleibt blau. `testGraysAreNeutral` prüft die Grautöne.
+**Palette „Neutral mit Blau“ (Entscheidung 24.12.2026):** Alle Grautöne sind reines Grau (R = G = B), dazu Weiß und Schwarz. Kein Beige und kein Creme, auch keine kühl getönten Grautöne: Die Fläche um Fotos und Filmfarben soll neutral sein. Blau trägt nur, was aktiv oder ausgewählt ist, die Hauptaktion und Text-Buttons. Was nur informiert (Archivnummern, Zähler, Werte, Symbole in Zeilen), ist `textPrimary`. In der Navigationsleiste sind Knöpfe `textPrimary` (`dsBarItem()`); nur ihre eine Hauptaktion bleibt blau. `testGraysAreNeutral` prüft die Grautöne. Nebentext nutzt `textSecondary` statt `.secondary`: Das Systemgrau ist bläulich und auf dem Grund zu schwach. Ausnahme sind Ansichten über Fotos.
 
 | Token | Hell | Dunkel | Verwendung |
 |---|---|---|---|

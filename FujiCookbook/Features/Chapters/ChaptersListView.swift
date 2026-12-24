@@ -141,7 +141,7 @@ struct ChaptersListView: View {
                 .disabled(recipes.isEmpty)
             if recipes.isEmpty {
                 Text("Create some recipes in the Library first.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(DSColor.textSecondary)
             }
         }
     }

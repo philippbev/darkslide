@@ -104,7 +104,7 @@ struct PushView: View {
                 // Determinate bar for a batch (e.g. a whole Chapter): fills as slots complete.
                 ProgressView(value: progress.fraction) {
                     Text("\(progress.completed) of \(progress.total) slots")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DSColor.textSecondary)
                 }
                 .progressViewStyle(.linear)
                 .frame(width: 220)
@@ -118,7 +118,7 @@ struct PushView: View {
                 .contentTransition(.numericText())
                 .animation(.default, value: statusMessage)
             Text("Keep the camera connected.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(DSColor.textSecondary)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Pushing. \(statusMessage)")
@@ -177,7 +177,7 @@ struct PushView: View {
             Section("Recipe") {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(recipe.name).font(.headline)
-                    Text(recipe.summary).font(.subheadline).foregroundStyle(.secondary)
+                    Text(recipe.summary).font(.subheadline).foregroundStyle(DSColor.textSecondary)
                 }
             }
 
@@ -217,7 +217,7 @@ struct PushView: View {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Not tested on this camera yet").font(.subheadline.weight(.semibold))
-                        Text(caveat).font(.caption).foregroundStyle(.secondary)
+                        Text(caveat).font(.caption).foregroundStyle(DSColor.textSecondary)
                     }
                 } icon: {
                     Image(systemName: "checkmark.seal").foregroundStyle(DSColor.caution)
@@ -254,7 +254,7 @@ struct PushView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(Chapter.slotRunLabel(leftOut.map(\.slot))) won't be pushed").font(.subheadline.weight(.semibold))
                         Text("The \(model.displayName) has \(camera.slotReader.effectiveSlotCount) custom slots. Left out of this push: \(leftOut.map { "\($0.name) (C\($0.slot))" }.formatted(.list(type: .and))).")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(DSColor.textSecondary)
                     }
                 } icon: {
                     Image(systemName: "exclamationmark.triangle").foregroundStyle(DSColor.caution)
@@ -273,7 +273,7 @@ struct PushView: View {
                     // between sessions — every push had written the right value and verified it
                     // byte-for-byte, so the camera changed them afterwards.
                     Text("On the \(model.displayName), the physical Film Simulation dial sets the film simulation for the custom slot you're using — it can override what a recipe writes, and it can change a slot that was already correct. Turn it to the C (Custom) position before pushing, and leave it there while you shoot these recipes.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DSColor.textSecondary)
                 }
             } icon: {
                 Image(systemName: "dial.medium").foregroundStyle(DSColor.caution)
@@ -289,7 +289,7 @@ struct PushView: View {
                 // Name *and* simulation. `displayName` falls back name → sim, and every pushed slot
                 // has a name, so alone it would hide the one field a recipe is judged by.
                 Text(Self.slotDescription(current))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DSColor.textSecondary)
             }
         } else {
             LabeledContent("Currently", value: "Empty")
@@ -308,7 +308,7 @@ struct PushView: View {
         let current = camera.slotReader.slots.first { $0.index == slot }
         LabeledContent("Film simulation") {
             Text(Self.filmSimulationPreview(slot: current, settings: recipe.settings, model: model))
-                .foregroundStyle(recipe.settings.filmSimulation == nil ? DSColor.caution : .secondary)
+                .foregroundStyle(recipe.settings.filmSimulation == nil ? DSColor.caution : DSColor.textSecondary)
         }
     }
 
@@ -389,14 +389,14 @@ struct PushView: View {
             // holding, unlike "your slot name will be shortened".
             let isFilmSim = issue.kind == .filmSimulationUnset || issue.kind == .filmSimulationUnsupported
             Label(issue.message, systemImage: isFilmSim ? "exclamationmark.triangle" : "info.circle")
-                .font(.caption).foregroundStyle(isFilmSim ? DSColor.caution : .secondary)
+                .font(.caption).foregroundStyle(isFilmSim ? DSColor.caution : DSColor.textSecondary)
         }
         if model.supportsSlotNaming {
             let source = recipe.effectiveCameraName
             let applied = model.sanitizedSlotName(from: source)
             if applied != source {
                 Label("Slot name will be saved as “\(applied)”.", systemImage: "textformat")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(DSColor.textSecondary)
             }
 
             // The camera shows a slot's index and its name and nothing else, so two slots wearing
@@ -431,7 +431,7 @@ struct PushView: View {
             if !onCamera.isEmpty {
                 Label("\(Self.slotLabels(onCamera)) already has this name on the camera.",
                       systemImage: "info.circle")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(DSColor.textSecondary)
             }
         }
     }
