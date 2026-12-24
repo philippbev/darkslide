@@ -299,6 +299,7 @@ struct PhotoImportView: View {
                 DatePicker("To", selection: $dayRange.to, in: min(bounds.lowerBound, dayRange.from)...max(bounds.upperBound, .now),
                            displayedComponents: .date)
             }
+            .paperBackground()
             .navigationTitle("Choose Days")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

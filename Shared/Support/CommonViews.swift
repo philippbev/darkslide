@@ -222,7 +222,7 @@ extension View {
         modifier(CardBackground(cornerRadius: cornerRadius))
     }
 
-    /// Style a `List`/`Form` screen with the warm paper background.
+    /// Style a `List`/`Form` screen with the design system's neutral ground.
     func paperBackground() -> some View {
         self
             .scrollContentBackground(.hidden)

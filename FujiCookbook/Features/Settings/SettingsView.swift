@@ -129,6 +129,7 @@ struct SettingsView: View {
     private var iCloudSection: some View {
         Section {
             Toggle("Sync with iCloud", isOn: $iCloudSyncEnabled)
+                .dsSwitchTint()
             LabeledContent("Status") {
                 Label(syncStatus.text, systemImage: syncStatus.icon)
                     .foregroundStyle(syncStatus.color)
@@ -251,6 +252,7 @@ struct SettingsView: View {
     private var diagnosticModeSection: some View {
         Section {
             Toggle("Show Diagnostic Tools", isOn: $diagnosticMode)
+                .dsSwitchTint()
             if diagnosticMode {
                 Label("Diagnostic tools are on the Camera and Darkroom tabs. Turning this off disconnects the Demo Camera.",
                       systemImage: "wrench.and.screwdriver")
@@ -280,20 +282,25 @@ struct SettingsView: View {
 
     private var form: some View {
         Form {
-            displaySection
+            // The rows name their ground too: the system's grouped gray has a blue cast.
+            Group {
+                displaySection
 
-            myCamerasSection
+                myCamerasSection
 
-            iCloudSection
+                iCloudSection
 
-            backupSection
+                backupSection
 
-            helpSection
+                helpSection
 
-            diagnosticModeSection
+                diagnosticModeSection
 
-            aboutSection
+                aboutSection
+            }
+            .listRowBackground(DSColor.surface)
         }
+        .paperBackground()
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
