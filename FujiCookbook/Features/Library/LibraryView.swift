@@ -162,7 +162,7 @@ struct LibraryView: View {
         .onChange(of: numberingState, initial: true) { _, state in
             if state.needsWork { numberRecipes() }
         }
-        .onChange(of: editTarget?.value.uuid) { _, open in
+        .onChange(of: editTarget?.id) { _, open in
             if open == nil { numberRecipes() }
         }
     }
@@ -412,9 +412,11 @@ struct LibraryView: View {
     /// Silent on failure, like the starter collapse: the rows show a dash, and the next change to
     /// the library tries again.
     private func numberRecipes() {
+        // Cancel deletes the new recipe while its sheet is still closing, and it can't be read then.
+        let newRecipeInEditor = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
         do {
             try RecipeArchiveNumbering.assignMissing(in: modelContext,
-                                                     excluding: editTarget.map { [$0.value.uuid] } ?? [])
+                                                     excluding: newRecipeInEditor)
         } catch {
             AppLog.error(.data, "Numbering recipes failed — \(AppLog.bounded(error))")
         }
@@ -426,13 +428,11 @@ struct LibraryView: View {
     }
 
     private func delete(_ recipe: Recipe) {
-        modelContext.delete(recipe)
+        modelContext.deleteNow([recipe])
     }
 
     private func deleteSelected() {
-        for recipe in recipes where selection.contains(recipe.persistentModelID) {
-            modelContext.delete(recipe)
-        }
+        modelContext.deleteNow(recipes.filter { selection.contains($0.persistentModelID) })
         selection.removeAll()
         editMode = .inactive
     }

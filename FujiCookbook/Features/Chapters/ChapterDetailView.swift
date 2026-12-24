@@ -119,7 +119,7 @@ struct ChapterDetailView: View {
         .exportProgress(exportRunner)
         .confirmationDialog("Delete “\(chapter.name)”?", isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
             Button("Delete Roll", role: .destructive) {
-                modelContext.delete(chapter)
+                modelContext.deleteNow([chapter])
                 dismiss()
             }
             Button("Cancel", role: .cancel) {}

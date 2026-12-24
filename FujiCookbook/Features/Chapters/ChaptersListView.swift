@@ -46,8 +46,9 @@ struct ChaptersListView: View {
     @ViewBuilder
     private var detailColumn: some View {
         if let chapter = selectedChapter {
+            // No `.id` per roll: with one, the bar loses its Back button when an iPhone Duo folds
+            // (simulator, iOS 27.3, 2026-12-24). `open` resets what belongs to a single roll.
             NavigationStack { ChapterDetailView(chapter: chapter, state: $detailState) }
-                .id(chapter.persistentModelID)
         } else {
             ContentUnavailableView {
                 Label("Select a Roll", systemImage: "film")
@@ -99,7 +100,7 @@ struct ChaptersListView: View {
                     .listRowInsets(EdgeInsets(top: DSSpacing.s, leading: DSSpacing.screenMargin,
                                               bottom: DSSpacing.s, trailing: DSSpacing.screenMargin))
                     .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) { modelContext.delete(chapter) } label: {
+                        Button(role: .destructive) { modelContext.deleteNow([chapter]) } label: {
                             Label("Delete", systemImage: "trash")
                         }
                         // The split view's signal tint would otherwise win over the role's red.

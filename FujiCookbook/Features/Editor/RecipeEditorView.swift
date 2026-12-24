@@ -401,7 +401,7 @@ struct RecipeEditorView: View {
     }
 
     private func discard() {
-        if isNew { modelContext.delete(recipe) }
+        if isNew { modelContext.deleteNow([recipe]) }
         dismiss()
     }
 }
