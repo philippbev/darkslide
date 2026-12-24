@@ -111,6 +111,14 @@ final class DesignSystemTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testTheFilePickerFillsWithTheSignalBlue() {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json])
+        picker.useSignalFill()
+        let dark = picker.view.tintColor.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        XCTAssertEqual(hex(of: dark), Tokens.signal.hex(for: .dark))
+    }
+
     /// `danger` is the system red itself, which iOS may retune between versions, so this reads the
     /// red the system gives now. On a key the label is bold 17 pt, large text, so 3:1 applies.
     func testDangerIsTheSystemRedAndReadsOnAKey() {
