@@ -215,6 +215,8 @@ private struct ChapterRow: View {
                     place(slot, isFilled: slots[slot] != nil)
                 }
             }
+            // Seven places share the row, so their labels stop growing before they touch.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .fixedSize(horizontal: false, vertical: true)
             DSRule()
             Text(recipeNames)

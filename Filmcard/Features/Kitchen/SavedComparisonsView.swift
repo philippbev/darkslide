@@ -7,6 +7,7 @@ import UIKit
 /// grouped by run. Tap a photo to swipe through its versions in `ComparisonViewer`.
 struct SavedComparisonsView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// One fixed query for both modes, declared inline so its fetch descriptor is built once.
     ///
@@ -72,10 +73,13 @@ struct SavedComparisonsView: View {
         // mid-pass — a fault writes to the model, the write invalidates the view, and the view
         // re-renders. See `ComparisonViewer.versions`.
         let versions = photo.sortedVersions
-        return HStack(spacing: 12) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSSpacing.s))
+            : AnyLayout(HStackLayout(spacing: DSSpacing.m))
+        return layout {
             filmstrip(versions)
             VStack(alignment: .leading, spacing: 2) {
-                Text(photo.sourceFilename).font(DSFont.headline).lineLimit(1).truncationMode(.middle)
+                Text(photo.sourceFilename).font(DSFont.headline).lineLimit(DSTextSize.lines(typeSize)).truncationMode(.middle)
                 Text("\(versions.count) version\(versions.count == 1 ? "" : "s")")
                     .dsMetaMono()
                 // Comparison runs develop downscaled — say so, so a preview isn't mistaken for the

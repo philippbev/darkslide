@@ -5,6 +5,9 @@ import SwiftUI
 ///
 /// Liquid Glass from iOS 26, a material under `chromeGlass` before: the one place besides the tab
 /// bar where the design system allows a material.
+///
+/// Its text stops growing at the first accessibility size, as the tab bar's does: the bar stays on
+/// screen while the content scrolls, and at the largest size it would cover half of it.
 struct DSFloatingActionBar<Content: View>: View {
     var status: String?
     @ViewBuilder var content: Content
@@ -15,6 +18,7 @@ struct DSFloatingActionBar<Content: View>: View {
             if let status { Text(status).dsMetaMono(DSColor.textPrimary) }
             content
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(DSSpacing.l)
         .padding(.bottom, DSSize.keyShadowOffset)
         .frame(maxWidth: .infinity)

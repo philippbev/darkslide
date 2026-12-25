@@ -13,6 +13,7 @@ struct RecipeCompareView: View {
 
     let recipeA: Recipe
     @State private var recipeB: Recipe?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// The comparison, computed when a side changes and never inside `body` (see `SettingsDiff`).
     /// Toggling the mode filters this rather than recomputing it.
@@ -79,13 +80,16 @@ struct RecipeCompareView: View {
     // MARK: Pieces
 
     private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        return layout {
             name(recipeA, align: .leading)
-            Image(systemName: "arrow.left.arrow.right")
+            Image(systemName: stacks ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
                 .font(.caption)
                 .foregroundStyle(DSColor.textSecondary)
-                .padding(.top, 6)
-            name(recipeB, align: .trailing)
+                .padding(.top, stacks ? 0 : 6)
+            name(recipeB, align: stacks ? .leading : .trailing)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(recipeB.map { "Comparing \(recipeA.name) with \($0.name)" } ?? recipeA.name)
@@ -162,7 +166,10 @@ struct RecipeCompareView: View {
     }
 
     private func row(_ row: DiffRow) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return layout {
             // Shape first, then colour. A tint alone would leave the verdict unreadable to anyone
             // who can't separate the two hues, and unspoken to VoiceOver.
             Image(systemName: glyph(row.status))
@@ -177,25 +184,15 @@ struct RecipeCompareView: View {
                     Text(note).font(.caption2).foregroundStyle(DSColor.textSecondary)
                 }
             }
-            Spacer(minLength: 12)
-            HStack(spacing: 6) {
-                sideText(row.a, emphasised: true)
-                Image(systemName: "arrow.right").font(.caption2).foregroundStyle(DSColor.textSecondary)
-                sideText(row.b, emphasised: false)
-            }
+            if !stacks { Spacer(minLength: 12) }
+            DiffValues(a: display(row.a), b: display(row.b),
+                       isSetA: row.a.presence == .set, isSetB: row.b.presence == .set)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabel(row))
-    }
-
-    private func sideText(_ side: SideValue, emphasised: Bool) -> some View {
-        Text(display(side))
-            .font(.subheadline.weight(emphasised ? .semibold : .regular))
-            .monospacedDigit()
-            .foregroundStyle(side.presence == .set ? (emphasised ? DSColor.textPrimary : DSColor.textSecondary) : DSColor.textSecondary)
-            .multilineTextAlignment(.trailing)
     }
 
     /// One side's text. "Not set" and the em dash stay distinct for the reason in the type's doc.
@@ -285,6 +282,36 @@ struct RecipeCompareView: View {
     }
 }
 
+/// Both sides of one setting: side by side, or one above the other at the accessibility text sizes,
+/// where half a phone's width breaks "Classic Chrome" in the middle of its words.
+struct DiffValues: View {
+    let a: String
+    let b: String
+    var isSetA = true
+    var isSetB = true
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                            : AnyLayout(HStackLayout(spacing: 6))
+        layout {
+            text(a, weight: .semibold, color: isSetA ? DSColor.textPrimary : DSColor.textSecondary)
+            Image(systemName: stacks ? "arrow.down" : "arrow.right")
+                .font(.caption2)
+                .foregroundStyle(DSColor.textSecondary)
+            text(b, weight: .regular, color: DSColor.textSecondary)
+        }
+    }
+
+    private func text(_ value: String, weight: Font.Weight, color: Color) -> some View {
+        Text(value)
+            .font(.subheadline.weight(weight))
+            .monospacedDigit()
+            .foregroundStyle(color)
+            .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+    }
+}
 
 /// The second side's picker, and the **only** thing here that queries the library.
 ///

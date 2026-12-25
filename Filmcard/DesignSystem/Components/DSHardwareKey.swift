@@ -71,6 +71,8 @@ private struct DSHardwareKeyBody<Label: View>: View {
         case .icon:
             label
                 .font(DSFont.headline)
+                // The key has a fixed size, so its symbol stops growing before it leaves the key.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(width: DSSize.iconKey, height: DSSize.iconKey)
         case .text:
             label

@@ -51,6 +51,27 @@ final class LargeTextLayoutTests: XCTestCase {
         XCTAssertGreaterThan(height(long, .accessibility3), height("Late", .accessibility3) + 20)
     }
 
+    func testTheActionBarStopsGrowingAtTheFirstAccessibilitySize() {
+        func height(_ typeSize: DynamicTypeSize) -> CGFloat {
+            size(DSFloatingActionBar(status: "Target C3") {
+                Button("Load Roll onto Camera") {}.buttonStyle(.dsPrimary)
+            }, at: typeSize).height
+        }
+        XCTAssertGreaterThan(height(.accessibility1), height(.large))
+        XCTAssertEqual(height(.accessibility5), height(.accessibility1), accuracy: 0.5)
+    }
+
+    func testComparedValuesStackAtAccessibilitySizes() {
+        func height(_ a: String, _ typeSize: DynamicTypeSize) -> CGFloat {
+            size(DiffValues(a: a, b: "Velvia"), at: typeSize).height
+        }
+        XCTAssertLessThan(height("Provia", .large), 30)
+        // Whole words: a second line for the second word, never one per letter.
+        let word = height("Provia", .accessibility3)
+        XCTAssertGreaterThan(word, 80)
+        XCTAssertLessThan(height("Classic Chrome", .accessibility5), height("Provia", .accessibility5) * 1.6)
+    }
+
     func testATagWiderThanTheRowStaysInsideIt() {
         let tags = DSFlowLayout {
             DSTag(text: "A roll with a deliberately very long name that no phone fits on one line")
