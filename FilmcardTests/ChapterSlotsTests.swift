@@ -192,6 +192,24 @@ final class ChapterSlotsTests: XCTestCase {
         XCTAssertEqual(RollSummary.names(ChapterSlots()) { names[$0] }, "No recipes yet")
     }
 
+    func testTheFilmHasAFrameForEveryPlace() {
+        let acros = DSFilmFrame.Recipe(name: "Acros Pro", simulation: .acros, objectNumber: "034")
+        let frames = RollSummary.frames(ChapterSlots([2: a, 7: c])) { $0 == a ? acros : nil }
+        XCTAssertEqual(frames.map(\.slotLabel), ["C1", "C2", "C3", "C4", "C5", "C6", "C7"])
+        XCTAssertEqual(frames.map(\.title),
+                       ["Empty", "Acros Pro", "Empty", "Empty", "Empty", "Empty", "Missing recipe"])
+        XCTAssertEqual(frames[1].detail, FilmSimulation.acros.displayName)
+        XCTAssertEqual(frames[1].objectNumber, "034")
+        XCTAssertNil(frames[6].objectNumber, "a missing recipe has no number to show")
+    }
+
+    func testAFrameReadsItsPlaceNameAndSimulation() {
+        let recipe = DSFilmFrame.Recipe(name: "Natura", simulation: .classicNeg, objectNumber: "001")
+        XCTAssertEqual(DSFilmFrame(slot: 3, content: .recipe(recipe)).accessibilityLabel,
+                       "Slot C3, Natura, \(FilmSimulation.classicNeg.displayName)")
+        XCTAssertEqual(DSFilmFrame(slot: 4, content: .empty).accessibilityLabel, "Slot C4, Empty")
+    }
+
     func testTheDetailOpensOnTheFirstFilledPlace() {
         XCTAssertEqual(RollSummary.selection(nil, in: ChapterSlots([4: a, 6: b])), 4)
         XCTAssertEqual(RollSummary.selection(nil, in: ChapterSlots()), 1)

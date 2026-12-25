@@ -14,6 +14,14 @@ enum RollSummary {
         return slots.recipeUUIDs.map { name($0) ?? missingRecipe }.joined(separator: ", ")
     }
 
+    /// The film strip's frames, C1 to C7. `recipe` gives nil for one that is no longer in the library.
+    static func frames(_ slots: ChapterSlots, recipe: (UUID) -> DSFilmFrame.Recipe?) -> [DSFilmFrame] {
+        ChapterSlots.range.map { slot in
+            guard let id = slots[slot] else { return DSFilmFrame(slot: slot, content: .empty) }
+            return DSFilmFrame(slot: slot, content: recipe(id).map { .recipe($0) } ?? .missing(missingRecipe))
+        }
+    }
+
     /// The place the detail shows: the chosen one, else the first that holds a recipe, else C1.
     static func selection(_ chosen: Int?, in slots: ChapterSlots) -> Int {
         chosen ?? slots.filled.first ?? ChapterSlots.range.lowerBound
