@@ -14,12 +14,12 @@ Stand: 25.12.2026 (Regeln in der Fassung vom 16.10.2026). Was Apple prüft, was 
 | ✅ | Danksagungen sprechen für Filmcard und nennen das Original | Apache 2.0 |
 | ✅ | Settings ▸ About ▸ Support öffnet bevier.cloud/filmcard mit Hilfe und Kontakt, dieselbe Seite wie die Support-URL | 1.5 |
 | ✅ | Die Designgalerie mit Filmnamen anderer Marken steckt nur in Debug-Builds | 2.1(a), 5.2.1 |
-| ☐ | Rechte an Namen, Einstellungen und Herkunft der Starter-Rezepte („FUJICOLOR 400“, „Acros Pro“) klären | 5.2.1 |
-| ☐ | Workflow in Xcode Cloud, der einen einreichbaren Build erzeugt: die bisherigen sind nur für interne Tester | – |
-| ☐ | Gerätetest mit der X100VI ohne Abstürze | 2.1(a) |
+| ✅ | Starter-Rezepte: „SUNLIGHT 100“ hat eigene Werte, „Acros Pro“ behält seinen Namen (Philipp, 25.12.2026) | 5.2.1 |
+| ✅ | Der Xcode-Cloud-Workflow „TestFlight“ erzeugt einreichbare Builds (25.12.2026) | – |
+| ✅ | Gerätetest mit der X100VI ohne Abstürze (Build 29, 25.12.2026) | 2.1(a) |
 | ✅ | Markensuche durch Philipp (24.12.2026): beim EUIPO kein Treffer, beim DPMA keine aktive Marke „Filmcard“ | 5.2.1 |
-| ☐ | Beschreibung, Screenshots, Support-URL (Schritt 4) | 2.3 |
-| ☐ | Beispieldateien und Kameravideo für die Prüfer (siehe unten) | 2.1(a) |
+| ☐ | iPad-Screenshots; Beschreibung, iPhone-Screenshots und Support-URL sind eingetragen | 2.3 |
+| ✅ | Beispieldatei und Kameravideo für die Prüfer sind hochgeladen | 2.1(a) |
 
 ## Unterschied zum Original
 

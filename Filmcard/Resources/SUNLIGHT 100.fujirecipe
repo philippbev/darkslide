@@ -6,7 +6,7 @@
     "name" : "SUNLIGHT 100",
     "settings" : {
       "clarity" : 0,
-      "color" : 3,
+      "color" : 2,
       "colorChromeEffect" : "OFF",
       "colorChromeFXBlue" : "OFF",
       "dRangePriority" : "OFF",
@@ -16,13 +16,13 @@
         "strength" : "OFF"
       },
       "highISONR" : 0,
-      "highlightTone" : -2,
+      "highlightTone" : -1,
       "shadowTone" : 1,
       "sharpness" : 0,
       "whiteBalance" : {
         "mode" : "DAYLIGHT",
-        "shiftBlue" : -5,
-        "shiftRed" : 4
+        "shiftBlue" : -4,
+        "shiftRed" : 3
       }
     }
   },
