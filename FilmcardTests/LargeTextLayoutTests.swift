@@ -56,7 +56,7 @@ final class LargeTextLayoutTests: XCTestCase {
             DSTag(text: "A roll with a deliberately very long name that no phone fits on one line")
             DSTag(text: "Street")
         }
-        let host = UIHostingController(rootView: tags.frame(width: width))
+        let host = UIHostingController(rootView: tags.frame(width: width).environment(\.dynamicTypeSize, .large))
         let fitted = host.sizeThatFits(in: CGSize(width: 2000, height: 2000))
         let single = size(DSTag(text: "Street"), at: .large).height
         XCTAssertEqual(fitted.height, single * 2 + DSSpacing.s, accuracy: 1)
