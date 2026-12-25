@@ -1,8 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// A Chapter's seven places as keys, like the Camera tab's, with the chosen place's archive card
-/// below and a floating bar that loads the roll onto the camera. Places are edited right here: each
+/// A Chapter's seven places as the frames of a film, with the chosen place's archive card below and a floating bar that loads the roll onto the camera. Places are edited right here: each
 /// change touches only the place it names, or the two it swaps.
 ///
 /// Loading reuses the standard safe-write flow (`PushView`) with the chapter's places pre-filled.
@@ -13,6 +12,7 @@ struct ChapterDetailView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(CameraServices.self) private var camera
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var allRecipes: [Recipe]
 
@@ -24,6 +24,9 @@ struct ChapterDetailView: View {
 
     @AppStorage(RememberedCamera.displayNameKey) private var rememberedName = ""
     @AppStorage(RememberedCamera.slotCountKey) private var rememberedSlotCount = 0
+
+    /// Where a tap on a frame scrolls to.
+    private static let cardID = "slotCard"
 
     private func recipe(for id: UUID) -> Recipe? { allRecipes.first { $0.uuid == id } }
 
@@ -66,18 +69,19 @@ struct ChapterDetailView: View {
     }
 
     private var screen: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DSSpacing.block) {
-                header
-                slotKeys
-                if let fitNote {
-                    Text(fitNote)
-                        .font(DSFont.subhead)
-                        .foregroundStyle(DSColor.textSecondary)
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: DSSpacing.block) {
+                    film(scroll)
+                    if let fitNote {
+                        Text(fitNote)
+                            .font(DSFont.subhead)
+                            .foregroundStyle(DSColor.textSecondary)
+                    }
+                    slotCard(selectedSlot).id(Self.cardID)
                 }
-                slotCard(selectedSlot)
+                .padding(DSSpacing.screenMargin)
             }
-            .padding(DSSpacing.screenMargin)
         }
         .background(DSColor.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) { actionBar }
@@ -131,30 +135,25 @@ struct ChapterDetailView: View {
 
     // MARK: Places
 
-    private var header: some View {
-        HStack(alignment: .firstTextBaseline, spacing: DSSpacing.m) {
-            Text(chapter.name)
-                .dsLargeTitle()
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: 0)
-            Text("Slots \(RollSummary.count(chapter.slots))").dsMetaMono(DSColor.textPrimary)
-        }
-    }
-
-    /// C1–C7. A tap shows the place's card; on an empty place it also asks for a recipe.
-    private var slotKeys: some View {
+    /// The roll as a film, C1–C7. A tap brings the place's card into view, since the strip can fill
+    /// the screen; on an empty place it asks for a recipe instead.
+    private func film(_ scroll: ScrollViewProxy) -> some View {
         let slots = chapter.slots
-        return DSSlotGrid {
-            ForEach(ChapterSlots.range, id: \.self) { slot in
-                DSSlotKey(slot: "C\(slot)",
-                          name: slots[slot].map { recipe(for: $0)?.name ?? RollSummary.missingRecipe },
-                          isOccupied: slots[slot] != nil,
-                          isSelected: slot == selectedSlot) {
-                    state.chosenSlot = slot
-                    if slots[slot] == nil { state.pickerTarget = Identified(value: slot) }
-                }
+        return DSFilmRoll(title: chapter.name,
+                          note: "Slots \(RollSummary.count(slots))",
+                          seed: chapter.uuid.uuidString,
+                          frames: RollSummary.frames(slots) { id in
+                              recipe(for: id).map {
+                                  DSFilmFrame.Recipe(name: $0.name, simulation: $0.settings.filmSimulation,
+                                                     objectNumber: RecipeRow.objectNumber($0.archiveNumber))
+                              }
+                          },
+                          selectedSlot: selectedSlot) { slot in
+            state.chosenSlot = slot
+            if slots[slot] == nil {
+                state.pickerTarget = Identified(value: slot)
+            } else {
+                withAnimation(reduceMotion ? nil : .default) { scroll.scrollTo(Self.cardID, anchor: .top) }
             }
         }
     }
