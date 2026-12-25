@@ -12,9 +12,13 @@ Xcode Cloud signiert selbst, ein Schlüssel für App Store Connect ist nicht nö
 - **Produkt:** heißt weiter `FujiCookbook`, ist aber mit dem App-Eintrag „Filmcard“ (Apple-ID 6852039596) verknüpft. Der Produktname steckt im Namen des Pflichttests `FujiCookbook | Tests | Test - iOS`. Ändert er sich, muss „Protect main“ mit Philipps Freigabe angepasst werden.
 - **Workflows bearbeiten:** in App Store Connect unter Xcode Cloud ▸ FujiCookbook ▸ Workflows. Den Projektpfad als `Filmcard.xcodeproj` eintippen, der Vorschlag mit `/` am Ende wird abgelehnt.
 - **Workflow „Tests“:** Änderungen an Pull Requests und an `main`, Aktion Test auf dem iPhone 17 Pro.
-- **Workflow „TestFlight“:** nur von Hand auf `main`, Aktion Archive mit dem Schema `Filmcard`, „TestFlight (Internal Testing Only)“, danach Verteilung an die Gruppe „Intern“. Für den App Store braucht es einen Build mit „App Store Connect“ als Distribution Preparation: interne Builds lassen sich nicht einreichen.
-- **Skripte:** `ci_scripts/ci_post_clone.sh` schreibt `Config/Local.xcconfig` mit dem Team und den Entitlements ohne iCloud und bricht ab, wenn das iOS-SDK älter als 27.1 ist. `ci_scripts/ci_post_xcodebuild.sh` prüft nach dem Archivieren, ob die signierte App ihre App Group noch hat.
+- **Workflow „TestFlight“:** nur von Hand auf `main`, Aktion Archive mit dem Schema `Filmcard` und „App Store Connect“ als Distribution Preparation, danach Verteilung an die Gruppe „Intern“. Nur solche Builds dürfen an externe Tester und in den App Store. Der erste Build 1.0 (12) war „TestFlight (Internal Testing Only)“ und bleibt intern.
+- **Skripte:** `ci_scripts/ci_post_clone.sh` schreibt `Config/Local.xcconfig` mit dem Team und den Entitlements ohne iCloud und bricht ab, wenn das iOS-SDK älter als 27.1 ist. `ci_scripts/ci_post_xcodebuild.sh` prüft nach dem Archivieren, ob die signierte App ihre App Group noch hat. Der Build ist dann schon hochgeladen: Steht die Aktion auf „Failed“, den Build nicht verteilen.
 - **Einladung:** Sie geht an die Adresse des Entwicklerkontos, lässt sich aber auf einem iPhone mit einem anderen Apple-Konto annehmen (Philipp, 25.12.2026).
+
+## Freunde einladen (externe Tester)
+1. Einen Build in die externe Gruppe legen. Den ersten Build einer Version [prüft Apple](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/), spätere oft nicht mehr. Dafür braucht es unter TestFlight ▸ Test Information eine Beschreibung, eine Feedback-Adresse und Kontaktdaten.
+2. Nach der Freigabe in der Gruppe den öffentlichen Link einschalten, mit einer Obergrenze für die Zahl der Tester. Wer den Link hat, kann mitmachen; er lässt sich jederzeit abschalten.
 
 ## 1. Apple
 Die Schritte 1, 2, 3 und 5 sind erledigt (24. und 25.12.2026), Schritt 4 braucht nur der Weg über GitHub.
