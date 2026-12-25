@@ -1,25 +1,25 @@
 {
   "recipe" : {
     "authoredForModel" : "X100VI",
-    "cameraName" : "FUJICOLOR 400",
+    "cameraName" : "REPORTAGE",
     "cameraNameIsCustom" : true,
-    "name" : "FUJICOLOR 400",
+    "name" : "REPORTAGE",
     "settings" : {
-      "clarity" : -2,
-      "color" : 1,
+      "clarity" : 0,
+      "color" : 2,
       "colorChromeEffect" : "STRONG",
       "colorChromeFXBlue" : "WEAK",
       "dRangePriority" : "OFF",
       "dynamicRange" : "DR400",
-      "filmSimulation" : "CLASSIC_NEG",
+      "filmSimulation" : "CLASSIC_CHROME",
       "grain" : {
         "size" : "SMALL",
         "strength" : "WEAK"
       },
       "highISONR" : -2,
       "highlightTone" : -1,
-      "shadowTone" : 0,
-      "sharpness" : -1,
+      "shadowTone" : 1,
+      "sharpness" : 0,
       "whiteBalance" : {
         "mode" : "DAYLIGHT",
         "shiftBlue" : -4,

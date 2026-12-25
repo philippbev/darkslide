@@ -1,6 +1,6 @@
 # Filmcard Privacy Policy
 
-**Effective date:** December 24, 2026 · **Version 1.3**
+**Effective date:** December 25, 2026 · **Version 1.4**
 
 Filmcard is an iPhone and iPad app for Fujifilm X cameras: it keeps film-simulation recipes, writes
 them to the camera's custom slots over USB, develops RAW files on the camera, and imports photos
@@ -109,8 +109,8 @@ feedback or screenshots you send through TestFlight. Apple's own terms and priva
 I use this only to fix and improve the app.
 
 If you email me yourself, I receive your email address, your message and any attachments, and use
-them only to answer you. I delete them when they are no longer needed for that, at the latest after
-three years. My email is hosted by a third-party provider.
+them only to answer you. I delete them when they are no longer needed for that, at the latest six
+months after our conversation ends. My email is hosted by a third-party provider.
 
 ## 10. Your controls
 
@@ -136,6 +136,9 @@ legitimate interest in replying to messages about the app (Art. 6(1)(f) GDPR).
 
 When the app changes how it handles information, I update this policy, its date and version. The
 history of every change is in this repository.
+
+**Version 1.4** shortens how long I keep emails you send me, from three years at the latest to six
+months after our conversation ends.
 
 **Version 1.3** covers the App Store version. It has no location tracks and no iCloud sync, and
 exports recipes as `.filmcard` files.

@@ -89,9 +89,10 @@ struct SettingsView: View {
     /// URL changes.
     static let privacyPolicyURL = URL(string: "https://github.com/philippbev/filmcard/blob/main/docs/privacy-policy.md")!
 
-    private var privacyPolicyRow: some View {
-        Link(destination: Self.privacyPolicyURL) {
-            LabeledContent("Privacy Policy") {
+    /// A row that opens a web page.
+    private func webRow(_ title: String, destination: URL) -> some View {
+        Link(destination: destination) {
+            LabeledContent(title) {
                 Image(systemName: "arrow.up.right")
                     .font(.footnote.weight(.semibold))
             }
@@ -230,13 +231,9 @@ struct SettingsView: View {
         Section {
             LabeledContent("Version", value: AppIdentity.versionString)
             NavigationLink("Acknowledgments") { AcknowledgmentsView() }
-            privacyPolicyRow
-            Link(destination: Self.termsOfUseURL) {
-                LabeledContent("Terms of Use") {
-                    Image(systemName: "arrow.up.right")
-                        .font(.footnote.weight(.semibold))
-                }
-            }
+            webRow("Support", destination: SupportContact.pageURL)
+            webRow("Privacy Policy", destination: Self.privacyPolicyURL)
+            webRow("Terms of Use", destination: Self.termsOfUseURL)
         } header: {
             Text("About")
         } footer: {
@@ -257,11 +254,13 @@ struct SettingsView: View {
                       systemImage: "wrench.and.screwdriver")
                     .font(.footnote)
                     .foregroundStyle(DSColor.textSecondary)
+                #if DEBUG
                 NavigationLink {
                     DesignSystemGallery()
                 } label: {
                     Label("Design System", systemImage: "swatchpalette")
                 }
+                #endif
             }
         } header: {
             Text("Diagnostics")

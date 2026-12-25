@@ -159,8 +159,12 @@ final class SlotReader {
                     // body too busy to take commands — fatal, and the error carries the camera's
                     // answer so the message can say which. A later slot refusing is a body with
                     // fewer slots than the registry assumed: keep what was read, record where it
-                    // stopped, and stay connected.
-                    guard index > 1 else { throw CameraError.slotSelectFailed(index, after: error) }
+                    // stopped, and stay connected. Only a refusal says that. A timeout or a busy
+                    // body at C4 of seven ends the read as failed, because counting it would pass
+                    // three slots off as the whole camera, in the backup and in every Roll.
+                    guard index > 1, (error as? CameraError)?.isDefiniteRefusal == true else {
+                        throw CameraError.slotSelectFailed(index, after: error)
+                    }
                     let detail = error.cameraLogDescription
                     reads.append(CameraCompatibilityReport.SlotRead(slot: index, selected: false, selectError: detail))
                     // Three different facts. A refusal exactly where Fujifilm's manual says the banks
@@ -185,7 +189,7 @@ final class SlotReader {
                 // and ignored would give N identical reads filed under N different slots, and that
                 // fiction feeds the Import screen, the push screen's "Currently:" warnings and this
                 // report's slot section. Stop rather than record something untrue.
-                let selected = await selector.read().value
+                let selected = try await selector.readOrThrow().value
                 guard selected == index else {
                     let detail = "asked for C\(index), camera reports \(selected.map { "C\($0)" } ?? "nothing")"
                     reads.append(CameraCompatibilityReport.SlotRead(slot: index, selected: false, selectError: detail))

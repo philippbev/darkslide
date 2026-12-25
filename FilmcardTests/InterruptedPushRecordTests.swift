@@ -82,4 +82,80 @@ final class InterruptedPushRecordTests: XCTestCase {
         XCTAssertFalse(manager.reports.report?.pushes?.last?.slotBefore?.isEmpty ?? true)
         XCTAssertNotEqual(manager.reports.report?.pushes?.last?.errorMessage, CameraCompatibilityReport.interruptedPushMessage)
     }
+
+    // MARK: Trying again after a cut-off push
+
+    private let filmSimulation = FujiPTP.PresetProp.filmSimulation.rawValue
+    private var retried: RecipeSettings { RecipeSettings(filmSimulation: .velvia, sharpness: -2) }
+
+    /// Pushes to C2 and ends the session at the sharpness write, after the film simulation landed.
+    /// Returns what the slot held first, connected again to the same camera.
+    private func cutOffAPushToC2() async throws -> (CameraServices, MockCameraTransport, CameraSlot) {
+        let (manager, transport) = await connect()
+        let original = try XCTUnwrap(manager.slotReader.slots.first { $0.index == 2 })
+        let held = expectation(description: "the push is part-way")
+        await transport.holdNextWrite(to: FujiPTP.PresetProp.sharpness.rawValue) { held.fulfill() }
+        let push = Task { await manager.slotWriter.push(settings: retried, name: "Retried", toSlot: 2) }
+        await fulfillment(of: [held], timeout: 10)
+        await manager.connector.disconnect()
+        await transport.releaseHeldWrite()
+        _ = await push.value
+
+        let now = await transport.storedProperty(filmSimulation, slot: 2)
+        XCTAssertNotEqual(now, original.rawProperties[filmSimulation], "precondition: the slot holds a mix")
+        await manager.connector.connectDemo(using: transport)
+        XCTAssertEqual(manager.session.status, .connected)
+        return (manager, transport, original)
+    }
+
+    /// The natural thing to do after a pulled cable. The second push finds the half-written mix, and
+    /// an undo that put that back would have lost the user's recipe for good.
+    func testUndoAfterARetryGoesBackToBeforeTheCutOffPush() async throws {
+        try XCTSkipIf(CameraReportStore.latestURL == nil, "no App Group container in this test host")
+        let (manager, transport, original) = try await cutOffAPushToC2()
+
+        let again = await manager.slotWriter.push(settings: retried, name: "Retried", toSlot: 2)
+        XCTAssertEqual(again.outcome, .applied, again.errorMessage ?? "")
+
+        let bytes = try XCTUnwrap(manager.reports.history.lastPushPriorBytes(forSlot: 2))
+        XCTAssertEqual(bytes, original.rawProperties)
+        XCTAssertEqual(manager.reports.history.undoName(forSlot: 2), original.name)
+
+        let restored = await manager.slotWriter.restore(bytes, name: manager.reports.history.undoName(forSlot: 2), toSlot: 2)
+        XCTAssertEqual(restored.outcome, .applied, restored.errorMessage ?? "")
+        let now = await transport.storedProperty(filmSimulation, slot: 2)
+        XCTAssertEqual(now, original.rawProperties[filmSimulation])
+    }
+
+    /// A slot set up again on the camera after the cut-off push is the user's own work, and what
+    /// the next push replaces.
+    func testUndoAfterAChangeOnTheCameraGoesBackToThatChange() async throws {
+        try XCTSkipIf(CameraReportStore.latestURL == nil, "no App Group container in this test host")
+        let (manager, transport, _) = try await cutOffAPushToC2()
+        let byHand = FujiEncoding.packU16(try XCTUnwrap(FujiEncoding.filmSimToByte[.astia]))
+        try await transport.writeProperty(FujiPTP.Prop.slotSelector, FujiEncoding.packU16(2))
+        try await transport.writeProperty(filmSimulation, byHand)
+
+        _ = await manager.slotWriter.push(settings: retried, name: "Retried", toSlot: 2)
+
+        XCTAssertEqual(manager.reports.history.lastPushPriorBytes(forSlot: 2)?[filmSimulation], byHand)
+    }
+
+    /// A push the camera refused at its select wrote nothing, so the push before it is still the
+    /// one to undo.
+    func testAPushThatWroteNothingKeepsTheUndoOfTheOneBefore() async throws {
+        let (manager, transport) = await connect()
+        let original = try XCTUnwrap(manager.slotReader.slots.first { $0.index == 2 })
+        let first = await manager.slotWriter.push(settings: retried, name: "First", toSlot: 2)
+        XCTAssertEqual(first.outcome, .applied, first.errorMessage ?? "")
+        let elsewhere = await manager.slotWriter.push(settings: retried, name: "Other", toSlot: 1)
+        XCTAssertEqual(elsewhere.outcome, .applied, elsewhere.errorMessage ?? "")
+
+        await transport.ignoreNextWrite(to: FujiPTP.Prop.slotSelector)
+        let refused = await manager.slotWriter.push(settings: .neutral, name: "Refused", toSlot: 2)
+        XCTAssertEqual(refused.outcome, .notWritten, "precondition")
+
+        XCTAssertEqual(manager.reports.history.lastPushPriorBytes(forSlot: 2), original.rawProperties)
+        XCTAssertEqual(manager.reports.history.undoName(forSlot: 2), original.name)
+    }
 }

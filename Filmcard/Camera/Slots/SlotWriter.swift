@@ -510,17 +510,6 @@ final class SlotWriter {
         let slotIsEmpty = false
         prePushSlotWasEmpty = base[FujiPTP.PresetProp.filmSimulation.rawValue] == nil ? nil : false
 
-        // The recovery copy goes into the report, and to disk, before the first write. A push the
-        // cable or the app cuts off otherwise leaves a part-written slot and no record of what it
-        // held, and Undo Last Push is missing for exactly the push that needs it. The finished
-        // record replaces this entry by its start time when the push returns.
-        reports.update { $0.beginPush(at: startedAt, slot: slot, modelID: session.connected?.registryModel?.id,
-                                      firmwareVersion: session.connected?.firmwareVersion,
-                                      slotBefore: base, nameBefore: prePushSlotName,
-                                      slotWasEmpty: prePushSlotWasEmpty, selectorReadBack: selectorReadBack,
-                                      kind: kind == .restore ? Kind.restore.rawValue : nil) }
-        reports.persist()
-
         // The closure returns advisories as well as writes because some of them cannot be known
         // until the slot has been read — a default the codec declined to write because the bank
         // never reported the property is the case this exists for, and `preflight` is computed
@@ -528,12 +517,25 @@ final class SlotWriter {
         let (encoded, lateAdvisories) = encode(base, slotIsEmpty, model)
         result.advisories.append(contentsOf: lateAdvisories)
 
+        let contingentWrites = withheldOnPriorityRefusal?(base, slotIsEmpty, model) ?? []
+
+        // The recovery copy goes into the report, and to disk, before the first write. A push the
+        // cable or the app cuts off otherwise leaves a part-written slot and no record of what it
+        // held, and Undo Last Push is missing for exactly the push that needs it. The finished
+        // record replaces this entry by its start time when the push returns.
+        reports.update { $0.beginPush(at: startedAt, slot: slot, modelID: session.connected?.registryModel?.id,
+                                      firmwareVersion: session.connected?.firmwareVersion,
+                                      planned: encoded + contingentWrites,
+                                      slotBefore: base, nameBefore: prePushSlotName,
+                                      slotWasEmpty: prePushSlotWasEmpty, selectorReadBack: selectorReadBack,
+                                      kind: kind == .restore ? Kind.restore.rawValue : nil) }
+        reports.persist()
+
         // Every planned write needs a recoverable original, including the name. Do this for the
         // complete plan before the first content write; nil, empty and malformed reads are not
         // permission to overwrite a value the recovery copy cannot reconstruct. Nor is a `0x200A`:
         // the body lacks the property, and a plan that writes it anyway (a recipe field the model
         // lists) stops here and is told that, not to reconnect.
-        let contingentWrites = withheldOnPriorityRefusal?(base, slotIsEmpty, model) ?? []
         let missingOriginals = Set((encoded + contingentWrites).map(\.code)).filter { base[$0]?.count != 2 }
         let absentCodes = Set(absent.map(\.rawValue))
         guard !base.isEmpty, missingOriginals.isEmpty,

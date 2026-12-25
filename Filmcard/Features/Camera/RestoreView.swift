@@ -195,7 +195,9 @@ struct RestoreView: View {
                 onWritingChanged?(true)
                 blockedMessage = nil
                 let beganAt = CameraCompatibilityReport.timestamp()
-                let outcome = await camera.slotWriter.restore(saved, name: slotName, toSlot: slot)
+                let outcome = await ScreenAwake.during {
+                    await camera.slotWriter.restore(saved, name: slotName, toSlot: slot)
+                }
                 let finalReadSucceeded = GuidedTestRunner.gate(camera).isReady && canRestore?() != false
                     && GuidedTestRunner.slotReadFailure(camera.reports.report?.slots, model: camera.session.model,
                                        maySelectSlots: camera.session.maySelectSlots) == nil

@@ -1002,7 +1002,7 @@ struct CameraCompatibilityReport: Codable, Equatable {
     mutating func record(push result: SlotWriteResult, at: Date, modelID: String?,
                          firmwareVersion: String?, slotBefore: [UInt16: Data]?,
                          nameBefore: String? = nil, slotWasEmpty: Bool? = nil,
-                         selectorReadBack: Int? = nil, kind: String? = nil) {
+                         selectorReadBack: Int? = nil, kind: String? = nil, begins: Bool = false) {
         var record = PushRecord(at: at, slot: result.slot, modelID: modelID,
                                 firmwareVersion: firmwareVersion,
                                 outcome: result.outcome,
@@ -1035,8 +1035,12 @@ struct CameraCompatibilityReport: Codable, Equatable {
             return out
         }
         // A push's entry is appended before its first write (`beginPush`) and finished here, in
-        // place, so a push that was cut off keeps the one record of what the slot held.
-        if let index = pushes?.firstIndex(where: { $0.at == at && $0.slot == result.slot }) {
+        // place, so a push that was cut off keeps the one record of what the slot held. Only an
+        // entry still open is finished: `at` counts whole seconds, and a second push within one
+        // must not replace the record of the first, which holds the slot's originals.
+        if !begins, let index = pushes?.lastIndex(where: {
+            $0.at == at && $0.slot == result.slot && $0.errorMessage == Self.interruptedPushMessage
+        }) {
             pushes?[index] = record
             touch()
             return
@@ -1117,15 +1121,25 @@ struct CameraCompatibilityReport: Codable, Equatable {
     /// outcome `unknown`: if the push never returns, this entry is its record, and the copy is what
     /// Undo Last Push restores from. `record(push:at:…)` with the same `at` and slot replaces it
     /// when the push does return.
+    ///
+    /// `planned` is every write the push is about to send, filed as `outcome_unknown`. It is what
+    /// lets `SlotHistory` tell a slot this push left half-written from one changed since.
     mutating func beginPush(at: Date, slot: Int, modelID: String?, firmwareVersion: String?,
+                            planned: [(code: UInt16, bytes: Data)] = [],
                             slotBefore: [UInt16: Data]?, nameBefore: String?, slotWasEmpty: Bool?,
                             selectorReadBack: Int?, kind: String? = nil) {
         let placeholder = SlotWriteResult(slot: slot, outcome: .unknown, nameWritten: false, nameApplied: nil,
-                                          clampedFields: [], fields: [],
+                                          clampedFields: [],
+                                          fields: planned.map {
+                                              FieldResult(code: $0.code,
+                                                          field: SlotWriteVerification.propertyName(for: $0.code),
+                                                          isRecipeField: SlotWriteVerification.isRecipeField($0.code),
+                                                          outcome: .outcomeUnknown, wrote: $0.bytes)
+                                          },
                                           errorMessage: Self.interruptedPushMessage)
         record(push: placeholder, at: at, modelID: modelID, firmwareVersion: firmwareVersion,
                slotBefore: slotBefore, nameBefore: nameBefore, slotWasEmpty: slotWasEmpty,
-               selectorReadBack: selectorReadBack, kind: kind)
+               selectorReadBack: selectorReadBack, kind: kind, begins: true)
     }
 
     /// Record one develop. Mirrors `record(push:)`, including the drop accounting — a Test Kitchen

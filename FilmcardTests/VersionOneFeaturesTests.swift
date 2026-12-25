@@ -10,6 +10,12 @@ final class VersionOneFeaturesTests: XCTestCase {
         }
     }
 
+    /// App Review Guideline 1.5: the app itself has to say how to reach the developer, even while
+    /// reports and feedback are off.
+    func testSupportLeadsToTheContactPage() {
+        XCTAssertEqual(SupportContact.pageURL.absoluteString, "https://bevier.cloud/contact/")
+    }
+
     func testVersionOneShipsWithoutSync() {
         XCTAssertFalse(FeatureFlags.iCloudSyncEnabled, """
             iCloud sync is on. docs/privacy-policy.md says this version has none; update it and work \

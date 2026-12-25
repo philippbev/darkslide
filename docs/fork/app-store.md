@@ -1,6 +1,6 @@
 # Filmcard im App Store
 
-Stand: 24.12.2026. Was Apple prüft, was dafür erledigt ist und was noch fehlt. Regeln: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).
+Stand: 25.12.2026 (Regeln in der Fassung vom 16.10.2026). Was Apple prüft, was dafür erledigt ist und was noch fehlt. Regeln: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).
 
 ## Stand
 
@@ -10,8 +10,12 @@ Stand: 24.12.2026. Was Apple prüft, was dafür erledigt ist und was noch fehlt.
 | ✅ | Eigener Dokumenttyp `.filmcard`; `.fujirecipe` lässt sich weiter öffnen | – |
 | ✅ | Demo-Kamera und Demo-Karte stehen offen auf dem Camera-Tab | 2.1(a) |
 | ✅ | Keine Hintergrundmodi, keine Standortabfrage, kein Sync-Schalter ohne Funktion | 2.5.4 |
-| ✅ | Datenschutzerklärung 1.3, in der App verlinkt; Privacy Manifest „keine Daten erhoben“ | 5.1.1(i) |
+| ✅ | Datenschutzerklärung 1.4, in der App verlinkt; Privacy Manifest „keine Daten erhoben“ | 5.1.1(i) |
 | ✅ | Danksagungen sprechen für Filmcard und nennen das Original | Apache 2.0 |
+| ✅ | Settings ▸ About ▸ Support öffnet die Kontaktseite, dieselbe wie die Support-URL | 1.5 |
+| ✅ | Die Designgalerie mit Filmnamen anderer Marken steckt nur in Debug-Builds | 2.1(a), 5.2.1 |
+| ☐ | Rechte an Namen, Einstellungen und Herkunft der Starter-Rezepte („FUJICOLOR 400“, „Acros Pro“) klären | 5.2.1 |
+| ☐ | Workflow in Xcode Cloud, der einen einreichbaren Build erzeugt: die bisherigen sind nur für interne Tester | – |
 | ☐ | Gerätetest mit der X100VI ohne Abstürze | 2.1(a) |
 | ✅ | Markensuche durch Philipp (24.12.2026): beim EUIPO kein Treffer, beim DPMA keine aktive Marke „Filmcard“ | 5.2.1 |
 | ☐ | Beschreibung, Screenshots, Support-URL (Schritt 4) | 2.3 |
@@ -34,7 +38,7 @@ Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifil
 
 > Filmcard works with Fujifilm X and GFX cameras over USB-C. No account is needed, and you can review it without a camera:
 >
-> 1. **Recipes tab:** a new library offers three starter recipes and a roll.
+> 1. **Recipes tab:** a new library offers four starter recipes and a roll.
 > 2. **Camera tab ▸ Connect Demo Camera:** a simulated camera inside the app. It runs the same reading, writing and read-back code as a real one. Pick a slot (C1–C7), load a recipe into it, then use Undo Last Push.
 > 3. **Rolls tab:** open a roll and load it onto the Demo Camera. All its slots are written in one go.
 > 4. **Darkroom tab ▸ Develop**, with the Demo Camera connected: choose the attached RAF file and a recipe. A real camera develops the photo with its own processor. The Demo Camera returns a drawn placeholder image labelled with the settings.
@@ -42,7 +46,9 @@ Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifil
 >
 > The attached video shows the same steps with a real X100VI.
 >
-> **Permissions.** Camera: iOS requires it for cameras connected over USB; the app never uses the device's own camera. Add to Photos: only to save developed and imported photos.
+> **Permissions.** Camera: iOS requires it for cameras connected over USB; the app never uses the device's own camera. Add to Photos: only to save developed and imported photos. The app never asks for the location; the purpose string is there because code for a later feature references the API.
+>
+> **Diagnostic tools.** Settings ▸ Show Diagnostic Tools is off by default. It adds read-outs and slot write tests for unusual camera problems to the Camera and Darkroom tabs. Nothing is sent anywhere.
 >
 > **Relation to Fuji Cookbook.** Filmcard is based on the open-source project Fuji Cookbook (Apache License 2.0), which is credited in Settings ▸ About ▸ Acknowledgments. It has its own name, icon and design, and adds features the original doesn't have: importing photos from the camera's memory card (Light Table) and rolls with seven fixed slots.
 >
@@ -52,6 +58,14 @@ Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifil
 
 - **Eine RAF-Datei**, ein eigenes Foto von Philipp. Ohne sie lässt sich „Develop“ nicht ausprobieren. Anhang in App Store Connect.
 - **Ein kurzes Video** mit der echten X100VI: verbinden, Rezept laden, entwickeln, Fotos importieren.
+
+## Einstellungen in App Store Connect
+
+- **Händlerstatus (EU):** kein Händler (Philipp, 24.12.2026). Ohne diese Angabe erscheint die App nicht in der EU.
+- **Altersfreigabe:** alle Fragen mit Nein, ergibt 4+.
+- **Verfügbarkeit auf Mac und Apple Vision Pro abwählen:** Apple schaltet beides für iPad-Apps von selbst ein, geprüft ist die App dort nicht.
+- **Verschlüsselung:** beantwortet die `Info.plist` (`ITSAppUsesNonExemptEncryption = false`).
+- **Lizenz:** Apples Standard-EULA, wie in der App verlinkt.
 
 ## Angaben zum Datenschutz in App Store Connect
 

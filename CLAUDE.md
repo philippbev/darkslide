@@ -37,7 +37,7 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - `iCloudSyncEnabled = false` und `locationTrackEnabled = false`: nicht in Version 1 (Philipp, 24.12.2026), kommen vielleicht per Update zurück. Ohne Location Track gibt es auch kein Geotagging. Was beim Einschalten sonst noch nötig ist (Hintergrundmodi, Entitlements, Datenschutz), steht am Flag.
 - Dateien: Export als `.filmcard` (`cloud.bevier.filmcard.recipe`), `.fujirecipe` bleibt importierbar (Umzug aus Darkslide).
 - App Store: Stand, Prüfhinweise und Unterschied zum Original in `docs/fork/app-store.md`.
-- Kontakt: `SupportContact.address` = `hello@bevier.cloud`. Datenschutzerklärung: `docs/privacy-policy.md`, in der App auf GitHub verlinkt.
+- Kontakt: `SupportContact.address` = `hello@bevier.cloud`; Settings ▸ About ▸ Support öffnet `SupportContact.pageURL` (Regel 1.5, nicht ausblenden). Datenschutzerklärung: `docs/privacy-policy.md`, in der App auf GitHub verlinkt.
 - `docs/` – Protokoll, Rezeptformat, Kameras, CloudKit, Rebranding
 
 ## KI-Funktionen
@@ -60,8 +60,8 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - Spezifikation: `docs/fork/design-system.md` (v2.8: Hardware-Instrument + technisches Archiv, neutrale Grautöne ohne Farbstich, Signalfarbe Klein-Blau nur für Aktives und die Hauptaktion, Begriffe aus dem Fotolabor). Vor jeder UI-Arbeit lesen. Referenz-PNGs folgen in `docs/fork/design/`.
 - Code mit Präfix `DS`: Tokens in `Shared/DesignSystem/`, Komponenten in `Filmcard/DesignSystem/Components/`:
   - Tokens: `DSColor` (`DSColors.swift`), Simulationsfarben als Extension `FilmSimulation.dsStyle`/`dsCode`/`dsFill`/`dsText` (`DSSimulationColors.swift`), `DSFont` + Modifier `dsObjectNumber`/`dsFieldLabel`/`dsMetaMono`/`dsKeyLabel` (feste Größen skalieren über `@ScaledMetric`), `DSSpacing`, `DSRadius`, `DSLine`, `DSSize` (`DSMetrics.swift`), Navigationsleiste `DSAppearance` und `DSSectionLabel` (`DSAppearance.swift`).
-  - Komponenten unter `Components/`: `DSHardwareKeyStyle` (`.dsPrimary`, `.dsSecondary`, `DSIconKey`, `DSTextKey`), `DSLED`, `DSSlotKey`, `DSKnob`, `DSHardwareSwitchStyle` (`.dsHardware`, `.dsHardwareSwitchOnly`), `DSDevicePanel`, `DSArchiveCard` + Teile, `DSDataFieldRow`, `DSRecipeRow`/`DSArchiveList`, `DSBarcode`, `DSContactSheetTile`/`DSContactSheetGrid`, `DSTag`, `DSFloatingActionBar`, `DSStepHeader`, `DSFlowLayout`, `DSArchiveSection`. Komponenten bekommen Daten nur als Parameter.
-  - Vorschau: Settings ▸ Diagnostics ▸ Show Diagnostic Tools ▸ Design System, plus `#Preview` in jeder Komponenten-Datei.
+  - Komponenten unter `Components/`: `DSHardwareKeyStyle` (`.dsPrimary`, `.dsSecondary`, `DSIconKey`, `DSTextKey`), `DSLED`, `DSSlotKey`, `DSFilmRoll`, `DSKnob`, `DSHardwareSwitchStyle` (`.dsHardware`, `.dsHardwareSwitchOnly`), `DSDevicePanel`, `DSArchiveCard` + Teile, `DSDataFieldRow`, `DSRecipeRow`/`DSArchiveList`, `DSBarcode`, `DSContactSheetTile`/`DSContactSheetGrid`, `DSTag`, `DSFloatingActionBar`, `DSStepHeader`, `DSFlowLayout`, `DSArchiveSection`. Komponenten bekommen Daten nur als Parameter.
+  - Vorschau: Settings ▸ Diagnostics ▸ Show Diagnostic Tools ▸ Design System (nur Debug-Builds), plus `#Preview` in jeder Komponenten-Datei.
 - Neue UI nur über diese Tokens und Komponenten – keine hartkodierten `Color(...)`/Font-Werte mehr in Views.
 - Token-Umstellung ist durch: alle Views nutzen DS-Tokens, `AccentColor` ist `signalText`, die Navigationsleiste nutzt `DSAppearance` (keine Serif mehr). Offen ist Phase 5 der Roadmap: die Layouts nach v2.6, Screen für Screen.
 - `Theme` ist entfernt. Hinweise, was die App nicht lesen/schreiben/prüfen konnte, nutzen `DSColor.caution`/`cautionSoft` (im Code; in Spezifikation v2.6 nicht aufgeführt). Ältere gemeinsame Views (`themedCard`, `FilterChip`, `ParamChip`, `SettingsTable`, `OutlineButtonStyle` …) liegen in `Shared/Support/CommonViews.swift` und zeichnen mit DS-Tokens; neue UI nimmt die DS-Komponenten.

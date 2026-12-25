@@ -1,0 +1,346 @@
+{
+  "schema": "fuji-recipe",
+  "version": 1,
+  "recipes": [
+    {
+      "uuid": "103686F0-D794-527B-904F-7E812BB7738B",
+      "name": "Harbor Fog",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Travel"
+      ],
+      "settings": {
+        "filmSimulation": "ETERNA",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "SMALL"
+        },
+        "whiteBalance": {
+          "mode": "DAYLIGHT",
+          "shiftRed": -1,
+          "shiftBlue": 2
+        },
+        "dynamicRange": "DR400",
+        "highlightTone": -1,
+        "shadowTone": -1,
+        "sharpness": -1,
+        "highISONR": -4,
+        "clarity": -2,
+        "colorChromeEffect": "WEAK",
+        "colorChromeFXBlue": "WEAK",
+        "color": -1
+      },
+      "archiveNumber": 1
+    },
+    {
+      "uuid": "B489CAA2-EB15-53AD-9487-C8DC9A90E53C",
+      "name": "Low Sun",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Travel"
+      ],
+      "settings": {
+        "filmSimulation": "NOSTALGIC_NEG",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "LARGE"
+        },
+        "whiteBalance": {
+          "mode": "KELVIN",
+          "shiftRed": 2,
+          "shiftBlue": -3,
+          "kelvin": 5600
+        },
+        "dynamicRange": "DR400",
+        "highlightTone": -0.5,
+        "shadowTone": 0,
+        "sharpness": 0,
+        "highISONR": -4,
+        "clarity": 0,
+        "colorChromeEffect": "STRONG",
+        "colorChromeFXBlue": "WEAK",
+        "color": 2
+      },
+      "archiveNumber": 2
+    },
+    {
+      "uuid": "A73D2415-474D-5E4A-853E-D3EF0CA8A371",
+      "name": "Market Day",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Street"
+      ],
+      "settings": {
+        "filmSimulation": "CLASSIC_CHROME",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "SMALL"
+        },
+        "whiteBalance": {
+          "mode": "AUTO",
+          "shiftRed": 1,
+          "shiftBlue": -2
+        },
+        "dynamicRange": "DR200",
+        "highlightTone": 0,
+        "shadowTone": 1,
+        "sharpness": 1,
+        "highISONR": -2,
+        "clarity": 1,
+        "colorChromeEffect": "STRONG",
+        "colorChromeFXBlue": "OFF",
+        "color": 2
+      },
+      "archiveNumber": 3
+    },
+    {
+      "uuid": "FC210F7B-224F-5D9B-AD71-1067CCB06E7F",
+      "name": "Night Tram",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Night"
+      ],
+      "settings": {
+        "filmSimulation": "CLASSIC_NEG",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "STRONG",
+          "size": "SMALL"
+        },
+        "whiteBalance": {
+          "mode": "KELVIN",
+          "shiftRed": -2,
+          "shiftBlue": 3,
+          "kelvin": 4300
+        },
+        "dynamicRange": "DR400",
+        "highlightTone": -1.5,
+        "shadowTone": 1,
+        "sharpness": -1,
+        "highISONR": -4,
+        "clarity": -2,
+        "colorChromeEffect": "WEAK",
+        "colorChromeFXBlue": "STRONG",
+        "color": 3
+      },
+      "archiveNumber": 4
+    },
+    {
+      "uuid": "FC79B367-A448-5369-8D82-1FE7A6A9B931",
+      "name": "Silver Rain",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Black & White"
+      ],
+      "settings": {
+        "filmSimulation": "ACROS_R",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "STRONG",
+          "size": "LARGE"
+        },
+        "whiteBalance": {
+          "mode": "AUTO",
+          "shiftRed": 0,
+          "shiftBlue": 0
+        },
+        "dynamicRange": "DR200",
+        "highlightTone": 1,
+        "shadowTone": 2,
+        "sharpness": 1,
+        "highISONR": -3,
+        "clarity": 2,
+        "colorChromeEffect": "OFF",
+        "colorChromeFXBlue": "OFF"
+      },
+      "archiveNumber": 5
+    },
+    {
+      "uuid": "B7F2EE12-F709-5E2F-988D-181842BC2086",
+      "name": "Pine Shade",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Nature"
+      ],
+      "settings": {
+        "filmSimulation": "PRO_NEG_STD",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "OFF"
+        },
+        "whiteBalance": {
+          "mode": "SHADE",
+          "shiftRed": -1,
+          "shiftBlue": -1
+        },
+        "dynamicRange": "DR200",
+        "highlightTone": -1,
+        "shadowTone": 0.5,
+        "sharpness": 0,
+        "highISONR": -2,
+        "clarity": 0,
+        "colorChromeEffect": "WEAK",
+        "colorChromeFXBlue": "WEAK",
+        "color": 1
+      },
+      "archiveNumber": 6
+    },
+    {
+      "uuid": "BA78D7C7-B6F2-53DC-881C-FC927109096B",
+      "name": "First Frost",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Winter"
+      ],
+      "settings": {
+        "filmSimulation": "ASTIA",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "OFF"
+        },
+        "whiteBalance": {
+          "mode": "DAYLIGHT",
+          "shiftRed": -2,
+          "shiftBlue": 3
+        },
+        "dynamicRange": "DR200",
+        "highlightTone": 0,
+        "shadowTone": -1,
+        "sharpness": 1,
+        "highISONR": -2,
+        "clarity": 0,
+        "colorChromeEffect": "OFF",
+        "colorChromeFXBlue": "STRONG",
+        "color": -1
+      },
+      "archiveNumber": 7
+    },
+    {
+      "uuid": "D37520BE-4F27-5E0C-A4D4-8471621D172F",
+      "name": "Old Town",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Street"
+      ],
+      "settings": {
+        "filmSimulation": "REALA_ACE",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "SMALL"
+        },
+        "whiteBalance": {
+          "mode": "AUTO",
+          "shiftRed": 2,
+          "shiftBlue": -1
+        },
+        "dynamicRange": "DR200",
+        "highlightTone": -0.5,
+        "shadowTone": 0.5,
+        "sharpness": 0,
+        "highISONR": -3,
+        "clarity": 0,
+        "colorChromeEffect": "WEAK",
+        "colorChromeFXBlue": "WEAK",
+        "color": 1
+      },
+      "archiveNumber": 8
+    },
+    {
+      "uuid": "F90F3892-2C57-5723-AE6E-C54C51839620",
+      "name": "Paper Moon",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Black & White"
+      ],
+      "settings": {
+        "filmSimulation": "ACROS_Ye",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "SMALL"
+        },
+        "whiteBalance": {
+          "mode": "AUTO",
+          "shiftRed": 0,
+          "shiftBlue": 0
+        },
+        "dynamicRange": "DR400",
+        "highlightTone": -1,
+        "shadowTone": -0.5,
+        "sharpness": -1,
+        "highISONR": -4,
+        "clarity": -1,
+        "colorChromeEffect": "OFF",
+        "colorChromeFXBlue": "OFF"
+      },
+      "archiveNumber": 9
+    },
+    {
+      "uuid": "A1D3F914-9185-5745-8776-7E01D6F07611",
+      "name": "Late Summer",
+      "authoredForModel": "X100VI",
+      "tags": [
+        "Travel",
+        "Golden hour"
+      ],
+      "notes": "Warm evening light, soft highlights. Works best an hour before sunset.",
+      "settings": {
+        "filmSimulation": "CLASSIC_NEG",
+        "dRangePriority": "OFF",
+        "grain": {
+          "strength": "WEAK",
+          "size": "LARGE"
+        },
+        "whiteBalance": {
+          "mode": "DAYLIGHT",
+          "shiftRed": 3,
+          "shiftBlue": -4
+        },
+        "dynamicRange": "DR400",
+        "highlightTone": -1,
+        "shadowTone": 0.5,
+        "sharpness": -1,
+        "highISONR": -4,
+        "clarity": -2,
+        "colorChromeEffect": "STRONG",
+        "colorChromeFXBlue": "WEAK",
+        "color": 2
+      },
+      "archiveNumber": 10
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Weekend Away",
+      "recipeUUIDs": [
+        "A1D3F914-9185-5745-8776-7E01D6F07611",
+        "D37520BE-4F27-5E0C-A4D4-8471621D172F",
+        "A73D2415-474D-5E4A-853E-D3EF0CA8A371",
+        "B489CAA2-EB15-53AD-9487-C8DC9A90E53C",
+        "FC210F7B-224F-5D9B-AD71-1067CCB06E7F",
+        "FC79B367-A448-5369-8D82-1FE7A6A9B931",
+        "103686F0-D794-527B-904F-7E812BB7738B"
+      ]
+    },
+    {
+      "name": "Black & White",
+      "recipeUUIDs": [
+        "FC79B367-A448-5369-8D82-1FE7A6A9B931",
+        "F90F3892-2C57-5723-AE6E-C54C51839620"
+      ]
+    },
+    {
+      "name": "Winter Walk",
+      "recipeUUIDs": [
+        "BA78D7C7-B6F2-53DC-881C-FC927109096B",
+        "B7F2EE12-F709-5E2F-988D-181842BC2086",
+        "103686F0-D794-527B-904F-7E812BB7738B",
+        "F90F3892-2C57-5723-AE6E-C54C51839620"
+      ]
+    }
+  ]
+}

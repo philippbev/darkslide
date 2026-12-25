@@ -86,9 +86,15 @@ enum DSColor {
         static let filmEdge = DSColorToken(name: "filmEdge", both: 0x000000)
         static let filmEdgeText = DSColorToken(name: "filmEdgeText", both: 0xFFFFFF)
 
+        /// The film a roll is drawn on: black, and lifted off the black ground in dark mode, where
+        /// its perforations would not show otherwise.
+        static let film = DSColorToken(name: "film", light: 0x000000, dark: 0x262626)
+        /// The line around a frame on the film, which keeps a black frame apart from it.
+        static let filmFrameEdge = DSColorToken(name: "filmFrameEdge", both: 0x808080, opacity: 0.6)
+
         static let all = [background, surface, panel, key, keyShadow, separator, textPrimary, textSecondary,
                           signal, onSignal, signalText, knob, knobMark, ledOff, ledOK, danger, caution, cautionSoft, chromeGlass,
-                          keyInset, panelEdge, filmEdge, filmEdgeText]
+                          keyInset, panelEdge, filmEdge, filmEdgeText, film, filmFrameEdge]
     }
 
     /// Screen ground: the instrument's body.
@@ -135,6 +141,8 @@ enum DSColor {
     static let panelEdge = Tokens.panelEdge.color
     static let filmEdge = Tokens.filmEdge.color
     static let filmEdgeText = Tokens.filmEdgeText.color
+    static let film = Tokens.film.color
+    static let filmFrameEdge = Tokens.filmFrameEdge.color
 }
 
 extension UIColor {
