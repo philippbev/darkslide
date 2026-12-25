@@ -60,7 +60,7 @@ final class StarterLibraryTests: XCTestCase {
         let context = try context()
         try await StarterLibrary.add(to: context)
         let recipes = try recipesInRollOrder(context)
-        XCTAssertEqual(recipes.map(\.name), ["Acros Pro", "FUJICOLOR 100", "REPORTAGE", "NATURAL"])
+        XCTAssertEqual(recipes.map(\.name), ["Acros Pro", "SUNLIGHT 100", "REPORTAGE", "NATURAL"])
         XCTAssertEqual(recipes.map(\.uuid), StarterLibrary.recipeUUIDs)
         XCTAssertTrue(recipes.allSatisfy { $0.updatedAt == $0.createdAt }, "untouched copies")
 

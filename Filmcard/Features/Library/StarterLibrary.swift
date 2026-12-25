@@ -32,7 +32,7 @@ enum StarterLibrary {
     /// In roll order: the first goes to C1.
     static let recipes = [
         Entry(name: "Acros Pro", uuid: UUID(uuidString: "A37634E7-80CD-43FD-97DF-27F0D0F423DF")!),
-        Entry(name: "FUJICOLOR 100", uuid: UUID(uuidString: "C738663E-DB38-43CF-A47F-851C0EB6C242")!),
+        Entry(name: "SUNLIGHT 100", uuid: UUID(uuidString: "C738663E-DB38-43CF-A47F-851C0EB6C242")!),
         Entry(name: "REPORTAGE", uuid: UUID(uuidString: "B95FF641-C421-4102-B3DE-D2BC34D5CDDF")!),
         Entry(name: "NATURAL", uuid: UUID(uuidString: "11A8ADE1-FCE0-480E-957A-6F438E921846")!),
     ]

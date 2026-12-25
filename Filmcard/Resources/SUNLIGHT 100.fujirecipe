@@ -1,9 +1,9 @@
 {
   "recipe" : {
     "authoredForModel" : "X100VI",
-    "cameraName" : "FUJICOLOR 100",
+    "cameraName" : "SUNLIGHT 100",
     "cameraNameIsCustom" : true,
-    "name" : "FUJICOLOR 100",
+    "name" : "SUNLIGHT 100",
     "settings" : {
       "clarity" : 0,
       "color" : 3,
