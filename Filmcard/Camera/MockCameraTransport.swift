@@ -431,6 +431,7 @@ actor MockCameraTransport: CameraTransport {
                 // A body with fewer slots than the registry assumes rejects the value outright.
                 throw CameraError.ptpError(code: FujiPTP.responseDevicePropNotSupported)
             }
+            if let error = faults.selectErrors[requested] { throw error }
             currentSlot = requested
         case FujiPTP.Prop.presetName:
             names[currentSlot] = FujiEncoding.parsePTPString(bytes)

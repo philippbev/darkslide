@@ -27,6 +27,7 @@ final class CompatibilityReportRecorder {
 
     /// A fresh report for a new session, traced from here on.
     func begin(_ report: CameraCompatibilityReport) {
+        CameraReportStore.setAsideLatest()
         self.report = report
         trace.reset()
     }
@@ -67,17 +68,27 @@ final class CompatibilityReportRecorder {
     /// this a tester who pushed, unplugged and plugged back in would lose the record of what the
     /// camera refused, and the Camera Test's power cycle would erase the push it is there to check.
     /// Called after `GetDeviceInfo`, because the serial hash this matches on arrives with it.
+    ///
+    /// When the newest stored report has no pushes for this body, they come from the one set aside
+    /// (`CameraReportStore.setAsideLatest`): the last session was another camera, or this one in the
+    /// wrong USB mode.
     func carryHistoryForward() {
-        guard let previous = CameraReportStore.loadLatest(), var report,
-              report.describesSameBody(as: previous) else { return }
-        report.adoptPushHistory(from: previous)
+        guard var report else { return }
+        let latest = CameraReportStore.loadLatest().flatMap { report.describesSameBody(as: $0) ? $0 : nil }
+        if let latest, latest.pushes?.isEmpty == false {
+            report.adoptPushHistory(from: latest)
+        } else if let earlier = CameraReportStore.loadPrevious(), report.describesSameBody(as: earlier) {
+            report.adoptPushHistory(from: earlier)
+        }
         if let carried = report.pushes?.count, carried > 0 {
             CameraLog.info("Report: carried \(carried) earlier push record(s) forward for this body")
         }
-        report.adoptGuidedTests(from: previous)
-        report.adoptPropertySweep(from: previous)
-        report.adoptProfileHarvests(from: previous)
-        report.adoptDevelops(from: previous)
+        if let latest {
+            report.adoptGuidedTests(from: latest)
+            report.adoptPropertySweep(from: latest)
+            report.adoptProfileHarvests(from: latest)
+            report.adoptDevelops(from: latest)
+        }
         self.report = report
     }
 

@@ -167,6 +167,14 @@ extension CameraError {
         return !CameraError.sessionStateResponses.contains(code)
     }
 
+    /// True when the camera refused this one request for good: it answered, and the answer isn't
+    /// "busy", which it may take back a moment later. A slot select refused this way says the body
+    /// has no such slot. A timeout, a lost session or `0x2019 Device Busy` says nothing about it.
+    var isDefiniteRefusal: Bool {
+        guard provesCameraAnswered, case .ptpError(let code) = self else { return false }
+        return code != FujiPTP.responseDeviceBusy
+    }
+
     /// `Session Not Open`, `Invalid TransactionID`, `Session Already Open` — see `FujiPTP.responseName`.
     private static let sessionStateResponses: Set<UInt16> = [0x2003, 0x2004, 0x201E]
 

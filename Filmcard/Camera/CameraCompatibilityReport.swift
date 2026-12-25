@@ -1117,11 +1117,21 @@ struct CameraCompatibilityReport: Codable, Equatable {
     /// outcome `unknown`: if the push never returns, this entry is its record, and the copy is what
     /// Undo Last Push restores from. `record(push:at:…)` with the same `at` and slot replaces it
     /// when the push does return.
+    ///
+    /// `planned` is every write the push is about to send, filed as `outcome_unknown`. It is what
+    /// lets `SlotHistory` tell a slot this push left half-written from one changed since.
     mutating func beginPush(at: Date, slot: Int, modelID: String?, firmwareVersion: String?,
+                            planned: [(code: UInt16, bytes: Data)] = [],
                             slotBefore: [UInt16: Data]?, nameBefore: String?, slotWasEmpty: Bool?,
                             selectorReadBack: Int?, kind: String? = nil) {
         let placeholder = SlotWriteResult(slot: slot, outcome: .unknown, nameWritten: false, nameApplied: nil,
-                                          clampedFields: [], fields: [],
+                                          clampedFields: [],
+                                          fields: planned.map {
+                                              FieldResult(code: $0.code,
+                                                          field: SlotWriteVerification.propertyName(for: $0.code),
+                                                          isRecipeField: SlotWriteVerification.isRecipeField($0.code),
+                                                          outcome: .outcomeUnknown, wrote: $0.bytes)
+                                          },
                                           errorMessage: Self.interruptedPushMessage)
         record(push: placeholder, at: at, modelID: modelID, firmwareVersion: firmwareVersion,
                slotBefore: slotBefore, nameBefore: nameBefore, slotWasEmpty: slotWasEmpty,

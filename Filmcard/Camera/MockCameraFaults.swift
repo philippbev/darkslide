@@ -84,6 +84,10 @@ struct MockCameraFaults: Equatable {
     /// (fw 1.30, 2026-10-31). Gives a test a body with fewer banks than the registry's `slotCount`.
     var maxSelectableSlot: Int?
 
+    /// What selecting a given slot throws instead of taking effect, for a walk that breaks down
+    /// part-way: a timeout or `0x2019 Device Busy` at C4 on a body that has seven slots.
+    var selectErrors: [Int: CameraError] = [:]
+
     /// Answer `GetDeviceInfo` with `0x2005 Operation Not Supported`, the way a body that refuses
     /// it would. The report must still be produced — with the refusal recorded — and the connect
     /// must still succeed, since it goes ahead without DeviceInfo.
