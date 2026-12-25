@@ -1,6 +1,6 @@
 # Filmcard
 
-Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/filmcard (bis 24.12.2026 `philippbev/darkslide`, bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen ebenfalls `Filmcard` (bis 24.12.2026 `FujiCookbook`). Der Pflichttest auf `main` kommt aus Xcode Cloud und trägt den Namen von Projekt, Workflow und Aktion: Wer einen davon ändert, muss mit Philipps Freigabe auch „Protect main“ anpassen, sonst lässt sich nichts mehr mergen. Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
+Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (bis 24.12.2026 Darkslide). Ziel: Veröffentlichung im App Store, vor allem für den Alltag mit der X100VI. Repo: https://github.com/philippbev/filmcard (bis 24.12.2026 `philippbev/darkslide`, bis 15.11.2026 `philippbev/fuji-cookbook`). Projekt, Targets und Ordner heißen ebenfalls `Filmcard` (bis 24.12.2026 `FujiCookbook`). Der Pflichttest auf `main` kommt aus Xcode Cloud und trägt den Namen von Xcode-Cloud-Produkt (weiter `FujiCookbook`), Workflow und Aktion: Wer einen davon ändert, muss mit Philipps Freigabe auch „Protect main“ anpassen, sonst lässt sich nichts mehr mergen. Native SwiftUI-App für iPhone und iPad; macOS ist on hold. Roadmap: `docs/fork/roadmap.md` (Kopie aus dem claude.ai-Projekt „fuji-cookbook fork“, dort ist die führende Version).
 
 ## Mobile first (verbindlich)
 - iPhone und iPad haben Vorrang. macOS ist on hold.
@@ -13,9 +13,9 @@ Fork von zgrimz/fuji-cookbook von Philipp (Fujifilm X100VI), Name **Filmcard** (
 - Mit Philipp auf Deutsch kommunizieren. Code, Kommentare und Commit-Messages auf Englisch (wie im Upstream).
 
 ## Build & Test
-- Xcode 27.1+ (CI und TestFlight laufen auf dem GitHub-Runner `xcode-27`): Erst mit dem iOS-SDK 27.1 nutzt die App das aufgeklappte Display des iPhone Duo ganz. iOS-SDK 26 hinter Availability-Checks, Deployment Target iOS 17, Swift 5, keine Drittanbieter-Abhängigkeiten.
+- Xcode 27.1+ (Tests und TestFlight laufen in Xcode Cloud, GitHub ist Reserve): Erst mit dem iOS-SDK 27.1 nutzt die App das aufgeklappte Display des iPhone Duo ganz. iOS-SDK 26 hinter Availability-Checks, Deployment Target iOS 17, Swift 5, keine Drittanbieter-Abhängigkeiten.
 - Einmalig: `cp Config/Local.example.xcconfig Config/Local.xcconfig`, dort `DEVELOPMENT_TEAM` (Personal Team fürs eigene iPhone) und `APP_IDENTIFIER_BASE` setzen. Die ausgelieferte Bundle-ID ist `cloud.bevier.filmcard` (`Config/Base.xcconfig`); sie bleibt nach dem ersten Upload fest. Philipps bisherige Installation nutzt `cloud.bevier.fujicookbook`: eine andere ID öffnet eine leere Bibliothek, also vorher Backup exportieren.
-- TestFlight: Workflow `.github/workflows/testflight.yml`, von Hand auf `main` gestartet; Einrichtung in `docs/fork/testflight.md`.
+- TestFlight: Xcode-Cloud-Workflow „TestFlight“, in App Store Connect von Hand auf `main` gestartet; Anleitung in `docs/fork/testflight.md`. `.github/workflows/testflight.yml` ist nur die Reserve.
 - Tests (keine Hardware nötig), Simulator an die lokal verfügbaren anpassen:
   `xcodebuild test -scheme Filmcard -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -collect-test-diagnostics never`
 - Nach jeder Änderung bauen und die betroffenen Tests laufen lassen; vor einem Merge die ganze Suite.
