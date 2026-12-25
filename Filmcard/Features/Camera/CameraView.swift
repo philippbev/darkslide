@@ -469,7 +469,6 @@ struct CameraView: View {
                 .disabled(undo == nil || !actionsAvailable)
                 Button { showingRecipePicker = true } label: {
                     Label("Load Recipe into \(slot?.label ?? "Slot")", systemImage: "arrow.up.to.line")
-                        .lineLimit(1)
                 }
                 .buttonStyle(.dsPrimary)
                 .disabled(!canLoad)
