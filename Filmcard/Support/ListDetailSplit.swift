@@ -33,6 +33,9 @@ struct ListDetailSplit<Column: View, Detail: View>: View {
             detail
         }
         .navigationSplitViewStyle(.balanced)
+        // The split view stays inside the safe area, so on iPad the white of the tab behind it would
+        // show above it, behind the status bar and the tab bar.
+        .background(DSColor.background.ignoresSafeArea())
         .onChange(of: hasSelection) { _, exists in
             if !exists { compactColumn = .sidebar }
         }

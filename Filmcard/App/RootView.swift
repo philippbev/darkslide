@@ -31,8 +31,6 @@ struct RootView: View {
         @Bindable var router = router
 
         tabs(selection: $router.selectedTab)
-        // Behind the status bar too, wherever a tab's own background doesn't reach.
-        .background(DSColor.background.ignoresSafeArea())
         .alert("The last session ended unexpectedly", isPresented: $showUnexpectedExit) {
             Button(ReportSurfaces.current.unexpectedExitAction) {
                 showingUnexpectedExitReport = true
