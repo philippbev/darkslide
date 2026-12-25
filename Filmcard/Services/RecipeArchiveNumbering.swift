@@ -57,16 +57,12 @@ enum RecipeArchiveNumbering {
         return Plan(assignments: assignments, highWater: next)
     }
 
-    /// Numbers every recipe in `context` that has no number yet, except those whose uuid is in
-    /// `excluded` (a new recipe whose editor is still open, which a cancel would delete again: by
-    /// uuid because its persistent id changes when autosave first stores it). Returns how many it
-    /// numbered; saves when that is more than none.
+    /// Numbers every recipe in `context` that has no number yet. Returns how many it numbered;
+    /// saves when that is more than none.
     @discardableResult
     static func assignMissing(in context: ModelContext,
-                              excluding excluded: Set<UUID> = [],
                               defaults: UserDefaults? = SharedDefaults.suite) throws -> Int {
         let recipes = try context.fetch(FetchDescriptor<Recipe>())
-            .filter { $0.archiveNumber > 0 || !excluded.contains($0.uuid) }
         let entries = recipes.map {
             Entry(id: $0.persistentModelID, uuid: $0.uuid, number: $0.archiveNumber, createdAt: $0.createdAt)
         }
