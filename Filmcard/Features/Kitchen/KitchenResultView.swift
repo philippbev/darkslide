@@ -39,7 +39,7 @@ struct KitchenResultView: View {
     var body: some View {
         List {
             if successes.isEmpty && failures.isEmpty {
-                ContentUnavailableView("Nothing developed", systemImage: "frying.pan")
+                ContentUnavailableView("Nothing developed", systemImage: "photo")
             }
 
             ForEach(successes) { result in
@@ -54,6 +54,7 @@ struct KitchenResultView: View {
                             .frame(maxWidth: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .listRowInsets(EdgeInsets())
+                            .accessibilityLabel("Developed photo, \(result.outputFilename)")
 
                         if !result.clampedFields.isEmpty {
                             Label("Adjusted before developing: \(result.clampedFields.joined(separator: ", "))",

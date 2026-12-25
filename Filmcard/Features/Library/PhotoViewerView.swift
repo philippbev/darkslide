@@ -21,6 +21,9 @@ struct PhotoViewerView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Sample photo \(index + 1) of \(photos.count)")
+                    .accessibilityAddTraits(.isImage)
                     .tag(index)
                 }
             }

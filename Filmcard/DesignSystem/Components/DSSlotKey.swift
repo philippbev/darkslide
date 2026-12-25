@@ -25,6 +25,7 @@ struct DSSlotKey: View {
                     .dsSmallMono()
                     .textCase(.uppercase)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.8)
                     .multilineTextAlignment(.leading)
                     // Dimmed only on the unlit key: on signal blue it would fall below 4.5:1.
                     .opacity(name == nil && !isSelected ? 0.6 : 1)
@@ -87,16 +88,19 @@ struct DSSlotImportKey: View {
     }
 }
 
-/// The slot keys in four columns, 10 pt apart.
+/// The slot keys in four columns, two at the accessibility text sizes, 10 pt apart.
 struct DSSlotGrid<Content: View>: View {
     @ViewBuilder var content: Content
 
-    static var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: DSSize.slotKeySpacing), count: 4)
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: DSSize.slotKeySpacing),
+              count: DSTextSize.slotColumns(typeSize))
     }
 
     var body: some View {
-        LazyVGrid(columns: Self.columns, spacing: DSSize.slotKeySpacing) { content }
+        LazyVGrid(columns: columns, spacing: DSSize.slotKeySpacing) { content }
             .padding(.bottom, DSSize.keyShadowOffset)
     }
 }

@@ -33,6 +33,13 @@ struct ReportSurfaces: Equatable {
     /// The button on the banner after a session ended unexpectedly.
     var unexpectedExitAction: String { reportsEnabled ? "Report a Problem" : "View Diagnostics" }
 
+    /// The text of that notice.
+    var unexpectedExitMessage: String {
+        reportsEnabled
+            ? "Filmcard closed on its own while you were using it. Its log was kept, and a report is the only way this gets fixed."
+            : "Filmcard closed on its own while you were using it. Its log was kept in the diagnostics report."
+    }
+
     /// The Settings section that holds the diagnostics row.
     var helpSectionTitle: String { reportsEnabled ? "Help & Feedback" : "Help" }
 }

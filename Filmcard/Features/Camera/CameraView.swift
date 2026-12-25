@@ -7,6 +7,7 @@ import SwiftData
 struct CameraView: View {
     @Environment(CameraServices.self) private var camera
     @Environment(AppRouter.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query(Recipe.listFetch(sortBy: [SortDescriptor(\Recipe.name)])) private var recipes: [Recipe]
 
     /// Gates the property report, the connection log and the extra demo body — see `DiagnosticMode`.
@@ -469,7 +470,6 @@ struct CameraView: View {
                 .disabled(undo == nil || !actionsAvailable)
                 Button { showingRecipePicker = true } label: {
                     Label("Load Recipe into \(slot?.label ?? "Slot")", systemImage: "arrow.up.to.line")
-                        .lineLimit(1)
                 }
                 .buttonStyle(.dsPrimary)
                 .disabled(!canLoad)
@@ -926,7 +926,7 @@ struct CameraView: View {
             HStack(spacing: DSSpacing.m) {
                 Image(systemName: systemImage)
                     .foregroundStyle(DSColor.textPrimary)
-                    .frame(width: 24)
+                    .frame(width: typeSize.isAccessibilitySize ? nil : 24)
                 VStack(alignment: .leading, spacing: DSSpacing.xs) {
                     Text(title)
                         .font(DSFont.headline)

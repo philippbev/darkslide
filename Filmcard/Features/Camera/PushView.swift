@@ -65,8 +65,10 @@ struct PushView: View {
                 }
             }
         }
-        .confirmationDialog("Write \(assignments.count) recipe\(assignments.count == 1 ? "" : "s") to the camera?",
-                            isPresented: $showingConfirm, titleVisibility: .visible) {
+        // An alert, not a confirmation dialog: iOS 26 draws a dialog as a popover on the view it is
+        // attached to, which on the iPhone Duo hangs out of the sheet or covers Cancel and Push.
+        .alert("Write \(assignments.count) recipe\(assignments.count == 1 ? "" : "s") to the camera?",
+               isPresented: $showingConfirm) {
             Button("Write & Overwrite", role: .destructive) { Task { await performPush() } }
             Button("Cancel", role: .cancel) {}
         } message: {

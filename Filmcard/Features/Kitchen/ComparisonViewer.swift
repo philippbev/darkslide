@@ -101,7 +101,7 @@ struct ComparisonViewer: View {
     private var swipeBody: some View {
         TabView(selection: $selection) {
             ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                ComparisonPane(image: item.image, transform: $transform)
+                ComparisonPane(image: item.image, name: item.label, transform: $transform)
                     .tag(index)
             }
         }

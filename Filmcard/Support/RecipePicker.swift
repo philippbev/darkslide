@@ -102,6 +102,7 @@ struct RecipePickerSheet: View {
     let onDone: ([RecipeRef]) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(OwnedCameras.self) private var ownedCameras
     @State private var filter = RecipeFilter()
     @State private var searchText = ""
@@ -211,28 +212,33 @@ struct RecipePickerSheet: View {
                         Text(choice.name)
                             .font(DSFont.headline)
                             .foregroundStyle(DSColor.textPrimary)
-                            .lineLimit(1)
+                            .lineLimit(DSTextSize.lines(typeSize))
                         if choice.isFavorite {
                             Image(systemName: "star.fill")
                                 .font(.caption2)
                                 .foregroundStyle(DSColor.textPrimary)
+                                .accessibilityLabel("Favorite")
                         }
                     }
                     Text(choice.summary)
                         .font(.caption)
                         .foregroundStyle(DSColor.textSecondary)
-                        .lineLimit(1)
+                        .lineLimit(DSTextSize.lines(typeSize))
+                    // Beside the name, the tag would take the width the name needs to be told apart.
+                    if typeSize.isAccessibilitySize, let badge = choice.badge { BadgeTag(text: badge) }
                 }
                 Spacer(minLength: 6)
-                if let badge = choice.badge { BadgeTag(text: badge) }
+                if !typeSize.isAccessibilitySize, let badge = choice.badge { BadgeTag(text: badge) }
                 Image(systemName: selectionSymbol(selected: selected))
                     .foregroundStyle(selected ? DSColor.signalText : DSColor.textSecondary)
+                    .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(blocked)
         .opacity(blocked ? 0.4 : 1)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func selectionSymbol(selected: Bool) -> String {

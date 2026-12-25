@@ -130,13 +130,14 @@ private struct DarkroomRow: View {
     let icon: String
     let title: String
     let subtitle: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 0) {
             Image(systemName: icon)
                 .font(DSFont.headline)
                 .foregroundStyle(DSColor.textPrimary)
-                .frame(width: DSSize.simulationColumn)
+                .frame(width: DSTextSize.simulationColumn(typeSize))
                 .frame(maxHeight: .infinity)
                 .background(DSColor.panel)
             DSRule(vertical: true)

@@ -14,6 +14,7 @@ struct DSDataField: Identifiable, Equatable {
 /// A field's caption and value, stacked.
 struct DSDataFieldCell: View {
     let field: DSDataField
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -26,11 +27,14 @@ struct DSDataFieldCell: View {
                 Text(field.value)
                     .font(DSFont.valueMono)
                     .foregroundStyle(DSColor.textPrimary)
-                    .lineLimit(1)
+                    .lineLimit(DSTextSize.lines(typeSize))
                     .minimumScaleFactor(0.8)
-                if let note = field.note {
+                if let note = field.note, !typeSize.isAccessibilitySize {
                     Text(note).dsFieldLabel().lineLimit(1)
                 }
+            }
+            if let note = field.note, typeSize.isAccessibilitySize {
+                Text(note).dsFieldLabel()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -41,11 +45,14 @@ struct DSDataFieldCell: View {
 /// A row of equally wide fields separated by 1.5 pt rules, framed: "ARCHIVE 024 | CAMERA 5/7".
 struct DSDataFieldRow: View {
     let fields: [DSDataField]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 0) {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
             ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
-                if index > 0 { DSRule(vertical: true) }
+                if index > 0 { DSRule(vertical: !stacks) }
                 DSDataFieldCell(field: field)
                     .padding(.horizontal, DSSpacing.m)
                     .padding(.vertical, DSSpacing.s)
@@ -73,9 +80,12 @@ struct DSArchiveHeader: View {
     /// "034".
     let objectNumber: String
     let fields: [DSDataField]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 0) {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
             Text(objectNumber)
                 .dsObjectNumber(size: 64)
                 .lineLimit(1)
@@ -84,7 +94,7 @@ struct DSArchiveHeader: View {
                 .padding(.vertical, DSSpacing.s)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityLabel("Archive number \(objectNumber)")
-            DSRule(vertical: true)
+            DSRule(vertical: !stacks)
             VStack(spacing: 0) {
                 ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
                     if index > 0 { DSSeparator() }
@@ -93,7 +103,7 @@ struct DSArchiveHeader: View {
                         .padding(.vertical, DSSpacing.xs + 2)
                 }
             }
-            .frame(width: 128)
+            .frame(width: stacks ? nil : 128)
         }
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -124,6 +134,7 @@ struct DSArchiveTitle: View {
 struct DSSimulationBand: View {
     let simulation: FilmSimulation?
     @ScaledMetric(relativeTo: .title2) private var nameSize: CGFloat = 22
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var fill: Color { simulation?.dsFill ?? DSNoSimulation.fill }
     private var text: Color { simulation?.dsText ?? DSNoSimulation.text }
@@ -132,7 +143,7 @@ struct DSSimulationBand: View {
         HStack {
             Text(simulation?.displayName ?? "No Film Simulation")
                 .font(.system(size: nameSize, weight: .heavy))
-                .lineLimit(1)
+                .lineLimit(DSTextSize.lines(typeSize))
                 .minimumScaleFactor(0.7)
             Spacer(minLength: DSSpacing.s)
             Text(simulation?.dsCode ?? DSNoSimulation.code)
@@ -140,6 +151,7 @@ struct DSSimulationBand: View {
         }
         .foregroundStyle(text)
         .padding(.horizontal, DSSpacing.m)
+        .padding(.vertical, DSSpacing.s)
         .frame(maxWidth: .infinity, minHeight: DSSize.simulationBandHeight)
         .background(fill)
         .accessibilityElement(children: .combine)
@@ -149,9 +161,13 @@ struct DSSimulationBand: View {
 /// The settings in two columns of caption over value, with 1 pt lines inside.
 struct DSDataSheet: View {
     let fields: [DSDataField]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: Int { DSTextSize.dataSheetColumns(typeSize) }
 
     private var rows: [[DSDataField]] {
-        stride(from: 0, to: fields.count, by: 2).map { Array(fields[$0..<min($0 + 2, fields.count)]) }
+        stride(from: 0, to: fields.count, by: columns)
+            .map { Array(fields[$0..<min($0 + columns, fields.count)]) }
     }
 
     var body: some View {
@@ -162,12 +178,14 @@ struct DSDataSheet: View {
                     DSDataFieldCell(field: row[0])
                         .padding(.horizontal, DSSpacing.m)
                         .padding(.vertical, DSSpacing.s)
-                    Rectangle().fill(DSColor.separator).frame(width: DSLine.hairline)
-                    Group {
-                        if row.count > 1 { DSDataFieldCell(field: row[1]) } else { Color.clear }
+                    if columns > 1 {
+                        Rectangle().fill(DSColor.separator).frame(width: DSLine.hairline)
+                        Group {
+                            if row.count > 1 { DSDataFieldCell(field: row[1]) } else { Color.clear }
+                        }
+                        .padding(.horizontal, DSSpacing.m)
+                        .padding(.vertical, DSSpacing.s)
                     }
-                    .padding(.horizontal, DSSpacing.m)
-                    .padding(.vertical, DSSpacing.s)
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
@@ -179,15 +197,20 @@ struct DSDataSheet: View {
 struct DSArchiveFooter: View {
     let barcodeSeed: String
     let text: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: DSSpacing.m) {
+        let stacks = typeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSSpacing.m))
+            : AnyLayout(HStackLayout(spacing: DSSpacing.m))
+        layout {
             DSBarcode(seed: barcodeSeed)
                 .frame(maxWidth: 140)
-            Spacer(minLength: 0)
+            if !stacks { Spacer(minLength: 0) }
             Text(text).dsMetaMono(DSColor.textPrimary)
         }
         .padding(DSSpacing.m)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -245,11 +268,18 @@ struct DSTag: View {
 struct DSFlowLayout: Layout {
     var spacing: CGFloat = DSSpacing.s
 
+    /// A tag's own size, or the row's width when the tag is wider than that: it then shortens
+    /// inside the screen instead of running off it.
+    private func size(of subview: LayoutSubview, in width: CGFloat) -> CGSize {
+        let ideal = subview.sizeThatFits(.unspecified)
+        return ideal.width > width ? subview.sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
         var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, widest: CGFloat = 0
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = size(of: subview, in: width)
             if x > 0, x + size.width > width { x = 0; y += rowHeight + spacing; rowHeight = 0 }
             x += size.width + spacing
             widest = max(widest, x - spacing)
@@ -261,9 +291,9 @@ struct DSFlowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var x = bounds.minX, y = bounds.minY, rowHeight: CGFloat = 0
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = size(of: subview, in: bounds.width)
             if x > bounds.minX, x + size.width > bounds.maxX { x = bounds.minX; y += rowHeight + spacing; rowHeight = 0 }
-            subview.place(at: CGPoint(x: x, y: y), proposal: .unspecified)
+            subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }

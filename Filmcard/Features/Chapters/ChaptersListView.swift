@@ -189,18 +189,23 @@ private struct ChapterRow: View {
     let name: String
     let slots: ChapterSlots
     let recipeNames: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         DSArchiveCard {
-            HStack(alignment: .firstTextBaseline, spacing: DSSpacing.m) {
+            let stacks = typeSize.isAccessibilitySize
+            let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSSpacing.xs))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: DSSpacing.m))
+            layout {
                 Text(name)
                     .font(DSFont.headline)
                     .foregroundStyle(DSColor.textPrimary)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
+                    .lineLimit(DSTextSize.lines(typeSize))
+                if !stacks { Spacer(minLength: 0) }
                 Text(RollSummary.count(slots)).dsMetaMono(DSColor.textPrimary)
             }
             .padding(DSSpacing.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
             DSRule()
             HStack(spacing: 0) {
                 ForEach(ChapterSlots.range, id: \.self) { slot in
@@ -210,12 +215,14 @@ private struct ChapterRow: View {
                     place(slot, isFilled: slots[slot] != nil)
                 }
             }
+            // Seven places share the row, so their labels stop growing before they touch.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .fixedSize(horizontal: false, vertical: true)
             DSRule()
             Text(recipeNames)
                 .font(DSFont.subhead)
                 .foregroundStyle(DSColor.textSecondary)
-                .lineLimit(2)
+                .lineLimit(typeSize.isAccessibilitySize ? 6 : 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(DSSpacing.m)
         }

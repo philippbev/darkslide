@@ -17,6 +17,7 @@ struct DSRecipeRow: View {
     var isFavorite = false
     /// A warning mark after the name, with what VoiceOver reads for it.
     var warning: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 0) {
@@ -27,7 +28,7 @@ struct DSRecipeRow: View {
                     Text(name)
                         .font(DSFont.headline)
                         .foregroundStyle(DSColor.textPrimary)
-                        .lineLimit(1)
+                        .lineLimit(DSTextSize.lines(typeSize))
                     if isFavorite {
                         Image(systemName: "star.fill")
                             .font(DSFont.metaMono)
@@ -41,12 +42,16 @@ struct DSRecipeRow: View {
                             .accessibilityLabel(warning)
                     }
                 }
-                Text(meta).dsMetaMono().lineLimit(1)
+                Text(meta).dsMetaMono().lineLimit(DSTextSize.lines(typeSize))
+                // Beside the name it would leave the text half the row.
+                if let slot, typeSize.isAccessibilitySize {
+                    DSSlotBadge(slot: slot, isLoaded: slotIsLoaded).padding(.top, DSSpacing.xs)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, DSSpacing.m)
             .padding(.vertical, DSSpacing.m)
-            if let slot {
+            if let slot, !typeSize.isAccessibilitySize {
                 DSSlotBadge(slot: slot, isLoaded: slotIsLoaded)
                     .padding(.trailing, DSSpacing.m)
             }
@@ -63,9 +68,12 @@ struct DSRecipeRow: View {
             Text(objectNumber)
                 .dsSmallMono(size: 11, weight: .medium)
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
         .foregroundStyle(simulation?.dsText ?? DSNoSimulation.text)
         .padding(.vertical, DSSpacing.s)
-        .frame(width: DSSize.simulationColumn)
+        .padding(.horizontal, 2)
+        .frame(width: DSTextSize.simulationColumn(typeSize))
         .frame(maxHeight: .infinity)
         .background(simulation?.dsFill ?? DSNoSimulation.fill)
         .accessibilityHidden(true)

@@ -26,6 +26,7 @@ final class ReportSurfacesTests: XCTestCase {
         let off = ReportSurfaces(reportsEnabled: false)
         XCTAssertEqual(off.diagnosticsTitle, "Diagnostics Report")
         XCTAssertEqual(off.unexpectedExitAction, "View Diagnostics")
+        XCTAssertFalse(off.unexpectedExitMessage.contains("a report is"), "no report is asked for while reports are off")
         XCTAssertEqual(off.helpSectionTitle, "Help")
     }
 
