@@ -10,8 +10,13 @@ struct DSDevicePanel<Trailing: View>: View {
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: DSRadius.panel, style: .continuous) }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        HStack(alignment: .center, spacing: DSSpacing.m) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSSpacing.m))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: DSSpacing.m))
+        layout {
             VStack(alignment: .leading, spacing: DSSpacing.xs) {
                 DSPanelTitle(text: title)
                 Text(meta).dsMetaMono()
@@ -38,7 +43,7 @@ private struct DSPanelTitle: View {
         Text(text)
             .font(.system(size: size, weight: .heavy))
             .foregroundStyle(DSColor.textPrimary)
-            .lineLimit(2)
+            .lineLimit(3)
     }
 }
 

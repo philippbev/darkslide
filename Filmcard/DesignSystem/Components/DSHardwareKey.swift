@@ -35,6 +35,7 @@ private struct DSHardwareKeyBody<Label: View>: View {
     let isDestructive: Bool
     let label: Label
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var foreground: Color {
         if isLit { return DSColor.onSignal }
@@ -81,8 +82,10 @@ private struct DSHardwareKeyBody<Label: View>: View {
         case .primary, .secondary:
             label
                 .font(DSFont.headline)
-                .lineLimit(1)
+                .lineLimit(DSTextSize.lines(typeSize))
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, DSSpacing.xl)
+                .padding(.vertical, typeSize.isAccessibilitySize ? DSSpacing.s : 0)
                 .frame(maxWidth: .infinity, minHeight: DSSize.primaryKeyHeight)
         }
     }

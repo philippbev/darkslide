@@ -42,6 +42,8 @@ struct DSContactSheetTile: View {
                 }
             }
             .overlay(alignment: .topTrailing) { DSCheckbox(isOn: isSelected).padding(DSSpacing.xs + 2) }
+            // The labels sit on the picture; any larger they would cover it and each other.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(["Frame \(frameNumber)", format, simulation?.displayName]
                 .compactMap { $0 }.joined(separator: ", "))
@@ -88,12 +90,15 @@ struct DSCheckbox: View {
 struct DSContactSheetGrid<Content: View>: View {
     @ViewBuilder var content: Content
 
-    static var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: DSSize.contactSheetSpacing), count: 3)
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: DSSize.contactSheetSpacing),
+              count: DSTextSize.contactSheetColumns(typeSize))
     }
 
     var body: some View {
-        LazyVGrid(columns: Self.columns, spacing: DSSize.contactSheetSpacing) { content }
+        LazyVGrid(columns: columns, spacing: DSSize.contactSheetSpacing) { content }
             .padding(DSSize.contactSheetSpacing)
             .background(DSColor.filmEdge)
             .overlay(Rectangle().strokeBorder(DSColor.rule, lineWidth: DSLine.rule))

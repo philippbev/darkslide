@@ -216,6 +216,7 @@ struct RecipePickerSheet: View {
                             Image(systemName: "star.fill")
                                 .font(.caption2)
                                 .foregroundStyle(DSColor.textPrimary)
+                                .accessibilityLabel("Favorite")
                         }
                     }
                     Text(choice.summary)
@@ -227,12 +228,14 @@ struct RecipePickerSheet: View {
                 if let badge = choice.badge { BadgeTag(text: badge) }
                 Image(systemName: selectionSymbol(selected: selected))
                     .foregroundStyle(selected ? DSColor.signalText : DSColor.textSecondary)
+                    .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(blocked)
         .opacity(blocked ? 0.4 : 1)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func selectionSymbol(selected: Bool) -> String {

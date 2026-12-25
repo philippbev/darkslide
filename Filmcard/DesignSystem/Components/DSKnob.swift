@@ -66,6 +66,10 @@ struct DSKnob: View {
                     .font(DSFont.valueMono)
                     .foregroundStyle(DSColor.textPrimary)
             }
+            // Three dials share a row, so large text shrinks to its third of it rather than breaking
+            // in the middle of a word.
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)

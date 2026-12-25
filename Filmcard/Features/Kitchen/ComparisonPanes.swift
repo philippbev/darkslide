@@ -20,9 +20,17 @@ struct SyncedTransform: Equatable {
 
     var isZoomed: Bool { scale > 1.01 }
 
+    enum Zoom { case closer, fit }
+
     mutating func reset() {
         scale = 1
         offset = .zero
+    }
+
+    /// The two steps a double-tap and VoiceOver's zoom gesture move between.
+    mutating func zoom(_ zoom: Zoom) {
+        reset()
+        if zoom == .closer { scale = Self.doubleTapScale }
     }
 }
 
@@ -33,6 +41,8 @@ struct SyncedTransform: Equatable {
 /// needs the in-flight values to draw with anyway.
 struct ComparisonPane: View {
     let image: UIImage?
+    /// The version's name for VoiceOver, which reads it whether or not a caption is drawn.
+    let name: String
     @Binding var transform: SyncedTransform
     /// Caption drawn over the bottom-left corner. Omitted in Swipe, where the caption bar names the
     /// version, and in A|B, which tags its own top corners.
@@ -59,6 +69,14 @@ struct ComparisonPane: View {
                 paneSize: size
             )
             .overlay { labelOverlay(in: size) }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(name)
+            .accessibilityAddTraits(.isImage)
+            // Pinch and double-tap belong to VoiceOver while it runs; this is its own zoom gesture.
+            .accessibilityZoomAction { action in
+                transform.zoom(action.direction == .zoomIn ? .closer : .fit)
+            }
+            .modifier(PaneTapAccessibility(onTap: onTap))
         }
     }
 
@@ -131,12 +149,7 @@ struct ComparisonPane: View {
 
     private func doubleTap() {
         withAnimation(.easeInOut(duration: 0.2)) {
-            if transform.isZoomed {
-                transform.reset()
-            } else {
-                transform.scale = SyncedTransform.doubleTapScale
-                transform.offset = .zero
-            }
+            transform.zoom(transform.isZoomed ? .fit : .closer)
         }
     }
 
@@ -160,7 +173,45 @@ struct ComparisonPane: View {
     }
 }
 
+/// Tells VoiceOver that a pane opens something, only where it does: a tap gesture alone reads as a
+/// plain picture.
+private struct PaneTapAccessibility: ViewModifier {
+    let onTap: (() -> Void)?
+
+    func body(content: Content) -> some View {
+        if let onTap {
+            content
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint("Shows this version alone")
+                .accessibilityAction { onTap() }
+        } else {
+            content
+        }
+    }
+}
+
 // MARK: - Curtain
+
+/// Where the A|B divider stands, as a fraction of the width.
+enum CurtainDivider {
+    /// One swipe up or down with VoiceOver.
+    static let step: CGFloat = 0.1
+
+    static func clamp(_ position: CGFloat) -> CGFloat { min(max(position, 0), 1) }
+
+    /// Up uncovers more of the leading version, as a drag to the right does.
+    static func adjusted(_ position: CGFloat, _ direction: AccessibilityAdjustmentDirection) -> CGFloat {
+        switch direction {
+        case .increment: return clamp(position + step)
+        case .decrement: return clamp(position - step)
+        @unknown default: return position
+        }
+    }
+
+    static func spokenValue(_ position: CGFloat, leading: String) -> String {
+        "\(Int((position * 100).rounded())) percent \(leading)"
+    }
+}
 
 /// Two versions in one frame, split by a draggable divider. Both are pixel-aligned and identically
 /// transformed, so the seam is what makes a small shift in colour or tone obvious — the difference
@@ -181,8 +232,8 @@ struct CurtainComparison: View {
             let width = geo.size.width
             let x = width * position
             ZStack(alignment: .topLeading) {
-                ComparisonPane(image: trailing.image, transform: $transform)
-                ComparisonPane(image: leading.image, transform: $transform)
+                ComparisonPane(image: trailing.image, name: trailing.label, transform: $transform)
+                ComparisonPane(image: leading.image, name: leading.label, transform: $transform)
                     .mask(alignment: .leading) {
                         HStack(spacing: 0) {
                             Rectangle().frame(width: x)
@@ -222,8 +273,10 @@ struct CurtainComparison: View {
         .frame(width: 44, height: height)
         .contentShape(Rectangle())
         .gesture(drag(width: width, minimumDistance: 0))
+        .accessibilityElement()
         .accessibilityLabel("Comparison divider")
-        .accessibilityValue("\(Int(position * 100)) percent")
+        .accessibilityValue(CurtainDivider.spokenValue(position, leading: leading.label))
+        .accessibilityAdjustableAction { position = CurtainDivider.adjusted(position, $0) }
     }
 
     private func sweep(width: CGFloat) -> some Gesture {
@@ -235,7 +288,7 @@ struct CurtainComparison: View {
         DragGesture(minimumDistance: minimumDistance, coordinateSpace: .named(Self.space))
             .onChanged { value in
                 guard width > 0 else { return }
-                position = min(max(value.location.x / width, 0), 1)
+                position = CurtainDivider.clamp(value.location.x / width)
             }
     }
 
@@ -243,6 +296,8 @@ struct CurtainComparison: View {
         PaneTag(text: text)
             .padding(10)
             .allowsHitTesting(false)
+            // The pane underneath says the same name.
+            .accessibilityHidden(true)
     }
 }
 
@@ -285,6 +340,7 @@ struct TiledComparison: View {
     private var panes: some View {
         ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
             ComparisonPane(image: item.image,
+                           name: item.label,
                            transform: $transform,
                            label: item.label) { onSelect(index) }
         }

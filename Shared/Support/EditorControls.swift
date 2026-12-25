@@ -18,13 +18,17 @@ private struct SliderRow: View {
                     .monospacedDigit()
                     .foregroundStyle(DSColor.textPrimary)
             }
+            // The slider below says both.
+            .accessibilityHidden(true)
+            // Labeled itself rather than combined with the text above: a combined row is one plain
+            // element, which VoiceOver can read but not adjust.
             Slider(value: $value,
                    in: range.min...range.max,
                    step: range.step == 0 ? 1 : range.step)
+                .accessibilityLabel(title)
+                .accessibilityValue(format(value))
         }
         .padding(.vertical, 2)
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(format(value))
     }
 }
 
@@ -68,8 +72,14 @@ private struct OptionalSliderRow: View {
                         Image(systemName: "xmark.circle.fill")
                             .font(.footnote)
                             .foregroundStyle(DSColor.textSecondary)
+                            // Grows the touch area, not the row.
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 12)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.borderless)
+                    .padding(.horizontal, -14)
+                    .padding(.vertical, -12)
                     .accessibilityLabel("Clear \(title)")
                 }
                 Slider(value: Binding(get: { current }, set: { value = range.clamp($0) }),
@@ -90,6 +100,8 @@ private struct OptionalSliderRow: View {
                     .buttonStyle(.borderless)
                     .font(.subheadline.weight(.medium))
                     .padding(.leading, 8)
+                    // The form holds a row of these; "Set" alone doesn't say which.
+                    .accessibilityLabel("Set \(title)")
             }
             .padding(.vertical, 2)
         }

@@ -66,6 +66,20 @@ enum DSSize {
     static let slotKeySpacing: CGFloat = 10
 }
 
+/// What gives way when the reader's text is at one of the accessibility sizes. Below them the
+/// layouts are the specification's; from there on, fields that sit side by side stack and tiles
+/// come fewer to a row, because the text would otherwise be cut off.
+enum DSTextSize {
+    static func slotColumns(_ size: DynamicTypeSize) -> Int { size.isAccessibilitySize ? 2 : 4 }
+    static func contactSheetColumns(_ size: DynamicTypeSize) -> Int { size.isAccessibilitySize ? 2 : 3 }
+    static func dataSheetColumns(_ size: DynamicTypeSize) -> Int { size.isAccessibilitySize ? 1 : 2 }
+    static func simulationColumn(_ size: DynamicTypeSize) -> CGFloat {
+        size.isAccessibilitySize ? 88 : DSSize.simulationColumn
+    }
+    /// Lines for text the specification keeps on one line.
+    static func lines(_ size: DynamicTypeSize) -> Int { size.isAccessibilitySize ? 3 : 1 }
+}
+
 extension View {
     /// The square archive frame: `surface` inside a 1.5 pt `rule` border.
     func dsArchiveFrame() -> some View {

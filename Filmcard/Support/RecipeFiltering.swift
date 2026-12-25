@@ -381,6 +381,8 @@ struct RecipeFilterMenu<Extra: View>: View {
         } label: {
             Image(systemName: filter.isActive ? "line.3.horizontal.decrease.circle.fill"
                                               : "line.3.horizontal.decrease.circle")
+                .accessibilityLabel("Sort and filter")
+                .accessibilityValue(filter.isActive ? "Filter on" : "")
         }
     }
 }
