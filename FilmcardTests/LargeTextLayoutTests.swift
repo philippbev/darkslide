@@ -61,4 +61,15 @@ final class LargeTextLayoutTests: XCTestCase {
         let single = size(DSTag(text: "Street"), at: .large).height
         XCTAssertEqual(fitted.height, single * 2 + DSSpacing.s, accuracy: 1)
     }
+
+    func testBarTitlesScaleOnceAndStopBeforeTheyOutgrowTheBar() {
+        let normal = DSAppearance.titleFonts(for: UITraitCollection(preferredContentSizeCategory: .large))
+        XCTAssertEqual(normal.inline.pointSize, 17, accuracy: 0.5)
+        XCTAssertEqual(normal.large.pointSize, 34, accuracy: 0.5)
+        let largest = DSAppearance.titleFonts(
+            for: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
+        XCTAssertLessThanOrEqual(largest.inline.pointSize, 22)
+        XCTAssertGreaterThan(largest.inline.pointSize, 17)
+        XCTAssertLessThanOrEqual(largest.large.pointSize, 48)
+    }
 }

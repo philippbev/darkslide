@@ -281,10 +281,14 @@ struct PhotoImportView: View {
         VStack(alignment: .trailing, spacing: 0) {
             DSContactSheetDayHeader(title: Self.heading(for: day.day),
                                     frameRange: PhotoImportHeader.frameRange(day.frames.map(\.frameNumber)))
-            Button(model.isSelected(day) ? "Deselect Day" : "Select Day  \(day.frames.count)") { model.toggle(day) }
+            // The height is the label's, so all of it takes the tap.
+            Button { model.toggle(day) } label: {
+                Text(model.isSelected(day) ? "Deselect Day" : "Select Day  \(day.frames.count)")
+                    .frame(minHeight: DSSize.touchTarget)
+                    .contentShape(Rectangle())
+            }
                 .font(DSFont.subhead.weight(.semibold))
                 .foregroundStyle(DSColor.signalText)
-                .frame(minHeight: DSSize.touchTarget)
                 .disabled(model.isImporting)
         }
         .padding(.horizontal, DSSpacing.xs)

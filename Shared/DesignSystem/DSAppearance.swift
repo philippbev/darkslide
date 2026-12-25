@@ -5,13 +5,20 @@ import UIKit
 /// heavy cut, inline titles semibold, both the system face and both following Dynamic Type.
 /// Replaces the first design's serif titles.
 enum DSAppearance {
+    /// The two title fonts, scaled once from their default sizes and capped: a navigation bar has
+    /// one line of fixed height, where a title any larger loses most of its letters.
+    static func titleFonts(for traits: UITraitCollection? = nil) -> (large: UIFont, inline: UIFont) {
+        let standard = UITraitCollection(preferredContentSizeCategory: .large)
+        func font(_ style: UIFont.TextStyle, _ weight: UIFont.Weight, max: CGFloat) -> UIFont {
+            let base = UIFont.preferredFont(forTextStyle: style, compatibleWith: standard).pointSize
+            return UIFontMetrics(forTextStyle: style)
+                .scaledFont(for: .systemFont(ofSize: base, weight: weight), maximumPointSize: max, compatibleWith: traits)
+        }
+        return (font(.largeTitle, .heavy, max: 48), font(.headline, .semibold, max: 22))
+    }
+
     static func apply() {
-        let large = UIFont.preferredFont(forTextStyle: .largeTitle)
-        let inline = UIFont.preferredFont(forTextStyle: .headline)
-        let largeTitle = UIFontMetrics(forTextStyle: .largeTitle)
-            .scaledFont(for: .systemFont(ofSize: large.pointSize, weight: .heavy))
-        let inlineTitle = UIFontMetrics(forTextStyle: .headline)
-            .scaledFont(for: .systemFont(ofSize: inline.pointSize, weight: .semibold))
+        let (largeTitle, inlineTitle) = titleFonts()
 
         // Blurred bar once content scrolls under it, transparent at rest so the background runs
         // behind the large title.

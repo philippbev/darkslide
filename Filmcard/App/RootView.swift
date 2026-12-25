@@ -9,8 +9,20 @@ struct RootView: View {
     @Environment(OwnedCameras.self) private var ownedCameras
     @Environment(\.modelContext) private var modelContext
     @State private var router = AppRouter()
-    /// Seeded from the launch-time detection. The banner's buttons also `acknowledge()` it, so a
-    /// window opened later doesn't show the banner again.
+    /// Seeded from the launch-time detection. The notice's buttons also `acknowledge()` it, so a
+    /// window opened later doesn't show it again.
+    ///
+    /// The app has no crash reporter, so this notice is the only thing that can ask for a report at
+    /// the moment one is worth most: the launch straight after a session that died. An alert rather
+    /// than a banner over the tabs: a banner lies on their navigation bars, and at the largest text
+    /// sizes it covers most of the screen.
+    ///
+    /// **"Ended unexpectedly", never "crashed."** A marker left behind by a foreground death covers
+    /// a crash and a foreground jetsam kill, and nothing here can tell them apart, so naming it a
+    /// crash would be a claim the code can't support. See `SessionTermination`.
+    ///
+    /// Dismissal leaves the evidence alone: `previous.log` was already copied somewhere that never
+    /// rolls. Clear Diagnostics is what erases it.
     @State private var showUnexpectedExit = SessionTermination.previousLaunchEndedUnexpectedly
     @State private var showingUnexpectedExitReport = false
 
@@ -19,7 +31,17 @@ struct RootView: View {
         @Bindable var router = router
 
         tabs(selection: $router.selectedTab)
-        .safeAreaInset(edge: .top) { unexpectedExitBanner }
+        // Behind the status bar too, wherever a tab's own background doesn't reach.
+        .background(DSColor.background.ignoresSafeArea())
+        .alert("The last session ended unexpectedly", isPresented: $showUnexpectedExit) {
+            Button(ReportSurfaces.current.unexpectedExitAction) {
+                showingUnexpectedExitReport = true
+                SessionTermination.acknowledge()
+            }
+            Button("Dismiss", role: .cancel) { SessionTermination.acknowledge() }
+        } message: {
+            Text(ReportSurfaces.current.unexpectedExitMessage)
+        }
         .sheet(isPresented: $showingUnexpectedExitReport) {
             NavigationStack { DiagnosticsReportView() }
         }
@@ -49,52 +71,6 @@ struct RootView: View {
                     detail: coordinator.importProgress.map { "\($0.completed) of \($0.total) recipes" },
                     onCancel: coordinator.cancelImport)
             }
-        }
-    }
-
-    /// The app has no crash reporter, so this banner is the only thing that can ask for a report at
-    /// the moment one is worth most — the launch straight after a session that died.
-    ///
-    /// **"Ended unexpectedly", never "crashed."** A marker left behind by a foreground death covers
-    /// a crash and a foreground jetsam kill, and nothing here can tell them apart, so naming it a
-    /// crash would be a claim the code can't support. See `SessionTermination`.
-    ///
-    /// Dismissal hides the banner and leaves the evidence alone: `previous.log` was already copied
-    /// somewhere that never rolls, and a person tapping "Dismiss" is not a person saying the evidence
-    /// can go. Clear Diagnostics is what erases it.
-    @ViewBuilder
-    private var unexpectedExitBanner: some View {
-        if showUnexpectedExit {
-            VStack(alignment: .leading, spacing: 8) {
-                Label("The last session ended unexpectedly", systemImage: "exclamationmark.triangle.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(DSColor.textPrimary)
-                Text(ReportSurfaces.current.reportsEnabled
-                     ? "Filmcard closed on its own while you were using it. Its log was kept, and a report is the only way this gets fixed."
-                     : "Filmcard closed on its own while you were using it. Its log was kept in the diagnostics report.")
-                    .font(.caption)
-                    .foregroundStyle(DSColor.textSecondary)
-                HStack(spacing: 16) {
-                    Button(ReportSurfaces.current.unexpectedExitAction) {
-                        showingUnexpectedExitReport = true
-                        showUnexpectedExit = false
-                        SessionTermination.acknowledge()
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    Button("Dismiss") {
-                        showUnexpectedExit = false
-                        SessionTermination.acknowledge()
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(DSColor.textSecondary)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14)
-            .background(DSColor.background)
-            .themedCard(cornerRadius: 16)
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
         }
     }
 
