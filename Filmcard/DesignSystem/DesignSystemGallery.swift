@@ -1,8 +1,10 @@
+#if DEBUG
 import SwiftUI
 
 /// Every token and component of the design system on one screen, to judge them in light and dark
 /// before any real screen uses them. Reached from Settings ▸ Diagnostics while the diagnostic tools
-/// are shown. The values are samples; no component reads app data.
+/// are shown, in Debug builds only: it is a workbench, and its sample names include film brands that
+/// don't belong in the App Store build. No component reads app data.
 struct DesignSystemGallery: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var chapter = "All"
@@ -381,3 +383,4 @@ struct DesignSystemGallery: View {
     NavigationStack { DesignSystemGallery() }
         .preferredColorScheme(.dark)
 }
+#endif
