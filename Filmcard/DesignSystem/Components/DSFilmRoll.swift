@@ -191,7 +191,8 @@ private struct DSFilmFrameKey: View {
         Button(action: action) {
             HStack(spacing: DSSpacing.m) {
                 Text(frame.slotLabel)
-                    .font(DSFont.title)
+                    // Digits of one width, so the names below each other start on one line.
+                    .font(DSFont.title.monospacedDigit())
                     .lineLimit(1)
                     .fixedSize()
                     .padding(.horizontal, DSSpacing.s)
@@ -203,7 +204,9 @@ private struct DSFilmFrameKey: View {
                         .font(DSFont.headline)
                         .lineLimit(2)
                     if let detail = frame.detail {
-                        Text(detail).dsSmallMono(size: 11).lineLimit(1)
+                        // Cut off, "Classic Neg." and "Classic Chrome" read the same.
+                        Text(detail).dsSmallMono(size: 11)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                     }
                 }
                 .multilineTextAlignment(.leading)
