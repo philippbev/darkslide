@@ -34,7 +34,7 @@ Name, Icon, Bilder und Texte des Originals kommen im Store nicht vor. „Fujifil
 
 > Filmcard works with Fujifilm X and GFX cameras over USB-C. No account is needed, and you can review it without a camera:
 >
-> 1. **Recipes tab:** a new library offers three starter recipes and a roll.
+> 1. **Recipes tab:** a new library offers four starter recipes and a roll.
 > 2. **Camera tab ▸ Connect Demo Camera:** a simulated camera inside the app. It runs the same reading, writing and read-back code as a real one. Pick a slot (C1–C7), load a recipe into it, then use Undo Last Push.
 > 3. **Rolls tab:** open a roll and load it onto the Demo Camera. All its slots are written in one go.
 > 4. **Darkroom tab ▸ Develop**, with the Demo Camera connected: choose the attached RAF file and a recipe. A real camera develops the photo with its own processor. The Demo Camera returns a drawn placeholder image labelled with the settings.

@@ -32,14 +32,25 @@ final class StarterLibraryTests: XCTestCase {
 
     func testBundledSettingsAreTheOnesShipped() throws {
         let simulations = try StarterLibrary.recipes.map { try StarterLibrary.load($0).recipe.settings.filmSimulation }
-        XCTAssertEqual(simulations, [.acrosYe, .classicNeg, .realaAce])
+        XCTAssertEqual(simulations, [.acrosYe, .astia, .classicChrome, .realaAce])
+    }
+
+    /// The set ships in the app, so it carries nobody's credit and no photographs.
+    func testBundledRecipesCarryNoCreditAndNoPhotos() throws {
+        for entry in StarterLibrary.recipes {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: entry.name, withExtension: "fujirecipe"))
+            let recipe = try XCTUnwrap(RecipePortability.decodeFile(Data(contentsOf: url)).allRecipes.first)
+            XCTAssertNil(recipe.credit, entry.name)
+            XCTAssertNil(recipe.photos, entry.name)
+        }
     }
 
     /// Copies written by every build on every device have to match, so the identities never change.
     func testIdentitiesArePinned() {
         XCTAssertEqual(StarterLibrary.recipeUUIDs.map(\.uuidString), [
             "A37634E7-80CD-43FD-97DF-27F0D0F423DF",
-            "8AA7D12C-C8D8-40D4-B643-4BCAA0B70DC7",
+            "C738663E-DB38-43CF-A47F-851C0EB6C242",
+            "B95FF641-C421-4102-B3DE-D2BC34D5CDDF",
             "11A8ADE1-FCE0-480E-957A-6F438E921846",
         ])
         XCTAssertEqual(StarterLibrary.rollUUID.uuidString, "5775D737-49FC-4922-BD06-E69B6CDC0FE5")
@@ -49,7 +60,7 @@ final class StarterLibraryTests: XCTestCase {
         let context = try context()
         try await StarterLibrary.add(to: context)
         let recipes = try recipesInRollOrder(context)
-        XCTAssertEqual(recipes.map(\.name), ["Acros Pro", "FUJICOLOR 400", "NATURAL"])
+        XCTAssertEqual(recipes.map(\.name), ["Acros Pro", "FUJICOLOR 100", "REPORTAGE", "NATURAL"])
         XCTAssertEqual(recipes.map(\.uuid), StarterLibrary.recipeUUIDs)
         XCTAssertTrue(recipes.allSatisfy { $0.updatedAt == $0.createdAt }, "untouched copies")
 
@@ -66,7 +77,7 @@ final class StarterLibraryTests: XCTestCase {
         let context = try context()
         try await StarterLibrary.add(to: context)
         try await StarterLibrary.add(to: context)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<Recipe>()), 3)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<Recipe>()), 4)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Chapter>()), 1)
     }
 
@@ -84,7 +95,7 @@ final class StarterLibraryTests: XCTestCase {
         try await StarterLibrary.add(to: context)
         let recipes = try context.fetch(FetchDescriptor<Recipe>())
         XCTAssertEqual(Set(recipes.map(\.uuid)), Set(StarterLibrary.recipeUUIDs))
-        XCTAssertEqual(recipes.count, 3)
+        XCTAssertEqual(recipes.count, 4)
         XCTAssertTrue(recipes.contains { $0.isFavorite }, "the edited copy stays as it was")
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Chapter>()), 1)
     }

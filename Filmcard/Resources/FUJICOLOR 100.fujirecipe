@@ -1,0 +1,31 @@
+{
+  "recipe" : {
+    "authoredForModel" : "X100VI",
+    "cameraName" : "FUJICOLOR 100",
+    "cameraNameIsCustom" : true,
+    "name" : "FUJICOLOR 100",
+    "settings" : {
+      "clarity" : 0,
+      "color" : 3,
+      "colorChromeEffect" : "OFF",
+      "colorChromeFXBlue" : "OFF",
+      "dRangePriority" : "OFF",
+      "dynamicRange" : "DR400",
+      "filmSimulation" : "ASTIA",
+      "grain" : {
+        "strength" : "OFF"
+      },
+      "highISONR" : 0,
+      "highlightTone" : -2,
+      "shadowTone" : 1,
+      "sharpness" : 0,
+      "whiteBalance" : {
+        "mode" : "DAYLIGHT",
+        "shiftBlue" : -5,
+        "shiftRed" : 4
+      }
+    }
+  },
+  "schema" : "fuji-recipe",
+  "version" : 1
+}

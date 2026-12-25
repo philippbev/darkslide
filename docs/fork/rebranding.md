@@ -42,12 +42,12 @@ Test, der mitzieht: `RecipeUTITests`.
 | ✅ | (PR #10, sichtbare Texte; Kommentare und Typnamen bleiben) Name in den Swift-Quellen: 68 Treffer für „Fuji Cookbook“ in 28 Dateien, darunter Export- und Berichts-Dateinamen | `FujiCookbook/`, `Shared/`, `ShareExtension/` |
 | ✅ | App-Icon (`AppIcon.icon`, PR #10) und Ladescreen (`DarkslideLaunchMark`, PR #11). App-Icon v3 „Lichtnetz“ (Design-System v2.7) ersetzt v2.6; die v2.6-Ebenen liegen unter `docs/fork/design/app-icon/archive/v2.6/`. Der Ladescreen zeigt dazu die Karte auf dem Klein-Blau des Icons (`DarkslideLaunchCard`, `DarkslideLaunchBath`). | `FujiCookbook/Assets.xcassets` |
 | ✅ | Entfällt: Share Cards samt `BrandMark`/`CardWordmark` entfernt (PR #11) | `FujiCookbook/Features/Library/ShareCard/ShareCardTypography.swift` |
-| ✅ | Entfällt: Lua de Mel samt Beispielfotos entfernt; neue Bibliotheken starten mit Acros Pro, FUJICOLOR 400, NATURAL und der Roll „Starter“ (`StarterLibrary`) | `FujiCookbook/Resources/*.fujirecipe` |
+| ✅ | Entfällt: Lua de Mel samt Beispielfotos entfernt; neue Bibliotheken starten mit Acros Pro, FUJICOLOR 100, REPORTAGE, NATURAL und der Roll „Starter“ (`StarterLibrary`) | `FujiCookbook/Resources/*.fujirecipe` |
 | ✅ | `APP_IDENTIFIER_BASE = cloud.bevier.filmcard`; das Team kommt aus `Local.xcconfig` oder dem TestFlight-Workflow | `Config/Base.xcconfig` |
 | ✅ | Projekt, Targets, Schema und Ordner heißen `Filmcard` statt `FujiCookbook` (24.12.2026). Ältere Pfade in diesem Dokument nennen den alten Ordner. Die Kennung `xyz.grovehouse.fujicookbook.recipe` bleibt, sonst öffnet die App `.fujirecipe`-Dateien des Originals nicht mehr | `Filmcard.xcodeproj` |
 | ✅ | Wortmarke und Screenshots der Doku gelöscht (PR #13); neue Bilder nach Phase 5 | `docs/images/` |
 
-Tests, die mitziehen müssen: `StarterLibraryTests` (prüft die drei gebündelten Rezepte und die Roll) sowie die sechs Testdateien, die den App-Namen in Berichts- und Feedback-Texten abgleichen.
+Tests, die mitziehen müssen: `StarterLibraryTests` (prüft die vier gebündelten Rezepte und die Roll) sowie die sechs Testdateien, die den App-Namen in Berichts- und Feedback-Texten abgleichen.
 
 ## Bleibt unverändert
 
