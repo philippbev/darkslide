@@ -8,5 +8,5 @@ enum SupportContact {
 
     /// Settings ▸ About ▸ Support, in every build: App Review Guideline 1.5 asks for a way to reach the
     /// developer in the app as well as on the Support URL. App Store Connect names the same page.
-    static let pageURL = URL(string: "https://bevier.cloud/contact/")!
+    static let pageURL = URL(string: "https://bevier.cloud/filmcard/")!
 }

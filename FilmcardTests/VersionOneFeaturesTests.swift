@@ -12,8 +12,8 @@ final class VersionOneFeaturesTests: XCTestCase {
 
     /// App Review Guideline 1.5: the app itself has to say how to reach the developer, even while
     /// reports and feedback are off.
-    func testSupportLeadsToTheContactPage() {
-        XCTAssertEqual(SupportContact.pageURL.absoluteString, "https://bevier.cloud/contact/")
+    func testSupportLeadsToTheFilmcardPage() {
+        XCTAssertEqual(SupportContact.pageURL.absoluteString, "https://bevier.cloud/filmcard/")
     }
 
     func testVersionOneShipsWithoutSync() {
