@@ -115,25 +115,6 @@ final class RecipeArchiveNumberingTests: XCTestCase {
         XCTAssertEqual(third.archiveNumber, 3)
     }
 
-    func testARecipeInAnOpenEditorWaitsForItsNumber() throws {
-        let context = try makeContext()
-        let saved = Recipe(name: "Saved", createdAt: date(1))
-        let draft = Recipe(name: "New Recipe", createdAt: date(2))
-        [saved, draft].forEach(context.insert)
-        try context.save()
-
-        try Numbering.assignMissing(in: context, excluding: [draft.uuid], defaults: defaults)
-        XCTAssertEqual(saved.archiveNumber, 1)
-        XCTAssertEqual(draft.archiveNumber, 0)
-
-        // Cancelled: the draft is deleted, and no number was spent on it.
-        context.delete(draft)
-        let next = Recipe(name: "Next", createdAt: date(3))
-        context.insert(next)
-        try Numbering.assignMissing(in: context, defaults: defaults)
-        XCTAssertEqual(next.archiveNumber, 2)
-    }
-
     func testNumbersSurviveReopeningTheStore() throws {
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("archive-numbers-\(UUID().uuidString).store")

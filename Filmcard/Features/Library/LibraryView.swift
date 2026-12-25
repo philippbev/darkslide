@@ -118,8 +118,7 @@ struct LibraryView: View {
     /// Everything the list presents, and what has to run whichever column is showing.
     private func presentations(on content: some View) -> some View {
         content
-        // Stable wrapper id so autosave flipping the new recipe's persistentModelID (e.g. while
-        // typing its name) doesn't dismiss the editor sheet mid-edit.
+        // A wrapper with an id of its own: the recipe's persistentModelID changes when Save stores it.
         .sheet(item: $editTarget) { target in
             NavigationStack {
                 RecipeEditorView(recipe: target.value, isNew: true)
@@ -157,13 +156,9 @@ struct LibraryView: View {
             if duplicated { collapseStarterCopies() }
         }
         // Every way a recipe arrives (new, import, camera, sync) shows up here as an
-        // unnumbered row; a recipe in the new-recipe editor waits until the sheet closes, so a
-        // cancel doesn't use up a number.
+        // unnumbered row.
         .onChange(of: numberingState, initial: true) { _, state in
             if state.needsWork { numberRecipes() }
-        }
-        .onChange(of: editTarget?.id) { _, open in
-            if open == nil { numberRecipes() }
         }
     }
 
@@ -380,10 +375,10 @@ struct LibraryView: View {
 
     // MARK: Actions
 
+    /// The recipe joins the library when the editor saves it, not here: autosave would store it while
+    /// the editor is open, and an app that ends then would leave an empty recipe behind.
     private func createRecipe() {
-        let recipe = Recipe(name: "New Recipe")
-        modelContext.insert(recipe)
-        editTarget = Identified(value: recipe)
+        editTarget = Identified(value: Recipe(name: "New Recipe"))
     }
 
     /// Disabled while it runs, so a second tap doesn't decode the bundled files again.
@@ -413,11 +408,8 @@ struct LibraryView: View {
     /// Silent on failure, like the starter collapse: the rows show a dash, and the next change to
     /// the library tries again.
     private func numberRecipes() {
-        // Cancel deletes the new recipe while its sheet is still closing, and it can't be read then.
-        let newRecipeInEditor: Set<UUID> = editTarget.map { $0.value.isGoneFromStore ? [] : [$0.value.uuid] } ?? []
         do {
-            try RecipeArchiveNumbering.assignMissing(in: modelContext,
-                                                     excluding: newRecipeInEditor)
+            try RecipeArchiveNumbering.assignMissing(in: modelContext)
         } catch {
             AppLog.error(.data, "Numbering recipes failed — \(AppLog.bounded(error))")
         }

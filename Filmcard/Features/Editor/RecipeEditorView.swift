@@ -69,13 +69,12 @@ struct RecipeEditorView: View {
         // On the form, not on the Cancel button: the bar's items are rebuilt when an iPhone Duo folds,
         // and a dialog anchored to one of them can be left with a Discard that does nothing.
         .alert("Discard Changes?", isPresented: $showingDiscardConfirm) {
-            Button("Discard", role: .destructive) { discard() }
+            Button("Discard", role: .destructive) { dismiss() }
             Button("Keep Editing", role: .cancel) {}
         }
-        // A new recipe is in the store before the editor opens and only Cancel deletes it, so a
-        // swipe would leave it behind in the library. An existing recipe swipes away until it
-        // holds an edit; from then on, Cancel is the way out and it asks first.
-        .interactiveDismissDisabled(isNew || hasChanges)
+        // The editor swipes away until it holds an edit; from then on, Cancel is the way out and it
+        // asks first.
+        .interactiveDismissDisabled(hasChanges)
     }
 
     // MARK: Sections
@@ -392,20 +391,23 @@ struct RecipeEditorView: View {
     // MARK: Save / cancel
 
     private func save() {
+        Self.commit(draft, photos: photos.drafts, to: recipe, isNew: isNew, in: modelContext)
+        dismiss()
+    }
+
+    /// Writes the edit to the store. A new recipe enters it only here, so an editor that is
+    /// cancelled, or an app that ends while it is open, leaves nothing in the library.
+    static func commit(_ draft: RecipeDraft, photos: [PhotoDraft], to recipe: Recipe, isNew: Bool,
+                       in modelContext: ModelContext) {
+        if isNew { modelContext.insert(recipe) }
         draft.apply(to: recipe)
-        PhotoDraft.commit(photos.drafts, to: recipe, in: modelContext)
+        PhotoDraft.commit(photos, to: recipe, in: modelContext)
         recipe.touch()
         modelContext.saveNow()
-        dismiss()
     }
 
     private func cancel() {
-        if hasChanges { showingDiscardConfirm = true } else { discard() }
-    }
-
-    private func discard() {
-        if isNew { modelContext.deleteNow([recipe]) }
-        dismiss()
+        if hasChanges { showingDiscardConfirm = true } else { dismiss() }
     }
 }
 

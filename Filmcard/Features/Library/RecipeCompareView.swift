@@ -175,7 +175,7 @@ struct RecipeCompareView: View {
             Image(systemName: glyph(row.status))
                 .font(.caption)
                 .foregroundStyle(tint(row.status))
-                .frame(width: 14)
+                .frame(width: stacks ? nil : 14)
             VStack(alignment: .leading, spacing: 3) {
                 Text(row.label)
                     .font(.subheadline)
