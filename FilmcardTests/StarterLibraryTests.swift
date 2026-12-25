@@ -35,6 +35,16 @@ final class StarterLibraryTests: XCTestCase {
         XCTAssertEqual(simulations, [.acrosYe, .astia, .classicChrome, .realaAce])
     }
 
+    /// SUNLIGHT 100 has values of its own, so a published recipe's numbers do not slip back in.
+    func testSunlight100ShipsItsOwnValues() throws {
+        let entry = try XCTUnwrap(StarterLibrary.recipes.first { $0.name == "SUNLIGHT 100" })
+        let settings = try StarterLibrary.load(entry).recipe.settings
+        XCTAssertEqual(settings.highlightTone, -1)
+        XCTAssertEqual(settings.shadowTone, 1)
+        XCTAssertEqual(settings.color, 2)
+        XCTAssertEqual(settings.whiteBalance, WhiteBalance(mode: .daylight, shiftRed: 3, shiftBlue: -4, kelvin: nil))
+    }
+
     /// The set ships in the app, so it carries nobody's credit and no photographs.
     func testBundledRecipesCarryNoCreditAndNoPhotos() throws {
         for entry in StarterLibrary.recipes {
