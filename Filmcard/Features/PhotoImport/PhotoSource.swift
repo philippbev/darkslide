@@ -40,12 +40,23 @@ extension PhotoSource {
     func filmSimulation(for file: ImportFile) async -> FilmSimulation? { nil }
 }
 
-/// The film simulation in a preview's Fujifilm MakerNote, if the preview carries one.
+/// The film simulation in the Fujifilm MakerNote of a preview, or of the first part of a JPEG or RAF.
 enum PreviewSimulation {
-    static func read(_ preview: Data, name: String) -> FilmSimulation? {
-        guard let reading = try? PhotoRecipeReader.read(preview, filename: name),
+    static func read(_ data: Data, name: String) -> FilmSimulation? {
+        guard let reading = try? PhotoRecipeReader.read(embeddedJPEG(in: data) ?? data, filename: name),
               reading.recipeStatus == .found else { return nil }
         return reading.settings.filmSimulation
+    }
+
+    /// The JPEG a RAF carries, as far as `data` reaches; nil for anything but a RAF. The MakerNote is
+    /// in this JPEG. Its offset is the big-endian number in bytes 84–87 (X100VI fw 1.31, 2026-11-02:
+    /// 148, with the whole EXIF block inside the first 66 KB).
+    private static func embeddedJPEG(in data: Data) -> Data? {
+        guard data.count >= 88, data.prefix(RAFHeader.magic.count) == RAFHeader.magic else { return nil }
+        let start = data.startIndex
+        let offset = data[(start + 84)..<(start + 88)].reduce(0) { $0 << 8 | Int($1) }
+        guard offset >= 88, offset < data.count else { return nil }
+        return Data(data[(start + offset)...])
     }
 }
 
