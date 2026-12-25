@@ -37,6 +37,11 @@ that could drift.
   `transactionsDropped`, not kept.
 - Written to disk at every stage boundary: `<App Group>/Reports/camera-compatibility-latest.json`.
   A crash mid-session leaves the last complete stage behind.
+- **One older report is set aside** as `camera-compatibility-previous.json` when a session begins
+  and the newest report is a real camera's with pushes in it (`CameraReportStore.setAsideLatest`).
+  The Demo Camera, a second body or the same body in Card Reader mode would otherwise overwrite the
+  only copy of `pushes[].slotBefore`. `carryHistoryForward` takes the pushes from it when the newest
+  report has none for the connected body. Clear Diagnostics reduces or deletes it like the newest.
 - **Not** cleared by `disconnect()`. `CompatibilityReportRecorder.report` outlives the session, and
   `CameraReportStore.loadLatest()` outlives the launch.
 - **A develop writes `develops[]`** at the end of every cook, clean or not, and the PTP trace is
@@ -45,9 +50,11 @@ that could drift.
   *successful* develop on any of the others is the evidence.
 - **A push writes `pushes[]` twice.** Its entry is appended, and written to disk, as soon as the
   slot's bytes and name have been read and before anything is written — outcome `unknown`, with a
-  message saying the push was cut off — and replaced in place by the finished record when the push
+  message saying the push was cut off and every planned write in `fields[]` as `outcome_unknown` —
+  and replaced in place by the finished record when the push
   returns. A push the cable or the app cuts off therefore keeps `slotBefore`, which is what Undo
-  Last Push restores from. Nothing is added to a report once its session is over.
+  Last Push restores from. When a cut-off push is tried again, the undo goes back to what the first
+  try recorded, unless the slot was changed on the camera in between (`SlotHistory`). Nothing is added to a report once its session is over.
 - **A connect that never reached a usable session writes `connectionFailures[]`** — appended to whatever
   report already exists, or to a minimal `beginUnreached()` one when there is nothing to append to.
   Appending rather than replacing is load-bearing: this file is overwritten per connect, so building

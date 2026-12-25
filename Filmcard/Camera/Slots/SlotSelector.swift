@@ -49,6 +49,16 @@ struct SlotSelector {
     /// would open a second report access inside the first.
     func read() async -> SelectorRead {
         do {
+            return try await readOrThrow()
+        } catch {
+            return .failed(error.cameraLogDescription)
+        }
+    }
+
+    /// As `read`, but throws when the read got no usable answer: a timeout, a lost session, a busy
+    /// body. The walk needs the difference, because only an answer can say a select was ignored.
+    func readOrThrow() async throws -> SelectorRead {
+        do {
             guard let bytes = try await transport.readProperty(FujiPTP.Prop.slotSelector), bytes.count == 2,
                   let bank = FujiEncoding.decodeUInt16(bytes) else {
                 return .failed("the selector answered no two-byte value")
@@ -56,7 +66,7 @@ struct SlotSelector {
             return .value(Int(bank))
         } catch CameraError.ptpError(let code) where code == FujiPTP.responseDevicePropNotSupported {
             return .unsupported
-        } catch {
+        } catch let error as CameraError where error.isDefiniteRefusal {
             return .failed(error.cameraLogDescription)
         }
     }

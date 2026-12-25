@@ -511,7 +511,7 @@ struct PushView: View {
         }
         .sorted { $0.slot < $1.slot }
         isPushing = true
-        let written = await camera.slotWriter.pushBatch(batch)
+        let written = await ScreenAwake.during { await camera.slotWriter.pushBatch(batch) }
         isPushing = false
         results = Identified(value: written)
     }
