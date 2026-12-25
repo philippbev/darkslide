@@ -4,6 +4,7 @@ import SwiftUI
 /// loaded.
 struct SlotRow: View {
     let slot: CameraSlot
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 12) {
@@ -11,6 +12,8 @@ struct SlotRow: View {
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(slot.isOccupied ? DSColor.textPrimary : DSColor.textSecondary)
+                // The plate has a fixed size, so its number stops growing before it is cut off.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(width: 38, height: 38)
                 .background(slot.isOccupied ? DSColor.panel : DSColor.panel,
                             in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -25,7 +28,7 @@ struct SlotRow: View {
                         Text(sim.displayName)
                             .font(.footnote)
                             .foregroundStyle(DSColor.textSecondary)
-                            .lineLimit(1)
+                            .lineLimit(DSTextSize.lines(typeSize))
                     }
                     // The one place a divergent body announces itself. `SlotRow` is used by the
                     // Camera screen *and* by the import picker, so this flag reaches the tester at

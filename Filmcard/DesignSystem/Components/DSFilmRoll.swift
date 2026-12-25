@@ -178,7 +178,7 @@ private struct DSFilmPerforations: View {
     }
 }
 
-private struct DSFilmFrameKey: View {
+struct DSFilmFrameKey: View {
     let frame: DSFilmFrame
     let isSelected: Bool
     let action: () -> Void
@@ -202,7 +202,7 @@ private struct DSFilmFrameKey: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(frame.title)
                         .font(DSFont.headline)
-                        .lineLimit(2)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                     if let detail = frame.detail {
                         // Cut off, "Classic Neg." and "Classic Chrome" read the same.
                         Text(detail).dsSmallMono(size: 11)
@@ -218,6 +218,8 @@ private struct DSFilmFrameKey: View {
                     Text(number).dsSmallMono(size: 11).padding(.trailing, DSSpacing.m)
                 }
             }
+            // Beside the slot number, any larger text breaks "Classic Chrome" inside its words.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             // The number's blue field takes the row's height instead of stretching it.
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(frame.text)

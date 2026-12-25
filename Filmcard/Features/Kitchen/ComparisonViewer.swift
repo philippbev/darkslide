@@ -14,6 +14,7 @@ struct ComparisonViewer: View {
     let photo: CookedPhoto
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var mode: ComparisonMode = .swipe
     @State private var selection: Int = 0
@@ -253,7 +254,7 @@ struct ComparisonViewer: View {
 
     @ViewBuilder
     private func detailLine(for version: VersionSnapshot, position: String?) -> some View {
-        HStack(spacing: 8) {
+        detailLayout {
             if let film = version.filmSimulation { Text(film) }
             if let position, versions.count > 1 { Text(position) }
             if version.isComparisonPreview { Text("Comparison preview") }
@@ -272,8 +273,13 @@ struct ComparisonViewer: View {
         }
     }
 
+    /// One line of details, or one below the other at the accessibility text sizes.
+    private var detailLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 2)) : AnyLayout(HStackLayout(spacing: 8))
+    }
+
     private var sharedDetailLine: some View {
-        HStack(spacing: 8) {
+        detailLayout {
             Text("\(versions.count) versions")
             if versions.contains(where: \.isComparisonPreview) { Text("Comparison preview") }
             if transform.isZoomed { Text("Double-tap to fit") }

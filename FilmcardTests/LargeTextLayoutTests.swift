@@ -61,6 +61,16 @@ final class LargeTextLayoutTests: XCTestCase {
         XCTAssertEqual(height(.accessibility5), height(.accessibility1), accuracy: 0.5)
     }
 
+    func testARollsFrameStopsGrowingBeforeItsWordsBreak() {
+        func height(_ typeSize: DynamicTypeSize) -> CGFloat {
+            let frame = DSFilmFrame(slot: 1, content: .recipe(.init(name: "Reportage", simulation: .classicChrome,
+                                                                    objectNumber: "001")))
+            return size(DSFilmFrameKey(frame: frame, isSelected: false) {}, at: typeSize).height
+        }
+        XCTAssertGreaterThan(height(.accessibility2), height(.large))
+        XCTAssertEqual(height(.accessibility5), height(.accessibility2), accuracy: 0.5)
+    }
+
     func testComparedValuesStackAtAccessibilitySizes() {
         func height(_ a: String, _ typeSize: DynamicTypeSize) -> CGFloat {
             size(DiffValues(a: a, b: "Velvia"), at: typeSize).height
