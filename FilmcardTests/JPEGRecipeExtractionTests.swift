@@ -536,6 +536,25 @@ extension JPEGRecipeExtractionTests {
         XCTAssertEqual(PreviewSimulation.read(jpeg([.short(0x1401, 0), .short(0x1003, 0)]), name: "DSCF0001.JPG"), .provia)
     }
 
+    /// A card with RAF files only: the camera hands over the start of the RAF, and the MakerNote is in
+    /// the JPEG inside it.
+    func testTheStartOfARAFNamesItsSimulation() {
+        XCTAssertEqual(PreviewSimulation.read(raf(jpegAt: 148), name: "DSCF0001.RAF"), .provia)
+    }
+
+    func testARAFWhoseJPEGLiesBeyondTheDataNamesNothing() {
+        XCTAssertNil(PreviewSimulation.read(raf(jpegAt: 148).prefix(148), name: "DSCF0001.RAF"))
+        XCTAssertNil(PreviewSimulation.read(raf(jpegAt: 148).prefix(60), name: "DSCF0001.RAF"))
+    }
+
+    /// A RAF's header, its JPEG's big-endian offset in bytes 84–87, and the JPEG there.
+    private func raf(jpegAt offset: Int) -> Data {
+        var data = Data("FUJIFILMCCD-RAW ".utf8)
+        data.append(Data(count: offset - data.count))
+        data[87] = UInt8(offset)
+        return data + jpeg([.short(0x1401, 0), .short(0x1003, 0)])
+    }
+
     func testAPreviewWithoutOneNamesNothing() {
         XCTAssertNil(PreviewSimulation.read(Data([0xFF, 0xD8, 0xFF, 0xD9]), name: "DSCF0001.JPG"))
         XCTAssertNil(PreviewSimulation.read(Data(), name: "DSCF0001.JPG"))
